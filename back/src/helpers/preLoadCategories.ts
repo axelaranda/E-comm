@@ -7,15 +7,11 @@ interface ICategory {
 }
 
 const categoriesToPreLoad: ICategory[] = [
-    { name: 'Smartphones' },
-    { name: 'Laptops' },
-    { name: 'Tablets' },
-    { name: 'Headphones' },
-    { name: 'Cameras' },
-    { name: 'Printers' },
-    { name: 'Monitors' },
-    { name: 'Storage' },
-    { name: 'Accessories' }
+    { name: 'Autos' },
+    { name: 'Camionetas' },
+    { name: 'Motos y cuatriciclos' },
+    { name: 'Colectivos y vans' },
+    { name: 'Camiones' },
 ];
 
 export const preLoadCategories = async () => {
@@ -23,3 +19,4 @@ export const preLoadCategories = async () => {
     if (!categories.length) await AppDataSource.createQueryBuilder().insert().into(Category).values(categoriesToPreLoad).execute();
     console.log('Categories preloaded');
 }
+
