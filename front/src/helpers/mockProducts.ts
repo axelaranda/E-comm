@@ -1,50 +1,50 @@
 
 export const mockProducts = [
   {
-    name: "Toyota Hilux",
+    name: "Toyota Hilux:",
     price: 50000,
     description:
-      "Excelent reliability, offroad and cargo capacity",
+      "Gran fiabilidad y capacidad todo terreno",
     image:
       "https://res.cloudinary.com/dahmjd1ew/image/upload/v1755802096/toyota-hilux-2021-preventa-01_gfq1b7.jpg",
     categoryId: 1,
     stock: 20,
   },
   {
-    name: "Toyota Etios",
+    name: "Toyota Etios:",
     price: 20000,
     description:
-      "Excelent reliability and low consume",
+      "Bajo consumo y fiabilidad",
     image:
       "https://res.cloudinary.com/dahmjd1ew/image/upload/v1755802077/506456_tvzpfg.webp",
     categoryId: 2,
     stock: 30,
   },
   {
-    name: "Honda Tornado",
+    name: "Honda Tornado:",
     price: 10000,
     description:
-      "Excelent reliability and offroad capacity",
+      "Bajo consumo y capacidad todo terreno",
     image:
       "https://res.cloudinary.com/dahmjd1ew/image/upload/v1755834156/20230723_170941_uuvs9a.jpg",
     categoryId: 3,
     stock: 40,
   },
   {
-    name: "Volvo Truck",
+    name: "Volvo Truck:",
     price: 100000,
     description:
-      "Excelent reliability and towing capacity",
+      "Gran capacidad de carga y remolque",
     image:
       "https://res.cloudinary.com/dahmjd1ew/image/upload/v1755834183/Volvo-FH-2025-port_fxyi6f.jpg",
     categoryId: 4,
     stock: 10,
   },
   {
-    name: "Mercedes Benz Bus",
+    name: "Mercedes Benz Bus:",
     price: 80000,
     description:
-      "Excelent reliability and passenger capacity",
+      "Gran capacidad de transporte de pasajeros",
     image:
       "https://res.cloudinary.com/dahmjd1ew/image/upload/v1755834169/mercedes-benz-lat.bus24_j7vmyp.jpg",
     categoryId: 5,
