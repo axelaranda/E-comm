@@ -1,54 +1,62 @@
 
 export const mockProducts = [
   {
-    name: "Toyota Hilux:",
-    price: 50000,
+    name: "iPhone 16 Pro",
+    price: 1199,
     description:
-      "Gran fiabilidad y capacidad todo terreno",
-    image:
-      "https://res.cloudinary.com/dahmjd1ew/image/upload/v1755802096/toyota-hilux-2021-preventa-01_gfq1b7.jpg",
+      "The iPhone 16 Pro redefines premium smartphones with its titanium design, making it both stronger and lighter. Powered by the A18 Pro chip, it delivers lightning-fast performance for gaming, photography, and multitasking. The advanced pro-camera system captures incredible detail even in low-light conditions. Its Super Retina XDR display provides vivid colors and stunning brightness outdoors. All enhanced with iOS 18 and new AI features that simplify everyday tasks.",
+    image: "https://i.imgur.com/coZhVXs.png",
     categoryId: 1,
-    stock: 20,
+    stock: 15,
   },
+
   {
-    name: "Toyota Etios:",
-    price: 20000,
+    name: "iPad Pro 13”",
+    price: 1399,
     description:
-      "Bajo consumo y fiabilidad",
-    image:
-      "https://res.cloudinary.com/dahmjd1ew/image/upload/v1755802077/506456_tvzpfg.webp",
+      "The iPad Pro with M4 is Apple’s most powerful tablet, built for creatives and demanding professionals. Its Ultra Retina XDR OLED display brings deep blacks and cinematic visuals for immersive viewing. The M4 chip handles advanced workflows like 3D design, photo editing, and video production effortlessly. With support for Apple Pencil Pro and Magic Keyboard, it transforms into a true creative workstation. Thin, portable, and versatile, it’s designed to replace your laptop when needed.",
+    image: "https://i.imgur.com/ouGUAZG.png",
+    categoryId: 3,
+    stock: 12,
+  },
+
+  {
+    name: "MacBook Air",
+    price: 1299,
+    description:
+      "The MacBook Air with M3 combines power and portability in an ultra-thin design, just 11 mm thick. With up to 18 hours of battery life, you can work or study all day without worry. The 13.6-inch Liquid Retina display delivers sharp images and true-to-life colors, perfect for editing photos, videos, or enjoying media. Thanks to the M3 chip, demanding apps run smoothly and quietly. Ideal for anyone who needs professional performance in a lightweight laptop.",
+    image: "https://i.imgur.com/v3HBwv8.png",
     categoryId: 2,
+    stock: 10,
+  },
+
+  {
+    name: "Apple Watch",
+    price: 499,
+    description:
+      "The Apple Watch Series 10 is slimmer and features a larger display for an enhanced viewing experience. Powered by the S10 chip, it delivers faster performance and smoother animations. Advanced health sensors track heart rate, blood oxygen, and sleep patterns with precision. With watchOS 11, you get new workout modes, customizable watch faces, and seamless integration with your iPhone. It’s designed for both style and functionality, keeping you connected and active throughout your day.",
+    image: "https://i.imgur.com/OeU7zvC.png",
+    categoryId: 4,
+    stock: 18,
+  },
+
+  {
+    name: "AirPods Pro",
+    price: 249,
+    description:
+      "AirPods Pro 2nd generation with USB-C offers immersive spatial audio and active noise cancellation for an unparalleled listening experience. Transparency mode lets you hear your surroundings when needed. The customizable fit ensures comfort during long listening sessions, while the new case supports fast charging and wireless charging. With seamless integration across Apple devices, you can switch between iPhone, iPad, and Mac effortlessly. Ideal for music lovers, gamers, and on-the-go professionals.",
+    image: "https://i.imgur.com/4xgb5qF.png",
+    categoryId: 5,
     stock: 30,
   },
   {
-    name: "Honda Tornado:",
-    price: 10000,
+    name: "HomePod mini",
+    price: 99,
     description:
-      "Bajo consumo y capacidad todo terreno",
-    image:
-      "https://res.cloudinary.com/dahmjd1ew/image/upload/v1755834156/20230723_170941_uuvs9a.jpg",
-    categoryId: 3,
-    stock: 40,
-  },
-  {
-    name: "Volvo Truck:",
-    price: 100000,
-    description:
-      "Gran capacidad de carga y remolque",
-    image:
-      "https://res.cloudinary.com/dahmjd1ew/image/upload/v1755834183/Volvo-FH-2025-port_fxyi6f.jpg",
-    categoryId: 4,
-    stock: 10,
-  },
-  {
-    name: "Mercedes Benz Bus:",
-    price: 80000,
-    description:
-      "Gran capacidad de transporte de pasajeros",
-    image:
-      "https://res.cloudinary.com/dahmjd1ew/image/upload/v1755834169/mercedes-benz-lat.bus24_j7vmyp.jpg",
-    categoryId: 5,
-    stock: 5,
+      "HomePod mini delivers 360° rich, detailed sound from a compact speaker. With Siri built-in, it becomes your intelligent home assistant, capable of controlling smart devices, sending messages, and managing your daily schedule. Its small size doesn’t compromise on performance, providing deep bass and crisp highs. You can create a multi-room audio setup with multiple HomePods for a complete home experience. Perfect for music, podcasts, and smart home control in any room.",
+    image: "https://i.imgur.com/dcprBE8.png",
+    categoryId: 6,
+    stock: 25,
   },
 ];
 
