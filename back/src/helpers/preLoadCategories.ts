@@ -7,11 +7,15 @@ interface ICategory {
 }
 
 const categoriesToPreLoad: ICategory[] = [
-    { name: 'Autos' },
-    { name: 'Camionetas' },
-    { name: 'Motos y cuatriciclos' },
-    { name: 'Colectivos y vans' },
-    { name: 'Camiones' },
+    { name: 'Smartphones' },
+    { name: 'Laptops' },
+    { name: 'Tablets' },
+    { name: 'Headphones' },
+    { name: 'Cameras' },
+    { name: 'Printers' },
+    { name: 'Monitors' },
+    { name: 'Storage' },
+    { name: 'Accesories' },
 ];
 
 export const preLoadCategories = async () => {
