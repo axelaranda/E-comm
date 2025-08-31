@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+@theme {
+  --color-custom-dark: #213448;
+  --color-custom-medium: #547792;
+  --color-custom-light: #94B4C1;
+  --color-custom-ultralight: #ECEFCA ;
+
+  --font-manrope: var(--font-manrope);
+}
+
 /* :root {
   --background: #ECEFCA;
   --foreground: #171717;
