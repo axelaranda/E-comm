@@ -7,6 +7,8 @@
   --color-custom-ultralight: #ECEFCA ;
 
   --font-manrope: var(--font-manrope);
+  --font-geist-sans: var(--font-geist-sans);
+  --font-geist-mono: var(--font-geist-mono);
 }
 
 /* :root {
