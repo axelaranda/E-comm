@@ -1,6 +1,6 @@
 export const Footer = () => {
     return (
-        <div>Footer</div>
+        <div className="bg-custom-medium">Footer</div>
     )
 }
 
