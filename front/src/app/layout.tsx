@@ -20,7 +20,7 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  title: "Tecno Ecommerce",
+  title: "Tecno e-commerce",
   description: "Los mejores productos tecnológicos",
 };
 
