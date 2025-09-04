@@ -6,9 +6,8 @@
   --color-custom-light: #94B4C1;
   --color-custom-ultralight: #ECEFCA ;
 
-  --font-manrope: var(--font-manrope);
-  --font-geist-sans: var(--font-geist-sans);
-  --font-geist-mono: var(--font-geist-mono);
+  --font-poppins: var(--font-poppins);
+  --font-roboto: var(--font-roboto);
 }
 
 /* :root {
