@@ -1,11 +1,59 @@
+"use client"
+import { LoginFormValuesTypes, loginInitialValues, loginValidations } from "@/validators/loginSchema"
+import { useFormik } from "formik"
+
 function LoginForm () {
+    const formik = useFormik<LoginFormValuesTypes>({
+        initialValues: loginInitialValues,
+        validationSchema: loginValidations,
+        onSubmit: () => {
+            console.log("Login exitoso")
+        }
+    })
     return (
-        <form className="flex flex-col font-roboto">
-            <label htmlFor="">Correo electrónico</label>
-            <input type="email"/>
-            <label htmlFor="">Contraseña</label>
-            <input type="password"/>
-            <button>Ingresá</button>
+        <form className="flex flex-col font-roboto bg-custom-light p-6 border rounded-xl" onSubmit={formik.handleSubmit}>
+            <label htmlFor="email">Correo electrónico</label>
+            <input 
+            className="border rounded-xl"
+            id="email" 
+            name="email" 
+            type="email" 
+            autoComplete="email" 
+            required
+            value={formik.values.email}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            />
+            {formik.errors.email && formik.touched.email ? <p id="email-error" className="text-red-600">
+            {formik.errors.email}</p> : null}
+            <label htmlFor="password">Contraseña</label>
+            <input 
+            className="border rounded-xl"
+            id="password"
+            name="password"
+            type="password"
+            required
+            value={formik.values.password}       
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            />
+            {formik.errors.password && formik.touched.password ? <p id="password-error" className="text-red-600">
+            {formik.errors.password}</p> : null}
+            <button type="submit" disabled={formik.isSubmitting}
+             className="inline-flex items-center justify-center
+                  py-2
+                  bg-green-600 
+                  text-white 
+                  font-poppins 
+                  rounded-full 
+                  shadow-md 
+                  hover:bg-green-700 
+                  hover:shadow-lg 
+                  transition 
+                  duration-300 
+                  ease-in-out
+                  cursor-pointer"
+            >{formik.isSubmitting ? "Ingresando..." : "Ingresá"}</button>
         </form>
     )
 }
