@@ -1,22 +1,103 @@
+import { RegisterFormValuesTypes, RegisterInitialValues, RegisterValidations } from "@/validators/registerSchema";
 import { useFormik } from "formik"
 
 function RegisterForm () {
-  const formik = useFormik<>({});
+  const formik = useFormik<RegisterFormValuesTypes>({
+    initialValues: RegisterInitialValues,
+    validationSchema: RegisterValidations,
+    onSubmit: () => {
+      console.log("Usuario registrado");
+    }
+  });
     return (
-      <form className="flex flex-col">
+      <form className="flex flex-col font-roboto bg-custom-light p-6 border rounded-xl" onSubmit={formik.handleSubmit}>
         <label htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" />
+        <input 
+        className="border rounded-xl"
+        id="email" 
+        name="email" 
+        type="email" 
+        value={formik.values.email}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        />
+            {formik.errors.email && formik.touched.email ? <p id="email-error" className="text-red-600">
+            {formik.errors.email}</p> : null}
         <label htmlFor="password">Contraseña</label>
-        <input id="password" name="password" type="password" />
+        <input 
+        className="border rounded-xl"
+        id="password" 
+        name="password" 
+        type="password"
+        value={formik.values.password}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+         />
+            {formik.errors.password && formik.touched.password ? <p id="password-error" className="text-red-600">
+            {formik.errors.password}</p> : null}
         <label htmlFor="password">Confirmar contraseña</label>
-        <input id="confirmPassword" name="confirmPassword" type="password" />
+        <input 
+        className="border rounded-xl"
+        id="confirmPassword" 
+        name="confirmPassword" 
+        type="password" 
+        value={formik.values.confirmPassword}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        />
+            {formik.errors.confirmPassword && formik.touched.confirmPassword ? <p id="confirmPassword-error" className="text-red-600">
+            {formik.errors.confirmPassword}</p> : null}
         <label htmlFor="name">Nombre</label>
-        <input id="name" name="name" type="string" />
+        <input 
+        className="border rounded-xl"
+        id="name" 
+        name="name" 
+        type="string" 
+        value={formik.values.name}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        />
+            {formik.errors.name && formik.touched.name ? <p id="name-error" className="text-red-600">
+            {formik.errors.name}</p> : null}
         <label htmlFor="address">Dirección</label>
-        <input id="address" name="address" type="string" />
+        <input 
+        className="border rounded-xl"
+        id="address" 
+        name="address" 
+        type="string" 
+        value={formik.values.address}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        />
+            {formik.errors.address && formik.touched.address ? <p id="address-error" className="text-red-600">
+            {formik.errors.address}</p> : null}
         <label htmlFor="phone">Celular</label>
-        <input id="phone" name="phone" type="string" />
-        <button>Registrate</button>
+        <input 
+        className="border rounded-xl"
+        id="phone" 
+        name="phone" 
+        type="string" 
+        value={formik.values.phone}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        />
+            {formik.errors.phone && formik.touched.phone ? <p id="phone-error" className="text-red-600">
+            {formik.errors.phone}</p> : null}
+         <button type="submit" disabled={formik.isSubmitting}
+             className="inline-flex items-center justify-center
+                  py-2
+                  bg-green-600 
+                  text-white 
+                  font-poppins 
+                  rounded-full 
+                  shadow-md 
+                  hover:bg-green-700 
+                  hover:shadow-lg 
+                  transition 
+                  duration-300 
+                  ease-in-out
+                  cursor-pointer"
+            >{formik.isSubmitting ? "Registrandote..." : "Registrate"}</button>
       </form>
     )
 }

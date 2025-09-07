@@ -7,7 +7,7 @@ function LoginForm () {
         initialValues: loginInitialValues,
         validationSchema: loginValidations,
         onSubmit: () => {
-            console.log("Login exitoso")
+            console.log("Login exitoso");
         }
     })
     return (
