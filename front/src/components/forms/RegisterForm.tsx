@@ -1,3 +1,4 @@
+"use client";
 import { RegisterFormValuesTypes, RegisterInitialValues, RegisterValidations } from "@/validators/registerSchema";
 import { useFormik } from "formik"
 
