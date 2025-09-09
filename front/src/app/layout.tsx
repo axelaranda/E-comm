@@ -19,8 +19,8 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "Tecno e-commerce",
-  description: "Los mejores productos tecnológicos",
+  title: "Idun",
+  description: "Los mejores productos",
 };
 
 export default function RootLayout({
