@@ -13,5 +13,16 @@ export const getAllProducts = async() => {
     }
 };
 
-
+export const getProductById = async(id: string) => {
+    try {
+        const allProducts = await getAllProducts()
+        const product = allProducts.find((product) => product.id.toString() === id);
+        if(!product) {
+            throw new Error("Producto no encontrado")
+        }
+        return product;
+    } catch (error: any) {
+        throw new Error(error);
+    }
+};
 

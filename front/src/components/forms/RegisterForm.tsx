@@ -14,7 +14,7 @@ function RegisterForm () {
       <form className="flex flex-col font-roboto bg-custom-light p-6 border rounded-xl" onSubmit={formik.handleSubmit}>
         <label htmlFor="email">Email</label>
         <input 
-        className="border rounded-xl"
+        className="border rounded-xl px-2 py-1"
         id="email" 
         name="email" 
         type="email" 
@@ -26,7 +26,7 @@ function RegisterForm () {
             {formik.errors.email}</p> : null}
         <label htmlFor="password">Contraseña</label>
         <input 
-        className="border rounded-xl"
+        className="border rounded-xl px-2 py-1"
         id="password" 
         name="password" 
         type="password"
@@ -38,7 +38,7 @@ function RegisterForm () {
             {formik.errors.password}</p> : null}
         <label htmlFor="password">Confirmar contraseña</label>
         <input 
-        className="border rounded-xl"
+        className="border rounded-xl px-2 py-1"
         id="confirmPassword" 
         name="confirmPassword" 
         type="password" 
@@ -50,7 +50,7 @@ function RegisterForm () {
             {formik.errors.confirmPassword}</p> : null}
         <label htmlFor="name">Nombre</label>
         <input 
-        className="border rounded-xl"
+        className="border rounded-xl px-2 py-1"
         id="name" 
         name="name" 
         type="string" 
@@ -62,7 +62,7 @@ function RegisterForm () {
             {formik.errors.name}</p> : null}
         <label htmlFor="address">Dirección</label>
         <input 
-        className="border rounded-xl"
+        className="border rounded-xl px-2 py-1"
         id="address" 
         name="address" 
         type="string" 
@@ -74,7 +74,7 @@ function RegisterForm () {
             {formik.errors.address}</p> : null}
         <label htmlFor="phone">Celular</label>
         <input 
-        className="border rounded-xl"
+        className="border rounded-xl px-2 py-1"
         id="phone" 
         name="phone" 
         type="string" 
@@ -87,6 +87,7 @@ function RegisterForm () {
          <button type="submit" disabled={formik.isSubmitting}
              className="inline-flex items-center justify-center
                   py-2
+                  mt-4
                   bg-green-600 
                   text-white 
                   font-poppins 

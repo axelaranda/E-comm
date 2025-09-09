@@ -1,13 +1,23 @@
-interface PageProps {
-    params: Promise<{productId: string}>;
-}
+"use client";
+import { getProductById } from "@/services/products.services";
+import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Product } from "@/interfaces/product.interface";
 
-export default async function ProductDetail({params}: PageProps) {
-    const {productId} = await params;
-      return(
-        <div>
-            <h1>Este es mi id capturado: {productId}</h1>
-        </div>
-      );
-}
+export default function ProductDetail() {
+  const params = useParams()
+  const [productData, setProductData] = useState<Product>()
 
+  useEffect(() => {
+    console.log(params.idProduct)
+    const fetchProductById = async () => {
+      const product = await getProductById(params.idProduct as string);
+      setProductData(product)
+    };
+    fetchProductById()
+  }, [params.idProduct]);
+
+  return (
+        
+  )
+}
