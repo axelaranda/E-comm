@@ -1,4 +1,5 @@
 "use client";
+import { registerUser } from "@/services/auth.services";
 import { RegisterFormValuesTypes, RegisterInitialValues, RegisterValidations } from "@/validators/registerSchema";
 import { useFormik } from "formik"
 
@@ -6,8 +7,10 @@ function RegisterForm () {
   const formik = useFormik<RegisterFormValuesTypes>({
     initialValues: RegisterInitialValues,
     validationSchema: RegisterValidations,
-    onSubmit: () => {
-      console.log("Usuario registrado");
+    onSubmit: async(values, {resetForm}) => {
+      const response = await registerUser(values)
+      console.log("Registrado, con respuesta del server:", response);
+      resetForm()
     }
   });
     return (

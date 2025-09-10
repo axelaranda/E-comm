@@ -1,4 +1,5 @@
 "use client"
+import { loginUser } from "@/services/auth.services"
 import { LoginFormValuesTypes, loginInitialValues, loginValidations } from "@/validators/loginSchema"
 import { useFormik } from "formik"
 
@@ -6,8 +7,10 @@ function LoginForm () {
     const formik = useFormik<LoginFormValuesTypes>({
         initialValues: loginInitialValues,
         validationSchema: loginValidations,
-        onSubmit: () => {
-            console.log("Login exitoso");
+        onSubmit: async(values, {resetForm}) => {
+            const response = await loginUser(values)
+            console.log("Login exitoso con respuesta del server", response);
+            resetForm()
         }
     })
     return (
