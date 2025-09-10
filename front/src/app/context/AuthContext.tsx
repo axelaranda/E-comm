@@ -1,5 +1,5 @@
 "use client"
-import { createContext } from "react"
+import { createContext, useEffect, useState } from "react"
 
 interface AuthContextProps {
     dataUser: userSessionInterface | null
@@ -7,9 +7,21 @@ interface AuthContextProps {
     logout: () => void
 }
 
-const AuthContext = createcontext<AuthContextProps>({
-    dataUserr: null,
+const AuthContext = createContext<AuthContextProps>({
+    dataUser: null,
     setDataUser: () => {},
     logout: () => {},
 })
+
+export const AuthProvider = () => {
+    const [dataUser, setDataUser] = useState<userSessionInterface | null>(null)
+    useEffect(() => {
+        if(dataUser) {
+            localStorage.setItem("userSession", JSON.stringify(dataUser))
+        }
+    }, [dataUser])
+    useEffect(() => {
+
+    }, [])
+}
 
