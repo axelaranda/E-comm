@@ -4,7 +4,7 @@ import { useAuth } from "../context/AuthContext"
 
 function Register () {
 
-   const dataUser = useAuth()
+   const {dataUser} = useAuth()
 
     return (
         <div className="bg-custom-ultralight">

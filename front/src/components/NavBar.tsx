@@ -10,12 +10,16 @@ const NavBar = () => {
     const {dataUser, logout} = useAuth();
    
     return (
-       <nav className="bg-custom-dark grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+
+       <nav className="bg-custom-dark flex flex-wrap items-center px-4 py-2 gap-3">
+
         <section>
             <Link href="/" className="inline-block border-2 border-transparent  hover:border-white transition duration-300 ease-in-out">
             <Image src={miLogo} alt="Logo" width={65} height={65} className="cursor-pointer"/>
             </Link>
         </section>
+
+        <div className="flex gap-2 overflow-x-auto no-scrollbar">
         {navItems.map((navigationitem) => {
             return (
                 <div key={navigationitem.name} className="self-center">
@@ -37,13 +41,37 @@ const NavBar = () => {
                 </div>
             )
         })}
-        <h2 className="text-3xl">{dataUser?.user.name}</h2>
+        </div>
+
+        {dataUser ? (
+           
+          <div className="flex items-center gap-3 ml-auto">
+            <h2 className="text-3xl">{dataUser?.user.name}</h2>
             <button
               onClick={logout}
-              className="px-4 py-2 bg-red-500 text-white rounded-full hover:bg-red-600 transition"
+              className="px-4 py-2 bg-red-500 text-white font-poppins rounded-full hover:bg-red-600 transition cursor-pointer"
             >
               Cerrar sesión
             </button>
+          </div>
+         ) : (
+          <div className="flex gap-2 ml-auto">
+          <Link
+            href="/login"
+            className="px-4 py-2 bg-green-500 text-white font-poppins rounded-full hover:bg-green-600 transition cursor-pointer"
+          >
+            Iniciá sesión
+          </Link>
+          <Link
+            href="/register"
+            className="px-4 py-2 bg-green-500 text-white font-poppins rounded-full hover:bg-green-600 transition cursor-pointer"
+          >
+            Registrate
+          </Link>
+        </div>
+        
+         ) }
+
        </nav>
     )
 }
