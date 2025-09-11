@@ -1,15 +1,20 @@
 export enum PATHROUTES  {
-    HOME = "/home",
-    CART = "/cart",
+    CATEGORIES = "/categorias",
+    CART = "/carrito",
+    VENDER = "/vender",
 }
 
 export const navItems = [
     {
-        name: "Home",
-        route: PATHROUTES.HOME,
+        name: "Categorías",
+        route: PATHROUTES.CATEGORIES,
     },
     {
-        name: "Cart",
+        name: "Carrito",
         route: PATHROUTES.CART,
+    },
+    {
+        name: "Vender",
+        route: PATHROUTES.VENDER,
     },
 ]

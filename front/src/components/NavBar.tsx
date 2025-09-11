@@ -4,6 +4,7 @@ import Link from "next/link"
 import Image from "next/image"
 import miLogo from "@/app/image/logo.png"
 import { useAuth } from "@/app/context/AuthContext"
+import SearchBar from "@/app/searchBar/page"
 
 const NavBar = () => {
 
@@ -14,8 +15,8 @@ const NavBar = () => {
        <nav className="bg-custom-dark flex flex-wrap items-center px-4 py-2 gap-3">
 
         <section>
-            <Link href="/" className="inline-block border-2 border-transparent  hover:border-white transition duration-300 ease-in-out">
-            <Image src={miLogo} alt="Logo" width={65} height={65} className="cursor-pointer"/>
+            <Link href="/" className="inline-block rounded-full border-2 border-transparent  hover:border-white transition duration-300 ease-in-out">
+            <Image src={miLogo} alt="Logo" width={65} height={65} className="rounded-full cursor-pointer" priority/>
             </Link>
         </section>
 
@@ -43,9 +44,12 @@ const NavBar = () => {
         })}
         </div>
 
-        {dataUser ? (
-           
-          <div className="flex items-center gap-3 ml-auto">
+        <div className="flex-1 max-w-xl mx-auto">
+        <SearchBar/>
+        </div>
+
+        {dataUser ? (    
+        <div className="flex items-center gap-3 ml-auto">
             <h2 className="text-3xl">{dataUser?.user.name}</h2>
             <button
               onClick={logout}
@@ -69,7 +73,6 @@ const NavBar = () => {
             Registrate
           </Link>
         </div>
-        
          ) }
 
        </nav>
