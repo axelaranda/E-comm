@@ -20,7 +20,7 @@ export default function ProductDetail() {
   }, [params.idProduct]);
 
   return (
-  <div className="mx-auto w-full max-w-5xl px-4 py-8">
+  <div className="mx-auto w-full max-w-5xl px-4 py-8 bg-custom-ultralight">
     {!productData ? (
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-pulse">
         <div className="aspect-square rounded-2xl border bg-gray-100" />

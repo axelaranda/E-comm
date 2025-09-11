@@ -2,7 +2,9 @@ import React from "react";
 
 const Vender = () => {
     return (
-       <div>Vende</div>
+        <div className="bg-custom-ultralight">
+          <h1>Hola mundo</h1>
+        </div>
     )
 }
 

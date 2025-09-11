@@ -2,7 +2,9 @@ import React from "react";
 
 const Cart = () => {
     return (
-       <div>Soy el cart</div>
+        <div className="bg-custom-ultralight">
+          <h1>Hola mundo</h1>
+        </div>
     )
 }
 

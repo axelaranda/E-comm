@@ -2,7 +2,9 @@ import React from "react";
 
 const Categorias = () => {
     return (
-       <div>Categorías</div>
+        <div className="bg-custom-ultralight">
+          <h1>Hola mundo</h1>
+        </div>
     )
 }
 

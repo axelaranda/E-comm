@@ -7,7 +7,7 @@ interface CardProps {
 
 export const ProductCard = ({product}: CardProps) => {
     return (
-                     <article key={product.name} className="border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition bg-custom-light">
+                     <article key={product.name} className="border rounded-full overflow-hidden shadow-sm hover:shadow-md transition bg-custom-light">
                       <div className="relative w-full aspect-[4/3]">
                        <Image src={product.image} alt={`Image product ${product.name}`}
                        width={200} height={300}/>
