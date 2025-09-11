@@ -3,6 +3,7 @@ import { Poppins, Roboto } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/NavBar";
 import { Footer } from "@/components/Footer";
+import { AuthProvider } from "./context/AuthContext";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -33,9 +34,13 @@ export default function RootLayout({
       <body
         className={`${poppins.variable} ${roboto.variable} antialiased min-h-screen flex flex-col`}
       >
-        <NavBar/>
-        {children}
-        <Footer/>
+       <AuthProvider>
+        <>
+         <NavBar/>
+         {children}
+         <Footer/>
+        </>
+       </AuthProvider>
       </body>
     </html>
   );

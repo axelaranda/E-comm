@@ -1,5 +1,5 @@
 "use client"
-import { createContext, useEffect, useState } from "react"
+import { createContext, useContext, useEffect, useState } from "react"
 
 interface AuthContextProps {
     dataUser: userSessionInterface | null
@@ -13,7 +13,11 @@ const AuthContext = createContext<AuthContextProps>({
     logout: () => {},
 })
 
-export const AuthProvider = () => {
+interface AuthProviderProps {
+    children: React.ReactElement
+}
+
+export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
 
     const [dataUser, setDataUser] = useState<userSessionInterface | null>(null)
     useEffect(() => {
@@ -37,7 +41,14 @@ export const AuthProvider = () => {
             localStorage.removeItem("userSession");
         }
     }
+
+    return(
+        <AuthContext.Provider
+        value={{dataUser, setDataUser, logout}}>
+            {children}
+        </AuthContext.Provider>
+    )
 }
 
-
+export const useAuth = () => useContext(AuthContext)
 
