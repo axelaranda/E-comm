@@ -1,4 +1,4 @@
-interface userSessionInterface {
+export interface userSessionInterface {
     login: boolean;
     token: string;
       user: {
