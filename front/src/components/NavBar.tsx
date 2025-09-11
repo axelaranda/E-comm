@@ -1,9 +1,14 @@
+"use client"
 import { navItems } from "@/helpers/navItems"
 import Link from "next/link"
 import Image from "next/image"
 import miLogo from "@/app/image/logo.png"
+import { useAuth } from "@/app/context/AuthContext"
 
 const NavBar = () => {
+
+    const {dataUser, logout} = useAuth();
+   
     return (
        <nav className="bg-custom-dark grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         <section>
@@ -32,6 +37,13 @@ const NavBar = () => {
                 </div>
             )
         })}
+        <h2 className="text-3xl">{dataUser?.user.name}</h2>
+            <button
+              onClick={logout}
+              className="px-4 py-2 bg-red-500 text-white rounded-full hover:bg-red-600 transition"
+            >
+              Cerrar sesión
+            </button>
        </nav>
     )
 }
