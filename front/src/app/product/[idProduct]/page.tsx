@@ -56,7 +56,7 @@ export default function ProductDetail() {
 
         {/* Info */}
         <div className="flex flex-col">
-          <h1 className="text-2xl md:text-3xl font-semibold">
+          <h1 className="text-2xl md:text-3xl font-poppins">
             {(productData as any)?.name ?? "Producto"}
           </h1>
 
@@ -75,7 +75,7 @@ export default function ProductDetail() {
 
           {/* Botón Agregar al carrito */}
           <button
-            className="mt-8 inline-flex items-center justify-center rounded-xl border bg-black text-white px-5 py-3 font-medium hover:opacity-90"
+            className="mt-8 inline-flex items-center justify-center rounded-xl border bg-black text-white px-5 py-3 font-poppins hover:opacity-90"
             onClick={() => {
               try {
                 const key = "cart";
