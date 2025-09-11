@@ -1,4 +1,5 @@
 "use client"
+import { userSessionInterface } from "@/interfaces/userSession.interface"
 import { createContext, useContext, useEffect, useState } from "react"
 
 interface AuthContextProps {
