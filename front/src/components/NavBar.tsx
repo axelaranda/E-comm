@@ -23,7 +23,7 @@ const NavBar = () => {
         <div className="flex gap-2 overflow-x-auto no-scrollbar">
         {navItems.map((navigationitem) => {
             return (
-                <div key={navigationitem.name} className="self-center">
+                <div key={navigationitem.route} className="self-center">
                 <Link 
                   className="inline-flex items-center justify-center
                   px-6 py-2

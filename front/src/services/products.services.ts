@@ -9,7 +9,8 @@ export const getAllProducts = async() => {
         const products: Product[] = await res.json();
         return products;
     } catch (error: any) {
-        throw new Error (error);
+        console.error("Error en fetch getAllProducts:", error);
+        throw new Error (error.message || "Error desconocido");
     }
 };
 
