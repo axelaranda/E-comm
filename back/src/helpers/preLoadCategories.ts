@@ -7,15 +7,15 @@ interface ICategory {
 }
 
 const categoriesToPreLoad: ICategory[] = [
-    { name: 'Smartphones' },
-    { name: 'Laptops' },
-    { name: 'Tablets' },
-    { name: 'Headphones' },
-    { name: 'Cameras' },
-    { name: 'Printers' },
-    { name: 'Monitors' },
-    { name: 'Storage' },
-    { name: 'Accesories' },
+    { name: 'Máquinas de gimnasio' },
+    { name: 'Elementos de fitness' },
+    { name: 'Suplementos' },
+    { name: 'Alimentación saludable' },
+    { name: 'Formaciones y cursos' },
+    { name: 'Libros' },
+    { name: 'Indumentaria sport' },
+    { name: 'Elementos deportivos' },
+    { name: 'Tecnología' },
 ];
 
 export const preLoadCategories = async () => {
