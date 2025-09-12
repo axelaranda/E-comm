@@ -37,7 +37,7 @@ const NavBar = () => {
                   transition 
                   duration-300 
                   ease-in-out" href={navigationitem.route}>
-                    {navigationitem.name}
+                                    {navigationitem.icon ?? navigationitem.name}
                 </Link>
                 </div>
             )

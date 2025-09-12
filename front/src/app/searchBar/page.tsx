@@ -72,18 +72,30 @@ export default function SearchBar() {
         />
         <button
           onClick={() => goToResults()}
-          className="rounded-full px-3 py-2 text-sm md:text-base font-poppins bg-blue-600 text-white hover:bg-blue-700 transition duration-300 
-                  ease-in-out cursor-pointer"
+          className="transition duration-300 ease-in-out cursor-pointer"
         >
-          Buscar
+            <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-4 h-4 md:w-5 md:h-5 stroke-2"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            >
+            <circle cx="11" cy="11" r="7" />
+            <path d="M16 16 L22.5 22.5" strokeWidth="3.2"/>
+            </svg>
         </button>
       </div>
 
       {open && (
         <div className="absolute z-50 mt-2 w-full overflow-hidden rounded-2xl border bg-white shadow-xl">
-          {loading && <div className="px-4 py-3 text-sm text-gray-500 font-poppins">Buscando…</div>}
+          {loading && <div className="px-4 py-3 text-sm text-gray-500 font-roboto">Buscando…</div>}
           {!loading && items.length === 0 && (
-            <div className="px-4 py-3 text-sm text-gray-500 font-poppins">Sin resultados</div>
+            <div className="px-4 py-3 text-sm text-gray-500 font-roboto">Sin resultados</div>
           )}
           <ul role="listbox">
             {items.map((it, i) => (
@@ -114,7 +126,7 @@ export default function SearchBar() {
           {!!q && (
             <button
               onClick={() => goToResults()}
-              className="w-full border-t px-4 py-3 text-left text-sm text-blue-700 hover:bg-gray-50 font-poppins "
+              className="w-full border-t px-4 py-3 text-left text-sm text-blue-700 hover:bg-gray-50 font-roboto"
             >
               Ver todos los resultados para “{q}”
             </button>
