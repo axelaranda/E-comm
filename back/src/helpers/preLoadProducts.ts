@@ -17,7 +17,7 @@ const productsToPreLoad: IProduct[] = [
     price: 1199,
     description:
       "Ideal para trabajar la espalda",
-    image: "https://www.sagitariodigital.com.ar/wp-content/uploads/2024/09/iph-16-pro-2.jpg",
+    image: "https://acdn-us.mitiendanube.com/stores/002/280/059/products/dorsalera-remo-3aca321c4c9b97e59617264984278318-640-0.png",
     categoryId: 1,
     stock: 15,
   },
@@ -27,7 +27,7 @@ const productsToPreLoad: IProduct[] = [
     price: 1399,
     description:
       "Para entrenar la potencia",
-    image: "https://laptopmedia.com/wp-content/uploads/2024/08/1-30.jpg",
+    image: "https://http2.mlstatic.com/D_NQ_NP_843771-MLA77685042716_072024-O.webp",
     categoryId: 2,
     stock: 12,
   },
@@ -37,7 +37,7 @@ const productsToPreLoad: IProduct[] = [
     price: 1299,
     description:
       "Para ganar masa muscular rápidamente",
-    image: "https://www.apple.com/newsroom/images/product/mac/standard/Apple_new-macbookair-wallpaper-screen_11102020_big.jpg.large.jpg",
+    image: "https://cdn.newgarden.com.ar/media/catalog/product/cache/dda7253a1a2f6711745de410175d10f8/w/h/whey-x-pro-ena-double-rich-chocolate-x-1-kg.jpg",
     categoryId: 3,
     stock: 10,
   },
@@ -47,7 +47,7 @@ const productsToPreLoad: IProduct[] = [
     price: 499,
     description:
       "Ideal para tener mucha energía antes de entrenar",
-    image: "https://www.apple.com/newsroom/images/2024/09/introducing-apple-watch-series-10/article/Apple-Watch-Series-10-watch-face-Flux-240909_inline.jpg.large.jpg",
+    image: "https://ebtshopper.com/wp-content/uploads/2022/06/Granola.jpg",
     categoryId: 4,
     stock: 18,
   },
@@ -57,7 +57,7 @@ const productsToPreLoad: IProduct[] = [
     price: 249,
     description:
       "Para que te dediques a lo que más te gusta y armes rutinas personalizadas",
-    image: "https://cdn-ipoint.waugi.com.ar/25134-large_default/apple-airpods-pro-2da-generacion.jpg",
+    image: "https://cdn.euroinnova.edu.es/img/subidasEditor/cual%20es%20la%20diferencia%20entre%20personal%20trainer%20y%20preparador%20fisico-1600062999.jpg",
     categoryId: 5,
     stock: 30,
   },
@@ -66,7 +66,7 @@ const productsToPreLoad: IProduct[] = [
     price: 99,
     description:
       "ideal para aprender a utilizar al máximo la capacidad de tu mente y dominar en tu disciplina",
-    image: "https://www.apple.com/newsroom/images/2024/07/apple-introduces-homepod-mini-in-midnight/tile/Apple-HomePod-mini-midnight-lp.jpg.news_app_ed.jpg",
+    image: "https://www.quade.com.ar/30822-large_default/la-mente-del-deportista.jpg",
     categoryId: 6,
     stock: 25,
   },
@@ -75,7 +75,7 @@ const productsToPreLoad: IProduct[] = [
     price: 190,
     description:
       "ideal para ir a correr cómodamente",
-    image: "https://www.apple.com/newsroom/images/2024/07/apple-introduces-homepod-mini-in-midnight/tile/Apple-HomePod-mini-midnight-lp.jpg.news_app_ed.jpg",
+    image: "https://www.digitalsport.com.ar/files/products/6482412f59b5f-588364-500x500.jpg",
     categoryId: 7,
     stock: 32,
   },
@@ -84,7 +84,7 @@ const productsToPreLoad: IProduct[] = [
     price: 43,
     description:
       "Para luchas en entrenamientos y torneos",
-    image: "https://www.apple.com/newsroom/images/2024/07/apple-introduces-homepod-mini-in-midnight/tile/Apple-HomePod-mini-midnight-lp.jpg.news_app_ed.jpg",
+    image: "https://ss-static-001.esmsv.com/r/content/host1/db4ff25de96683d8cf97cec22dd71cc8//img/products/AajngHsoVc.webp",
     categoryId: 8,
     stock: 250,
   },
@@ -93,7 +93,7 @@ const productsToPreLoad: IProduct[] = [
     price: 54,
     description:
       "Para medir con precisión tus latidos y ver cuánto más podés exigirte",
-    image: "https://www.apple.com/newsroom/images/2024/07/apple-introduces-homepod-mini-in-midnight/tile/Apple-HomePod-mini-midnight-lp.jpg.news_app_ed.jpg",
+    image: "https://http2.mlstatic.com/D_632614-MLA90644815158_082025-O.jpg",
     categoryId: 9,
     stock: 5,
   },
