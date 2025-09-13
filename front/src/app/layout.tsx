@@ -4,6 +4,7 @@ import "./globals.css";
 import NavBar from "@/components/NavBar";
 import { Footer } from "@/components/Footer";
 import { AuthProvider } from "./context/AuthContext";
+import { CartProvider } from "./context/CartContext";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -35,11 +36,13 @@ export default function RootLayout({
         className={`${poppins.variable} ${roboto.variable} antialiased min-h-screen flex flex-col`}
       >
        <AuthProvider>
+       <CartProvider>
         <>
          <NavBar/>
          {children}
          <Footer/>
         </>
+       </CartProvider>
        </AuthProvider>
       </body>
     </html>

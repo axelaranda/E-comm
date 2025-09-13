@@ -9,7 +9,7 @@ interface CartContextProps {
     removeFromCart: (productId: number) => void;
     clearCart: () => void;
     getIdItems: () => number[];
-    getTotal: () => void;
+    getTotal: () => number;
     getItemCount: () => number;
 }
 
