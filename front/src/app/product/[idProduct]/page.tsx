@@ -4,10 +4,12 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Product } from "@/interfaces/product.interface";
 import Image from "next/image";
+import { useCart } from "@/app/context/CartContext";
 
 export default function ProductDetail() {
   const params = useParams()
   const [productData, setProductData] = useState<Product | null>(null)
+  const {addToCart} = useCart()
 
   useEffect(() => {
     console.log(params.idProduct)
@@ -18,7 +20,12 @@ export default function ProductDetail() {
     fetchProductById()
   }, [params.idProduct]);
 
-  if (!productData) return <p className="font-roboto bg-custom-ultralight">Cargando...</p>
+  if (!productData) return <p className="font-roboto">Cargando...</p>
+
+  const handleAddCart = () => {
+       addToCart(productData)
+       alert("Item agregado al carrito")
+  }
 
   return (
     
@@ -46,11 +53,12 @@ export default function ProductDetail() {
             <button
               className="px-5 py-2 rounded-full cursor-pointer bg-blue-600 text-white font-poppins hover:bg-blue-700 transition"
               type="button"
+              onClick={handleAddCart}
             >
               Agregar al carrito
             </button>
             <button
-              className="px-5 py-2 rounded-full cursor-pointer font-poppins border border-gray-300 text-gray-800 hover:bg-gray-50 transition"
+              className="px-5 py-2 rounded-full cursor-pointer font-poppins border border-gray-300 text-white bg-green-600 hover:bg-green-700 transition"
               type="button"
             >
               Comprar ahora

@@ -1,6 +1,7 @@
 "use client"
 import { Product } from "@/interfaces/product.interface"
 import { createContext, useContext, useEffect, useState } from "react";
+import { useAuth } from "./AuthContext";
 
 interface CartContextProps {
     cartItems: Product[];
@@ -27,6 +28,7 @@ interface CartProviderProps {
 }
 
 export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
+    const {dataUser} = useAuth()
     const [cartItems, setCartItems] = useState<Product[]>([])
 
      useEffect(() => {
@@ -45,6 +47,10 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
      }, [])
 
     const addToCart = (product: Product) => {
+        if(!dataUser) {
+            alert("Tenés que ingresar para agregar ítems")
+            return
+        }
         const productExist = cartItems.some(item => item.id === product.id)
         if(productExist){
             alert("El producto ya fue agregado")
