@@ -7,6 +7,7 @@ interface CartContextProps {
     addToCart: (product: Product) => void;
     removeFromCart: (productId: number) => void;
     clearCart: () => void;
+    getIdItems: () => number[];
     getTotal: () => void;
     getItemCount: () => number;
 }
@@ -16,6 +17,7 @@ const CartContext = createContext<CartContextProps>({
     addToCart: () => {},
     removeFromCart: () => {},
     clearCart: () => {},
+    getIdItems: () => [],
     getTotal: () => 0,
     getItemCount: () => 0,
 })
@@ -66,9 +68,12 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
             localStorage.removeItem("cart")
         }
      }
+     const getIdItems = () => {
+        return cartItems.map((item) => item.id)
+     }
 
      return(
-        <CartContext.Provider value={{cartItems, addToCart, removeFromCart, getTotal, clearCart, getItemCount}}>
+        <CartContext.Provider value={{cartItems, addToCart, removeFromCart, getTotal, clearCart, getItemCount, getIdItems}}>
             {children}
         </CartContext.Provider>
      )
@@ -78,4 +83,5 @@ export const useCart = (): CartContextProps => {
     const context = useContext(CartContext)
     return context
 }
+
 
