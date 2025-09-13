@@ -21,6 +21,7 @@ export enum PATHROUTES  {
     CATEGORIES = "/categorias",
     CART = "/carrito",
     VENDER = "/vender",
+    DASHBOARD = "/dashboard",
 }
 
 export const navItems: { name?: string; route: string; icon?: ReactNode }[] = [
@@ -35,5 +36,9 @@ export const navItems: { name?: string; route: string; icon?: ReactNode }[] = [
     {
         name: "Vender",
         route: PATHROUTES.VENDER,
+    },
+    {
+      name: "Panel",
+      route: PATHROUTES.DASHBOARD,
     },
 ]

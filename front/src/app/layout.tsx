@@ -21,7 +21,7 @@ const roboto = Roboto({
 
 export const metadata: Metadata = {
   title: "Idun",
-  description: "Fitness, wellness y bienestar",
+  description: "Fitness y wellness",
 };
 
 export default function RootLayout({
