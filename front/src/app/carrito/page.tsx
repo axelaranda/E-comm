@@ -4,6 +4,8 @@ import React from "react";
 import { useCart } from "../context/CartContext";
 import Link from "next/link";
 import { Product } from "@/interfaces/product.interface";
+import { createOrder } from "@/services/orders.services";
+import { useAuth } from "../context/AuthContext";
 
 const Cart = () => {
   const {
@@ -11,11 +13,21 @@ const Cart = () => {
     clearCart,
     getItemCount,
     getTotal,
+    getIdItems,
     removeFromCart,
   } = useCart();
 
   const isEmpty = !cartItems || cartItems.length === 0;
 
+  const {dataUser} = useAuth()
+
+  const handleCheckOut = async() => {
+    try{
+       await createOrder(getIdItems(), dataUser?.token)
+    } catch(error) {
+       
+    }
+  }
 
   const formatCurrency = (n: number) =>
     n.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
@@ -199,15 +211,12 @@ const Cart = () => {
 
                 <button
                   type="button"
-                  disabled={isEmpty}
-                  className="mt-4 w-full rounded-full font-poppins bg-blue-600 px-4 py-3 text-sm text-white shadow-sm hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition"
+                  onClick={handleCheckOut}
+                  className="mt-4 w-full rounded-full font-poppins bg-green-500 px-4 py-3 text-sm text-white shadow-sm hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition"
                 >
-                  Finalizar compra
+                  {!dataUser ? "Ingresá para comprar" : "Finalizar compra"}
                 </button>
 
-                <p className="mt-3 text-[12px] font-roboto text-neutral-500 leading-relaxed">
-                  Al continuar aceptás nuestros Términos y Condiciones y la Política de Privacidad
-                </p>
               </div>
 
               {/* Beneficios */}
