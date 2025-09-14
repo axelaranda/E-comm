@@ -111,7 +111,7 @@ const Cart = () => {
                               <button
                                 type="button"
                                 onClick={() => removeFromCart(item?.id)}
-                                className="text-sm font-roboto text-neutral-400 hover:text-red-500 transition"
+                                className="text-sm font-roboto text-white bg-red-500 hover:bg-red-600 transition"
                                 aria-label="Quitar producto"
                               >
                                 &times;
@@ -144,7 +144,7 @@ const Cart = () => {
                   <div className="flex items-center justify-between gap-3 p-4 border-t bg-neutral-50/50">
                     <Link
                       href="/"
-                      className="rounded-full text-sm font-poppins text-neutral-700 hover:text-neutral-900 underline-offset-4 hover:underline"
+                      className="rounded-full text-sm font-poppins bg-green-500 text-white hover:bg-green-600 underline-offset-4 hover:underline"
                     >
                       Seguir comprando
                     </Link>
@@ -152,7 +152,7 @@ const Cart = () => {
                     <button
                       type="button"
                       onClick={clearCart}
-                      className="rounded-full border border-neutral-300 font-poppins bg-white px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-50"
+                      className="rounded-full border border-neutral-300 font-poppins bg-red-500 px-4 py-2 text-sm text-white hover:bg-red-600"
                     >
                       Vaciar carrito
                     </button>
