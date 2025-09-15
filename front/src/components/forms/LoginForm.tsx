@@ -22,7 +22,7 @@ function LoginForm () {
         <form className="flex flex-col font-roboto bg-custom-light p-6 border rounded-xl" onSubmit={formik.handleSubmit}>
             <label htmlFor="email">Correo electrónico</label>
             <input 
-            className="border rounded-xl px-2 py-1"
+            className="border rounded-full px-2 py-1"
             id="email" 
             name="email" 
             type="email" 
@@ -36,7 +36,7 @@ function LoginForm () {
             {formik.errors.email}</p> : null}
             <label htmlFor="password">Contraseña</label>
             <input 
-            className="border rounded-xl px-2 py-1"
+            className="border rounded-full px-2 py-1"
             id="password"
             name="password"
             type="password"
