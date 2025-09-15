@@ -24,6 +24,7 @@ const Cart = () => {
   const handleCheckOut = async() => {
     try{
        await createOrder(getIdItems(), dataUser?.token)
+       clearCart()
     } catch(error) {
        
     }
