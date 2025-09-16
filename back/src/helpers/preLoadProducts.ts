@@ -103,7 +103,7 @@ const productsToPreLoad: IProduct[] = [
     description:
       "Antisépctico, analgésico y antiinflamatorio",
     image: "https://phoenixliposuction.com/wp-content/uploads/2024/10/essentialOils-899747886-770x533-1_jpg.webp",
-    categoryId: 9,
+    categoryId: 10,
     stock: 23105,
   },
   {
@@ -112,8 +112,17 @@ const productsToPreLoad: IProduct[] = [
     description:
       "Hidrata, nutre y protege la piel del rostro",
     image: "https://pedidosfarma.vtexassets.com/arquivos/ids/205073-800-800?v=638494163426270000&width=800&height=800&aspect=true",
-    categoryId: 9,
+    categoryId: 11,
     stock: 4352,
+  },
+  {
+    name: "App fitness",
+    price: 13,
+    description:
+      "Ideal para rastrear las calorías que consumis y armar un plan de entrenamiento adecuado para vos",
+    image: "https://img.freepik.com/vector-gratis/plantilla-aplicacion-fitness-gradient_23-2151095465.jpg?semt=ais_incoming&w=740&q=80",
+    categoryId: 12,
+    stock: 999999999,
   },
 ];
 
