@@ -16,6 +16,8 @@ const categoriesToPreLoad: ICategory[] = [
     { name: 'Indumentaria sport' },
     { name: 'Elementos deportivos' },
     { name: 'Tecnología' },
+    { name: 'Aromaterapia' },
+    { name: 'Skincare' },
 ];
 
 export const preLoadCategories = async () => {
