@@ -59,7 +59,7 @@ const productsToPreLoad: IProduct[] = [
       "Para que te dediques a lo que más te gusta y armes rutinas personalizadas",
     image: "https://cdn.euroinnova.edu.es/img/subidasEditor/cual%20es%20la%20diferencia%20entre%20personal%20trainer%20y%20preparador%20fisico-1600062999.jpg",
     categoryId: 5,
-    stock: 99999999999,
+    stock: 999999,
   },
   {
     name: "Libro sobre mentalidad",
@@ -122,7 +122,7 @@ const productsToPreLoad: IProduct[] = [
       "Ideal para rastrear las calorías que consumis y armar un plan de entrenamiento adecuado para vos",
     image: "https://img.freepik.com/vector-gratis/plantilla-aplicacion-fitness-gradient_23-2151095465.jpg?semt=ais_incoming&w=740&q=80",
     categoryId: 12,
-    stock: 999999999,
+    stock: 999999,
   },
 ];
 
