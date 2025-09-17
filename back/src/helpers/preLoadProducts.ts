@@ -75,7 +75,7 @@ const productsToPreLoad: IProduct[] = [
     price: 19,
     description:
       "ideal para ir a correr cómodamente",
-    image: "https://www.digitalsport.com.ar/files/products/6482412f59b5f-588364-500x500.jpg",
+    image: "https://d22fxaf9t8d39k.cloudfront.net/bf908ee5137f55dd437f0b9eac613a6f36ed2a2261c1a08ea8d4df31b64fd63a77067.jpg",
     categoryId: 7,
     stock: 89,
   },
