@@ -4,7 +4,7 @@ import { RegisterFormValuesTypes } from "@/validators/registerSchema";
 
 export const registerUser = async (userData: RegisterFormValuesTypes) => {
     try {
-        const response = await fetch("http://localhost:3000/users/register", {
+        const response = await fetch("http://localhost:3005/users/register", {
             method: "POST",
             headers: {
                 "Content-type": "aplication/json",
@@ -24,7 +24,7 @@ export const registerUser = async (userData: RegisterFormValuesTypes) => {
 
 export const loginUser = async (userData: LoginFormValuesTypes) => {
     try {
-        const response = await fetch("http://localhost:3000/users/login", {
+        const response = await fetch("http://localhost:3005/users/login", {
             method: "POST",
             headers: {
                 "Content-type": "aplication/json",

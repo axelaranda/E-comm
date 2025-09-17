@@ -1,6 +1,6 @@
 export const createOrder = async (products: number[], token: string) => {
     try{
-        const res = await fetch("http://localhost:3000/orders", {
+        const res = await fetch("http://localhost:3005/orders", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

@@ -3,7 +3,7 @@ import { Product } from "@/interfaces/product.interface";
 
 export const getAllProducts = async() => {
   try {
-    const res = await fetch("http://localhost:3000/products", {
+    const res = await fetch("http://localhost:3005/products", {
       method: "GET"
     });
     if (!res.ok) {
