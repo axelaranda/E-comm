@@ -36,12 +36,6 @@ const Cart = () => {
   return (
     <main className="min-h-screen bg-custom-ultralight">
       <div className="mx-auto w-full max-w-6xl px-4 py-8">
-        {/* Migas + Título */}
-        <nav className="text-sm text-neutral-500 font-poppins mb-3">
-          <span className="hover:text-neutral-700 rounded-full cursor-pointer">Inicio</span>
-          <span className="mx-2">/</span>
-          <span className="text-neutral-700 rounded-full">Carrito</span>
-        </nav>
 
         <div className="flex items-end justify-between gap-4">
           <div>
@@ -66,10 +60,10 @@ const Cart = () => {
         <section className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Lista de productos */}
           <div className="lg:col-span-2">
-            <div className="rounded-full border bg-white shadow-sm">
+            <div className="rounded-xl border bg-white shadow-sm">
               {isEmpty ? (
                 <div className="p-10 text-center">
-                  <div className="mx-auto mb-4 h-16 w-16 rounded-full border flex items-center justify-center text-neutral-400">
+                  <div className="mx-auto mb-4 h-16 w-16 rounded-xl border flex items-center justify-center text-neutral-400">
                     🛒
                   </div>
                   <h2 className="text-lg font-roboto text-neutral-900">Tu carrito está vacío</h2>
@@ -117,8 +111,7 @@ const Cart = () => {
                             {item.description}
                               </p>
                             )}
-      {/* Si preferís mostrar la categoría: */}
-      {/* <p className="text-xs text-neutral-400">Cat #{item.categoryId}</p> */}
+      
                             </div>
 
                               <button
@@ -178,7 +171,7 @@ const Cart = () => {
           {/* Resumen del pedido */}
           <aside className="lg:col-span-1">
             <div className="sticky top-6 space-y-4">
-              <div className="rounded-full border bg-white p-4 shadow-sm">
+              <div className="rounded-xl border bg-white p-4 shadow-sm">
                 <h2 className="text-sm font-roboto text-neutral-900">Resumen</h2>
 
                 <dl className="mt-3 space-y-2 text-sm">
@@ -192,7 +185,9 @@ const Cart = () => {
                   {/* Envío y descuentos son placeholders visuales; ajustá según tu negocio */}
                   <div className="flex items-center justify-between">
                     <dt className="text-neutral-500">Envío</dt>
-                    <dd className="text-emerald-600 font-medium">Gratis</dd>
+                    <dd className="text-emerald-600 font-medium">
+                      {formatCurrency(getTotal())}
+                    </dd>
                   </div>
 
                   <div className="flex items-center justify-between">
@@ -202,7 +197,7 @@ const Cart = () => {
 
                   <div className="h-px bg-neutral-100 my-2" />
 
-                  <div className="flex items-center font-roboto ruounded-full justify-between">
+                  <div className="flex items-center font-roboto ruounded-xl justify-between">
                     <dt className="text-neutral-900">Total</dt>
                     <dd className="text-neutral-900">
                       {formatCurrency(getTotal())}
@@ -221,7 +216,7 @@ const Cart = () => {
               </div>
 
               {/* Beneficios */}
-              <div className="rounded-full border bg-white p-4 shadow-sm">
+              <div className="rounded-xl border bg-white p-4 shadow-sm">
                 <ul className="grid grid-cols-1 gap-3 text-sm">
                   <li className="flex items-start gap-3">
                     <span className="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full border text-xs">

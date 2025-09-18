@@ -48,16 +48,28 @@ export default function SearchBar() {
   }
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (!open || !items.length) return
-    if (e.key === "ArrowDown") { e.preventDefault(); setActive((p) => (p + 1) % items.length) }
-    if (e.key === "ArrowUp")   { e.preventDefault(); setActive((p) => (p - 1 + items.length) % items.length) }
-    if (e.key === "Enter")     { 
-      e.preventDefault()
-      const pick = items[active]
-      if (pick?.slug) router.push(`/product/${pick.slug}`)
-      else goToResults(pick?.name)
+  if (e.key === "Enter") {
+    e.preventDefault();
+    if (open && items.length > 0) {
+      const pick = items[active];
+      if (pick) {
+        // si tenés slug real usalo, si no navega por id
+        pick.slug ? router.push(`/products/${pick.slug}`) : router.push(`/products/${pick.id}`);
+      } else {
+        goToResults();
+      }
+    } else {
+      goToResults(); 
     }
+    return;
   }
+
+  if (!open || !items.length) return;
+
+  if (e.key === "ArrowDown") { e.preventDefault(); setActive((p) => (p + 1) % items.length); }
+  if (e.key === "ArrowUp")   { e.preventDefault(); setActive((p) => (p - 1 + items.length) % items.length); }
+};
+
 
   return (
     <div ref={boxRef} className="relative w-full max-w-2xl">

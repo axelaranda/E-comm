@@ -1,8 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-
-type Category = { id: number; name: string };
+import { isStocklessCategory } from "../config/categories";
+import type { Category } from "../config/categories";
 
 type ProductCreate = {
   name: string;
@@ -25,7 +25,7 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
     name: "",
     description: "",
     price: "",
-    stock: "1",
+    stock: "",
     image: "",
     categoryId: "",
   });
@@ -37,9 +37,8 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
     [categories, data.categoryId]
   );
   const hideStock = useMemo(() => {
-    const n = (selectedCategory?.name || "").toLowerCase();
-    return n.includes("Apps") || n.includes("Cursos");
-  }, [selectedCategory]);
+     return selectedCategory ? isStocklessCategory(selectedCategory.name) : false;
+}, [selectedCategory]);
 
   const errors = useMemo(() => {
     const e: Record<string, string> = {};
@@ -82,7 +81,6 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          // Authorization: `Bearer ${token}` // si tu API lo pide
         },
         body: JSON.stringify(body),
       });
@@ -104,73 +102,107 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
       <div className="mx-auto w-full max-w-3xl">
         <h1 className="text-3xl font-poppins text-custom-dark mb-6">Publicá tu producto</h1>
 
-        <form onSubmit={onSubmit} className="bg-custom-light rounded-2xl shadow-sm border p-4 sm:p-6 grid gap-4">
-          {/* Nombre */}
+        <form onSubmit={onSubmit} className="bg-custom-light rounded-xl shadow-sm border p-4 sm:p-6 grid gap-4">
+          
           <div>
             <label className="block text-sm font-roboto mb-1">Nombre *</label>
             <input
               value={data.name}
               onChange={(e) => onChange("name", e.target.value)}
               onBlur={() => setTouched((t) => ({ ...t, name: true }))}
-              className="w-full rounded-lg border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-full border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
               placeholder="Ej: Barra olímpica 20kg"
               maxLength={120}
             />
             {touched.name && errors.name && <p className="text-sm text-red-600 mt-1">{errors.name}</p>}
           </div>
 
-          {/* Descripción */}
           <div>
             <label className="block text-sm font-roboto mb-1">Descripción *</label>
             <textarea
               value={data.description}
               onChange={(e) => onChange("description", e.target.value)}
               onBlur={() => setTouched((t) => ({ ...t, description: true }))}
-              className="w-full min-h-28 rounded-lg border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full min-h-28 rounded-xl border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
               placeholder="Características, estado, garantía, entrega, etc."
               maxLength={2000}
             />
             {touched.description && errors.description && <p className="text-sm text-red-600 mt-1">{errors.description}</p>}
           </div>
 
-          {/* Precio + Servicio */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="sm:col-span-2">
               <label className="block text-sm font-roboto mb-1">Precio (ARS) *</label>
               <input
+                type="number"
+                min="0"
                 inputMode="decimal"
-                value={data.price}
                 onChange={(e) => onChange("price", e.target.value)}
-                onBlur={() => setTouched((t) => ({ ...t, price: true }))}
-                className="w-full rounded-lg border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
+                onKeyDown={(e) => {
+                if (["e", "E", "+", "-"].includes(e.key)) e.preventDefault();
+                 }}
+                className="w-full rounded-full border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
                 placeholder="Ej: 250000"
               />
               {touched.price && errors.price && <p className="text-sm text-red-600 mt-1">{errors.price}</p>}
             </div>
            </div>
            
-          {/* Categoría + Stock */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="sm:col-span-2">
-              <label className="block text-sm font-roboto mb-1">Categoría *</label>
-              <select
-                value={data.categoryId}
-                onChange={(e) => onChange("categoryId", e.target.value)}
-                onBlur={() => setTouched((t) => ({ ...t, categoryId: true }))}
-                className="w-full rounded-lg border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
-              >
-                <option value="">Seleccioná una categoría</option>
-                {categories.map((c) => (
-                  <option key={c.id} value={String(c.id)}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-              {touched.categoryId && errors.categoryId && <p className="text-sm text-red-600 mt-1">{errors.categoryId}</p>}
-            </div>                     
-          </div>
+<div>
+  <label className="block text-sm font-roboto mb-1">Categoría *</label>
 
-          {/* Imagen */}
+  {categories.length === 0 ? (
+    <p className="text-sm text-red-600">
+      No hay categorías configuradas en el front
+    </p>
+  ) : (
+    <>
+      <select
+        value={data.categoryId}
+        onChange={(e) => onChange("categoryId", e.target.value)}
+        onBlur={() => setTouched((t) => ({ ...t, categoryId: true }))}
+        className="w-full rounded-full border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
+      >
+        <option value="">Seleccioná una categoría</option>
+        {categories.map((c) => (
+          <option key={c.id} value={String(c.id)}>
+            {c.name}
+          </option>
+        ))}
+      </select>
+
+      {touched.categoryId && errors.categoryId && (
+        <p className="text-sm text-red-600 mt-1">{errors.categoryId}</p>
+      )}
+
+      {selectedCategory && (
+        <p className="text-xs text-gray-600 mt-1">
+          {hideStock
+            ? "Esta categoría no requiere stock (Apps/Cursos)"
+            : "Esta categoría requiere stock"}
+        </p>
+      )}
+    </>
+  )}
+</div>
+
+{!hideStock && (
+  <div>
+    <label className="block text-sm font-roboto mb-1">Stock *</label>
+    <input
+      inputMode="numeric"
+      value={data.stock}
+      onChange={(e) => onChange("stock", e.target.value)}
+      onBlur={() => setTouched((t) => ({ ...t, stock: true }))}
+      className="w-full rounded-full border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
+      placeholder="Ej: 1"
+    />
+    {touched.stock && errors.stock && (
+      <p className="text-sm text-red-600 mt-1">{errors.stock}</p>
+    )}
+  </div>
+)}
+
           <div>
             <label className="block text-sm font-roboto mb-1">Imagen (URL)</label>
             <input
@@ -178,13 +210,12 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
               value={data.image}
               onChange={(e) => onChange("image", e.target.value)}
               onBlur={() => setTouched((t) => ({ ...t, image: true }))}
-              className="w-full rounded-lg border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-full border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
               placeholder="https://tusitio.com/imagen.jpg"
             />
             {touched.image && errors.image && <p className="text-sm text-red-600 mt-1">{errors.image}</p>}
           </div>
 
-          {/* Acciones */}
           <div className="flex items-center justify-end gap-3 pt-2">
             <button
               type="button"
