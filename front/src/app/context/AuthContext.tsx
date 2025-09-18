@@ -1,6 +1,7 @@
 "use client"
 import { userSessionInterface } from "@/interfaces/userSession.interface"
 import { createContext, useContext, useEffect, useState } from "react"
+import { useCart } from "./CartContext"
 
 interface AuthContextProps {
     dataUser: userSessionInterface | null
@@ -19,8 +20,9 @@ interface AuthProviderProps {
 }
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
-
     const [dataUser, setDataUser] = useState<userSessionInterface | null>(null)
+    const {clearCart} = useCart()
+
     useEffect(() => {
         if(dataUser) {
             localStorage.setItem("userSession", JSON.stringify(dataUser))
@@ -38,6 +40,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
 
     const logout = () => {
         setDataUser(null)
+        clearCart()
         if(typeof window !== "undefined" && window.localStorage) {
             localStorage.removeItem("userSession");
         }

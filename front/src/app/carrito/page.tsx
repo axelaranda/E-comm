@@ -55,10 +55,9 @@ const Cart = () => {
             </button>
           )}
         </div>
-
-        {/* Grid principal */}
+        
         <section className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Lista de productos */}
+          
           <div className="lg:col-span-2">
             <div className="rounded-xl border bg-white shadow-sm">
               {isEmpty ? (
@@ -105,7 +104,6 @@ const Cart = () => {
                             {item.name}
                                   </h3>
 
-      {/* Mostramos descripción si existe */}
                         {item.description && (
                              <p className="text-sm text-neutral-500 font-roboto line-clamp-2">
                             {item.description}
@@ -146,7 +144,6 @@ const Cart = () => {
                     })}
                   </ul>
 
-                  {/* Acciones lista */}
                   <div className="flex items-center justify-between gap-3 p-4 border-t bg-neutral-50/50">
                     <Link
                       href="/"
@@ -168,7 +165,6 @@ const Cart = () => {
             </div>
           </div>
 
-          {/* Resumen del pedido */}
           <aside className="lg:col-span-1">
             <div className="sticky top-6 space-y-4">
               <div className="rounded-xl border bg-white p-4 shadow-sm">
@@ -182,7 +178,6 @@ const Cart = () => {
                     </dd>
                   </div>
 
-                  {/* Envío y descuentos son placeholders visuales; ajustá según tu negocio */}
                   <div className="flex items-center justify-between">
                     <dt className="text-neutral-500">Envío</dt>
                     <dd className="text-emerald-600 font-medium">
@@ -215,7 +210,6 @@ const Cart = () => {
 
               </div>
 
-              {/* Beneficios */}
               <div className="rounded-xl border bg-white p-4 shadow-sm">
                 <ul className="grid grid-cols-1 gap-3 text-sm">
                   <li className="flex items-start gap-3">
