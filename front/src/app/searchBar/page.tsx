@@ -66,7 +66,7 @@ export default function SearchBar() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={onKeyDown}
-          placeholder="Buscá productos, marcas y más…"
+          placeholder="Buscá productos"
           className="w-full outline-none text-sm md:text-base"
           aria-label="Buscar productos"
         />

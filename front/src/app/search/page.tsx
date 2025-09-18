@@ -1,6 +1,5 @@
 import SearchCard from "@/components/SearchCard";
-
-type Product = { id:number; name:string; description:string; price:number; image:string; };
+import { Product } from "@/interfaces/product.interface";
 
 export default async function SearchPage({ searchParams }: { searchParams:{ q?:string } }) {
   const q = (searchParams.q ?? "").trim();
