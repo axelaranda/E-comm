@@ -14,14 +14,14 @@ export default async function SearchPage({ searchParams }: { searchParams:{ q?:s
 
   return (
     <div className="bg-custom-ultralight">
-      <h1 className="text-2xl font-roboto mb-3">
+      <h1 className="text-2xl font-roboto ml-3 mt-3">
         Resultados para <span className="text-blue-600">“{q}”</span>
       </h1>
 
       {results.length === 0 ? (
         <p className="text-gray font-roboto">No encontramos productos que coincidan</p>
       ) : (
-        <ul className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 p-6">
           {results.map((product) => (
             <li key={product.id}>
               <SearchCard product={product} />

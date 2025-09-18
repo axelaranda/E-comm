@@ -1,8 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useCart } from "@/app/context/CartContext";
-
-type Product = { id:number; name:string; description:string; price:number; image:string; };
+import { Product } from "@/interfaces/product.interface";
 
 export default function SearchCard({ product }: { product: Product }) {
   const { addToCart } = useCart();
