@@ -30,7 +30,7 @@ export default function SearchBar() {
     timerRef.current = setTimeout(async () => {
       try {
         setLoading(true)
-        const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&limit=6`)
+        const res = await fetch(`/route?q=${encodeURIComponent(q)}&limit=6`)
         const data = await res.json()
         setItems(data?.results ?? [])
         setOpen(true)

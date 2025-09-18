@@ -1,20 +1,43 @@
 import SearchCard from "@/components/SearchCard";
 import { Product } from "@/interfaces/product.interface";
+import { CATEGORIES } from "@/app/config/categories";
+
+function normalize(s: string) {
+  return (s ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
 
 export default async function SearchPage({ searchParams }: { searchParams:{ q?:string } }) {
   const q = (searchParams.q ?? "").trim();
+  const base = process.env.BACKEND_URL ?? "http://localhost:3005";
 
-  const results: Product[] = q
-    ? await fetch(
-        `${process.env.BACKEND_URL ?? "http://localhost:3005"}/products?search=${encodeURIComponent(q)}`,
-        { cache: "no-store" }
-      ).then((r) => (r.ok ? r.json() : []))
-    : [];
+  const query = encodeURIComponent(q);
+  const url = `${base}/products${q ? `?search=${query}&q=${query}` : ""}`;
+
+  const res = await fetch(url, { cache: "no-store" });
+  const raw: Product[] = res.ok ? ((await res.json()) as Product[]) : [];
+
+  const nq = normalize(q);
+  const catById = new Map<number, string>(CATEGORIES.map(c => [c.id, normalize(c.name)]));
+
+  const results: Product[] = nq
+    ? raw.filter((p) => {
+        const name = normalize(p.name);
+        const desc = normalize(p.description ?? "");
+        const cat = normalize(catById.get(p.categoryId) ?? "");
+        return name.includes(nq) || desc.includes(nq) || cat.includes(nq);
+      })
+    : raw;
 
   return (
     <div className="bg-custom-ultralight">
-      <h1 className="text-2xl font-roboto ml-3 mt-3">
-        Resultados para <span className="text-blue-600">“{q}”</span>
+           <h1 className="text-2xl font-roboto ml-3 mt-3">
+        {q
+          ? <>Resultados para <span className="text-blue-600">“{q}”</span></>
+          : "Todos los productos"}
       </h1>
 
       {results.length === 0 ? (
