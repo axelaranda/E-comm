@@ -30,15 +30,15 @@ export const navItems: { name?: string; route: string; icon?: ReactNode }[] = [
         route: PATHROUTES.CATEGORIES,
     },
     {
-        icon: CartIcon,
-        route: PATHROUTES.CART,
-    },
-    {
         name: "Vender",
         route: PATHROUTES.VENDER,
     },
     {
-      name: "Panel",
-      route: PATHROUTES.DASHBOARD,
+        name: "Mis compras",
+        route: PATHROUTES.DASHBOARD,
+    },
+    {
+        icon: CartIcon,
+        route: PATHROUTES.CART,
     },
 ]

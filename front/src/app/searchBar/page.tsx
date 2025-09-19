@@ -73,7 +73,7 @@ export default function SearchBar() {
 
   return (
     <div ref={boxRef} className="relative w-full max-w-2xl">
-      <div className="flex items-center gap-2 rounded-full border bg-white px-4 py-2 shadow-sm focus-within:ring-2">
+      <div className="flex items-center gap-2 rounded-xl border bg-gray-300 px-4 py-2 shadow-sm focus-within:ring-2">
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
@@ -104,7 +104,7 @@ export default function SearchBar() {
       </div>
 
       {open && (
-        <div className="absolute z-50 mt-2 w-full overflow-hidden rounded-2xl border bg-white shadow-xl">
+        <div className="absolute z-50 mt-2 w-full overflow-hidden rounded-xl border bg-white shadow-xl">
           {loading && <div className="px-4 py-3 text-sm text-gray-500 font-roboto">Buscando…</div>}
           {!loading && items.length === 0 && (
             <div className="px-4 py-3 text-sm text-gray-500 font-roboto">Sin resultados</div>

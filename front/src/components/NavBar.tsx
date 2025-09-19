@@ -15,10 +15,15 @@ const NavBar = () => {
        <nav className="bg-custom-dark flex flex-wrap items-center px-4 py-2 gap-3">
 
         <section>
-            <Link href="/" className="inline-block rounded-full border-2 border-transparent  hover:border-white transition duration-300 ease-in-out">
-            <Image src={miLogo} alt="Logo" width={65} height={65} className="rounded-full cursor-pointer" priority/>
+            <Link href="/" className="inline-block rounded-xl border-2 border-transparent  hover:border-white transition duration-300 ease-in-out">
+            <Image src={miLogo} alt="Logo" width={65} height={65} className="rounded-xl cursor-pointer" priority/>
             </Link>
         </section>
+
+        <div className="flex-1 max-w-xl mx-auto">
+        <SearchBar/>
+        </div>
+
 
         <div className="flex gap-2 overflow-x-auto no-scrollbar">
         {navItems.map((navigationitem) => {
@@ -27,12 +32,11 @@ const NavBar = () => {
                 <Link 
                   className="inline-flex items-center justify-center
                   px-6 py-2
-                  bg-blue-600 
-                  text-white 
+                  text-custom-ultralight
                   font-poppins 
-                  rounded-full 
+                  rounded-xl 
                   shadow-md 
-                  hover:bg-blue-700 
+                  hover:text-blue-400 
                   hover:shadow-lg 
                   transition 
                   duration-300 
@@ -43,17 +47,13 @@ const NavBar = () => {
             )
         })}
         </div>
-
-        <div className="flex-1 max-w-xl mx-auto">
-        <SearchBar/>
-        </div>
-
+       
         {dataUser ? (    
         <div className="flex items-center gap-3 ml-auto">
             <h2 className="text-3xl text-white font poppins">{dataUser?.user.name}</h2>
             <button
               onClick={logout}
-              className="px-4 py-2 bg-red-500 text-white font-poppins rounded-full hover:bg-red-600 transition cursor-pointer"
+              className="px-4 py-2 text-red-500 font-poppins hover:text-red-600 transition cursor-pointer"
             >
               Cerrar sesión
             </button>
@@ -62,13 +62,13 @@ const NavBar = () => {
           <div className="flex gap-2 ml-auto">
           <Link
             href="/login"
-            className="px-4 py-2 bg-green-500 text-white font-poppins rounded-full hover:bg-green-600 transition cursor-pointer"
+            className="px-4 py-2 text-green-500 font-poppins hover:text-green-700 transition cursor-pointer"
           >
             Iniciá sesión
           </Link>
           <Link
             href="/register"
-            className="px-4 py-2 bg-green-500 text-white font-poppins rounded-full hover:bg-green-600 transition cursor-pointer"
+            className="px-4 py-2 text-green-500 font-poppins hover:text-green-700 transition cursor-pointer"
           >
             Registrate
           </Link>

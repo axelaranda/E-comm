@@ -9,10 +9,10 @@ export default function SearchCard({ product }: { product: Product }) {
   return (
                   <article key={product.name} className="border rounded-xl flex flex-col h-[420px] overflow-hidden shadow-sm bg-custom-light">
                     
-                      <div className="relative h-1/2 w-full grid place-items-center">
+                      <div className="relative h-1/2 w-full">
                        <Image src={product.image} alt={`Image product ${product.name}`}
                         fill
-                        className="object-contain p-3"
+                        className="object-cover"
                         sizes="(max-width: 768px) 50vw, (max-width:1200px) 25vw, 20vw"/>
                       </div> 
 
@@ -22,7 +22,7 @@ export default function SearchCard({ product }: { product: Product }) {
                          <p className="text-3xl font-roboto mt-3 text-custom-dark">${product.price}</p>
                          <button
                          onClick={() => addToCart(product)}
-                         className="mt-auto w-full px-5 py-2 mb-3 rounded-full bg-blue-600 text-white font-poppins hover:bg-blue-700 cursor-pointer transition"
+                         className="mt-auto w-full px-5 py-2 mb-3 rounded-xl bg-custom-ultralight text-custom-dark font-poppins hover:bg-blue-400 cursor-pointer transition"
                          type="button"
                          >
                          Agregar al carrito

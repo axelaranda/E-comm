@@ -98,7 +98,7 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
   }
 
   return (
-    <div className="bg-custom-ultralight min-h-[calc(100dvh-80px)] py-8 px-4">
+    <div className="bg-custom-medium min-h-[calc(100dvh-80px)] py-8 px-4">
       <div className="mx-auto w-full max-w-3xl">
         <h1 className="text-3xl font-poppins text-custom-dark mb-6">Publicá tu producto</h1>
 
@@ -110,7 +110,7 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
               value={data.name}
               onChange={(e) => onChange("name", e.target.value)}
               onBlur={() => setTouched((t) => ({ ...t, name: true }))}
-              className="w-full rounded-full border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-xl border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
               placeholder="Ej: Barra olímpica 20kg"
               maxLength={120}
             />
@@ -141,7 +141,7 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
                 onKeyDown={(e) => {
                 if (["e", "E", "+", "-"].includes(e.key)) e.preventDefault();
                  }}
-                className="w-full rounded-full border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full rounded-xl border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
                 placeholder="Ej: 250000"
               />
               {touched.price && errors.price && <p className="text-sm text-red-600 mt-1">{errors.price}</p>}
@@ -161,7 +161,7 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
         value={data.categoryId}
         onChange={(e) => onChange("categoryId", e.target.value)}
         onBlur={() => setTouched((t) => ({ ...t, categoryId: true }))}
-        className="w-full rounded-full border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
+        className="w-full rounded-xl border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
       >
         <option value="">Seleccioná una categoría</option>
         {categories.map((c) => (
@@ -194,7 +194,7 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
       value={data.stock}
       onChange={(e) => onChange("stock", e.target.value)}
       onBlur={() => setTouched((t) => ({ ...t, stock: true }))}
-      className="w-full rounded-full border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
+      className="w-full rounded-xl border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
       placeholder="Ej: 1"
     />
     {touched.stock && errors.stock && (
@@ -222,7 +222,7 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
               onClick={() =>
                 setData({ name: "", description: "", price: "", stock: "1", image: "", categoryId: "", })
               }
-              className="px-4 py-2 rounded-full font-poppins border text-white bg-gray-500 hover:bg-red-600 transition cursor-pointer"
+              className="px-4 py-2 rounded-xl font-poppins border text-custom-ultralight bg-gray-500 hover:bg-red-600 transition cursor-pointer"
               disabled={loading}
             >
               Limpiar
@@ -230,7 +230,7 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
             <button
               type="submit"
               disabled={!isValid || loading}
-              className="px-5 py-2 rounded-full font-poppins bg-blue-600 text-white hover:bg-blue-700 transition disabled:opacity-60 cursor-pointer"
+              className="px-5 py-2 rounded-xl font-poppins bg-blue-600 text-custom-ultralight hover:bg-blue-700 transition disabled:opacity-60 cursor-pointer"
             >
               {loading ? "Publicando..." : "Publicar"}
             </button>

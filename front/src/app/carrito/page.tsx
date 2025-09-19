@@ -34,13 +34,13 @@ const Cart = () => {
     n.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
 
   return (
-    <main className="min-h-screen bg-custom-ultralight">
+    <main className="min-h-screen bg-custom-medium">
       <div className="mx-auto w-full max-w-6xl px-4 py-8">
 
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-poppins tracking-tight text-neutral-900">Tu carrito</h1>
-            <p className="text-neutral-500 font-roboto mt-1">
+            <h1 className="text-3xl font-poppins tracking-tight text-custom-dark">Tu carrito</h1>
+            <p className="text-custom-dark font-roboto mt-1">
               {isEmpty ? "No agregaste productos todavía." : "Revisá los productos antes de pagar."}
             </p>
           </div>
@@ -49,7 +49,7 @@ const Cart = () => {
             <button
               type="button"
               onClick={clearCart}
-              className="rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm font-poppins text-neutral-700 hover:bg-neutral-50"
+              className="rounded-xl border border-neutral-300 bg-white px-4 py-2 text-sm font-poppins text-neutral-700 hover:bg-neutral-50"
             >
               Vaciar carrito
             </button>
@@ -59,17 +59,17 @@ const Cart = () => {
         <section className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
           
           <div className="lg:col-span-2">
-            <div className="rounded-xl border bg-white shadow-sm">
+            <div className="rounded-xl border bg-custom-light shadow-sm">
               {isEmpty ? (
                 <div className="p-10 text-center">
-                  <div className="mx-auto mb-4 h-16 w-16 rounded-xl border flex items-center justify-center text-neutral-400">
+                  <div className="mx-auto mb-4 h-16 w-16 rounded-xl border flex items-center justify-center text-custom-dark">
                     🛒
                   </div>
-                  <h2 className="text-lg font-roboto text-neutral-900">Tu carrito está vacío</h2>
-                  <p className="text-neutral-500 font-roboto mt-1">Sumá productos para verlos acá</p>
+                  <h2 className="text-lg font-roboto text-custom-dark">Tu carrito está vacío</h2>
+                  <p className="text-custom-dark font-roboto mt-1">Sumá productos para verlos acá</p>
                   <Link
                     href="/"
-                    className="inline-block mt-4 font-poppins rounded-full bg-blue-600 px-5 py-2.5 text-sm text-white hover:bg-blue-700 transition"
+                    className="inline-block mt-4 font-poppins rounded-xl bg-custom-ultralight px-5 py-2.5 text-sm text-custom-dark hover:bg-blue-400 transition"
                   >
                     Ir a comprar
                   </Link>
@@ -89,7 +89,7 @@ const Cart = () => {
 
                       return (
                         <li key={item?.id} className="flex flex-col sm:flex-row gap-4 p-4">
-                          <div className="w-full sm:w-32 aspect-square overflow-hidden rounded-full bg-neutral-100">
+                          <div className="w-full sm:w-32 aspect-square overflow-hidden rounded-xl bg-neutral-100">
                             <img
                               src={item?.image || item?.image || "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800&auto=format&fit=crop"}
                               alt={item?.name || "Producto"}
@@ -124,7 +124,7 @@ const Cart = () => {
 
                             <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                               {/* Cantidad (solo visual mientras no haya acciones para +/-) */}
-                              <div className="inline-flex items-center rounded-full border bg-white px-3 py-1.5 text-sm">
+                              <div className="inline-flex items-center rounded-xl border bg-white px-3 py-1.5 text-sm">
                                 <span className="text-neutral-500">Cantidad:</span>
                                 <span className="ml-2 text-neutral-900">{qty}</span>
                               </div>
@@ -147,7 +147,7 @@ const Cart = () => {
                   <div className="flex items-center justify-between gap-3 p-4 border-t bg-neutral-50/50">
                     <Link
                       href="/"
-                      className="rounded-full text-sm font-poppins bg-green-500 text-white hover:bg-green-600 underline-offset-4 hover:underline"
+                      className="rounded-xl text-sm font-poppins bg-green-500 text-custom-ultralight hover:bg-green-600 underline-offset-4 hover:underline"
                     >
                       Seguir comprando
                     </Link>
@@ -155,7 +155,7 @@ const Cart = () => {
                     <button
                       type="button"
                       onClick={clearCart}
-                      className="rounded-full border border-neutral-300 font-poppins bg-red-500 px-4 py-2 text-sm text-white hover:bg-red-600"
+                      className="rounded-xl border border-neutral-300 font-poppins bg-red-500 px-4 py-2 text-sm text-custom-ultralight hover:bg-red-600"
                     >
                       Vaciar carrito
                     </button>
@@ -167,34 +167,34 @@ const Cart = () => {
 
           <aside className="lg:col-span-1">
             <div className="sticky top-6 space-y-4">
-              <div className="rounded-xl border bg-white p-4 shadow-sm">
-                <h2 className="text-sm font-roboto text-neutral-900">Resumen</h2>
+              <div className="rounded-xl border bg-custom-light p-4 shadow-sm">
+                <h2 className="text-sm font-roboto text-custom-dark">Resumen</h2>
 
                 <dl className="mt-3 space-y-2 text-sm">
                   <div className="flex items-center justify-between">
-                    <dt className="text-neutral-500 font-roboto">Subtotal</dt>
+                    <dt className="text-custom-dark font-roboto">Subtotal</dt>
                     <dd className="text-neutral-900">
                       {formatCurrency(getTotal())}
                     </dd>
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <dt className="text-neutral-500">Envío</dt>
-                    <dd className="text-emerald-600 font-medium">
+                    <dt className="text-custom-dark">Envío</dt>
+                    <dd className="text-custom-dark font-roboto">
                       {formatCurrency(getTotal())}
                     </dd>
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <dt className="text-neutral-500">Descuentos</dt>
-                    <dd className="text-emerald-600">- {formatCurrency(0)}</dd>
+                    <dt className="text-custom-dark">Descuentos</dt>
+                    <dd className="text-custom-dark font-roboto">- {formatCurrency(0)}</dd>
                   </div>
 
                   <div className="h-px bg-neutral-100 my-2" />
 
                   <div className="flex items-center font-roboto ruounded-xl justify-between">
-                    <dt className="text-neutral-900">Total</dt>
-                    <dd className="text-neutral-900">
+                    <dt className="text-custom-dark">Total</dt>
+                    <dd className="text-custom-dark font-roboto">
                       {formatCurrency(getTotal())}
                     </dd>
                   </div>
@@ -203,17 +203,17 @@ const Cart = () => {
                 <button
                   type="button"
                   onClick={handleCheckOut}
-                  className="mt-4 w-full rounded-full font-poppins bg-green-500 px-4 py-3 text-sm text-white shadow-sm hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition"
+                  className="mt-4 w-full rounded-xl font-poppins bg-green-500 px-4 py-3 text-sm text-white shadow-sm hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition"
                 >
                   {!dataUser ? "Ingresá para comprar" : "Finalizar compra"}
                 </button>
 
               </div>
 
-              <div className="rounded-xl border bg-white p-4 shadow-sm">
+              <div className="rounded-xl border bg-custom-light p-4 shadow-sm">
                 <ul className="grid grid-cols-1 gap-3 text-sm">
                   <li className="flex items-start gap-3">
-                    <span className="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full border text-xs">
+                    <span className="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-xl border text-xs">
                       ✓
                     </span>
                     <div>
@@ -222,7 +222,7 @@ const Cart = () => {
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="mt-0.5 font-roboto inline-flex h-5 w-5 items-center justify-center rounded-full border text-xs">
+                    <span className="mt-0.5 font-roboto inline-flex h-5 w-5 items-center justify-center rounded-xl border text-xs">
                       ✓
                     </span>
                     <div>
@@ -231,7 +231,7 @@ const Cart = () => {
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full border text-xs">
+                    <span className="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-xl border text-xs">
                       ✓
                     </span>
                     <div>
