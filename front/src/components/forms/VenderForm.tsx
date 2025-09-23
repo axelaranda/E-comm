@@ -1,8 +1,8 @@
 "use client";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { isStocklessCategory } from "../config/categories";
-import type { Category } from "../config/categories";
+import { isStocklessCategory } from "../../app/config/categories";
+import type { Category } from "../../app/config/categories";
 
 type ProductCreate = {
   name: string;

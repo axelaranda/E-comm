@@ -1,4 +1,4 @@
-import VenderForm from "./vender-form";
+import VenderForm from "../../components/forms/VenderForm";
 import { CATEGORIES } from "@/app/config/categories";
 
 type Category = { id: number; name: string };
