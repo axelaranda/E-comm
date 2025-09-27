@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Product } from "@/interfaces/product.interface";
 import { createOrder } from "@/services/orders.services";
 import { useAuth } from "../context/AuthContext";
+import { useRouter } from "next/navigation";
 
 const Cart = () => {
   const {
@@ -20,6 +21,7 @@ const Cart = () => {
   const isEmpty = !cartItems || cartItems.length === 0;
 
   const {dataUser} = useAuth()
+  const router = useRouter();
 
   const handleCheckOut = async() => {
     try{
@@ -62,8 +64,15 @@ const Cart = () => {
             <div className="rounded-xl border bg-custom-light shadow-sm">
               {isEmpty ? (
                 <div className="p-10 text-center">
-                  <div className="mx-auto mb-4 h-16 w-16 rounded-xl border flex items-center justify-center text-custom-dark">
-                    🛒
+                  <div className="mx-auto mb-4 h-16 w-16 rounded-xl border flex items-center justify-center text-custom-dark">   
+                                 <a href="https://cdn-icons-png.flaticon.com/512/3144/3144456.png" target="_blank" rel="noopener noreferrer">
+                                 <img
+                                  src="https://cdn-icons-png.flaticon.com/512/3144/3144456.png"
+                                  alt="Icono carrito"
+                                  className="h-10 w-10"
+                                  loading="lazy"
+                                  />
+                                  </a>     
                   </div>
                   <h2 className="text-lg font-roboto text-custom-dark">Tu carrito está vacío</h2>
                   <p className="text-custom-dark font-roboto mt-1">Sumá productos para verlos acá</p>
@@ -123,7 +132,7 @@ const Cart = () => {
                             </div>
 
                             <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                              {/* Cantidad (solo visual mientras no haya acciones para +/-) */}
+                             
                               <div className="inline-flex items-center rounded-xl border bg-white px-3 py-1.5 text-sm">
                                 <span className="text-neutral-500">Cantidad:</span>
                                 <span className="ml-2 text-neutral-900">{qty}</span>
@@ -199,10 +208,10 @@ const Cart = () => {
                     </dd>
                   </div>
                 </dl>
-
+                                 
                 <button
                   type="button"
-                  onClick={handleCheckOut}
+                  onClick={!dataUser ? () => router.push("/login") : handleCheckOut}
                   className="mt-4 w-full rounded-xl font-poppins bg-green-500 px-4 py-3 text-sm text-white shadow-sm cursor-pointer hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition"
                 >
                   {!dataUser ? "Ingresá para comprar" : "Finalizar compra"}

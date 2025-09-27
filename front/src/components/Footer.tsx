@@ -1,10 +1,43 @@
+import Image from "next/image"
+import miLogo from "@/app/image/logo.png"
+import Link from "next/link"
+
 export const Footer = () => {
     return (
-        <div className="bg-custom-dark text-center text-sm py-6 flex-1 font-roboto">
+      <section className="bg-custom-dark "> 
+    
+        <h1 className="text-custom-ultralight font-poppins text-3xl text-center mt-6">CUIDÁ TU CUERPO, NO VIENE CON REPUESTOS
+        </h1>
+        <h2 className="text-custom-ultralight font-poppins text-xl text-center mt-6">En MAGNI nuestra principal preocupación es que tu cuerpo y tu mente esten en óptimas condiciones para que puedas disfrutar al máximo cada momento de tu vida, por eso hemos creado este lugar donde vas a encontrar los mejores productos relacionados al fitness y al wellness
+        </h2>
+         
+         <div className="w-full flex justify-center mt-6">
+          <Link href="/" className="inline-block rounded-xl border-2 border-transparent  hover:border-white transition duration-300 ease-in-out">
+          <Image src={miLogo} alt="Logo"
+          className="rounded-xl"
+          width={300}
+          height={300}
+          />
+          </Link>
+         </div>
+
+             <div className="text-center text-sm py-6 flex-1 font-roboto">
+              <ul className="mt-3 space-y-2">
+                <li><a href="/categorias" className="hover:underline border rounded-xl p-1">Categorías</a></li>
+                <li><a href="/carrito" className="hover:underline border rounded-xl p-1">Carrito</a></li>
+                <li><a href="/vender" className="hover:underline border rounded-xl p-1">Vender</a></li>
+                <li><a href="/dashboard" className="hover:underline border rounded-xl p-1">Mis compras</a></li>
+                <li><a href="/login" className="hover:underline border rounded-xl p-1">Iniciá sesión</a></li>
+                <li><a href="/register" className="hover:underline border rounded-xl p-1">Registrate</a></li>
+              </ul>
+             </div>
+
+          <div className="text-center text-sm py-6 flex-1 font-roboto">
             <p>Localidad: Argentina</p>
             <p>Idioma: Español</p>
             <p>Todos los derechos reservados</p>
-        </div>
+          </div>
+      </section> 
     )
 }
 

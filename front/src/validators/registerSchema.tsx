@@ -26,7 +26,7 @@ export const RegisterValidations = Yup.object({
     .min(8, "La contraseña debe tener al menos 8 caracteres")
     .required("La constraseña es obligatoria")
     .matches(/[0-9]/, "La contraseña debe tener al menos un número")
-    .matches(/[!@#$%^&*(),.?":{}|<>]/, "La contraseña debe tener al menos un caracter especial"),
+    .matches(/[!@#$%^&*(),.?":{}|<>_\-\[\]]/, "La contraseña debe tener al menos un caracter especial"),
     confirmPassword: Yup.string()
     .oneOf([Yup.ref("password")], "La contraseña debe ser igual a la anterior")
     .required("Confirmar la contraseña es obligatorio"),
@@ -36,7 +36,6 @@ export const RegisterValidations = Yup.object({
     .required("La dirección es obligatoria"),
     phone: Yup.string()
     .required("El número telefónico es obligatorio")
-    .matches(/[^(?:\d{10}|\d{12})$]/, "El número debe tener 10 o 12 cifras")
-    .matches(/[^[0-9]+$]/, "Solo debe contener números"),
+    .matches(/^(?:\d{10}|\d{12})$/, "Debe tener 10 o 12 cifras y solo números"),
 })
 

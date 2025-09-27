@@ -2,6 +2,7 @@
 import {Product} from "@/interfaces/product.interface";
 import Image from "next/image";
 import { useCart } from "@/app/context/CartContext";
+import Link from "next/link"
 
 interface CardProps {
     product: Product;
@@ -14,10 +15,20 @@ export const ProductCard = ({product}: CardProps) => {
                   <article key={product.name} className="border rounded-xl flex flex-col h-[420px] overflow-hidden shadow-sm bg-custom-light">
                     
                       <div className="relative h-1/2 w-full">
+                       
                        <Image src={product.image} alt={`Image product ${product.name}`}
                         fill
                         className="object-cover"
                         sizes="(max-width: 768px) 50vw, (max-width:1200px) 25vw, 20vw"/>
+
+                           <Link
+                           href={`/product/${encodeURIComponent(String(product.id))}`}
+                           aria-label={`Ver ${product.name}`}
+                           className="absolute inset-0 z-10 cursor-pointer"
+                            >
+                            <span className="sr-only">Ver{product.name}</span>
+                           </Link>
+                        
                       </div> 
 
                       <div className="flex-1 p-4 flex flex-col">
