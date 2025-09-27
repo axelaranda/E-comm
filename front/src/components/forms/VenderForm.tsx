@@ -210,7 +210,7 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
               value={data.image}
               onChange={(e) => onChange("image", e.target.value)}
               onBlur={() => setTouched((t) => ({ ...t, image: true }))}
-              className="w-full rounded-full border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full rounded-xl border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
               placeholder="https://tusitio.com/imagen.jpg"
             />
             {touched.image && errors.image && <p className="text-sm text-red-600 mt-1">{errors.image}</p>}

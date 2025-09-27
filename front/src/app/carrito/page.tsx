@@ -203,7 +203,7 @@ const Cart = () => {
                 <button
                   type="button"
                   onClick={handleCheckOut}
-                  className="mt-4 w-full rounded-xl font-poppins bg-green-500 px-4 py-3 text-sm text-white shadow-sm hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition"
+                  className="mt-4 w-full rounded-xl font-poppins bg-green-500 px-4 py-3 text-sm text-white shadow-sm cursor-pointer hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition"
                 >
                   {!dataUser ? "Ingresá para comprar" : "Finalizar compra"}
                 </button>

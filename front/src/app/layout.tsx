@@ -21,7 +21,7 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "Idun",
+  title: "Magni",
   description: "Fitness y wellness",
 };
 
