@@ -32,7 +32,7 @@ export const ProductCard = ({product}: CardProps) => {
                       </div> 
 
                       <div className="flex-1 p-4 flex flex-col">
-                         <p className="text-sm font-roboto text-custom-dark line-clamp-1">{product.name}</p>
+                         <p className="font-roboto text-custom-dark line-clamp-1">{product.name}</p>
                          <p className="text-sm font-roboto text-gray-600 mt-1 line-clamp-2">{product.description}</p>
                          <p className="text-3xl font-roboto mt-3 text-custom-dark">${product.price}</p>
                          <button

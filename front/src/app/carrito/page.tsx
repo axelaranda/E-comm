@@ -65,14 +65,14 @@ const Cart = () => {
               {isEmpty ? (
                 <div className="p-10 text-center">
                   <div className="mx-auto mb-4 h-16 w-16 rounded-xl border flex items-center justify-center text-custom-dark">   
-                                 <a href="https://cdn-icons-png.flaticon.com/512/3144/3144456.png" target="_blank" rel="noopener noreferrer">
+                                 
                                  <img
                                   src="https://cdn-icons-png.flaticon.com/512/3144/3144456.png"
                                   alt="Icono carrito"
                                   className="h-10 w-10"
                                   loading="lazy"
                                   />
-                                  </a>     
+                                       
                   </div>
                   <h2 className="text-lg font-roboto text-custom-dark">Tu carrito está vacío</h2>
                   <p className="text-custom-dark font-roboto mt-1">Sumá productos para verlos acá</p>
@@ -220,13 +220,13 @@ const Cart = () => {
               </div>
 
               <div className="rounded-xl border bg-custom-light p-4 shadow-sm">
-                <ul className="grid grid-cols-1 gap-3 text-sm">
+                <ul className="grid grid-cols-1 gap-3 text-sm text-custom-dark">
                   <li className="flex items-start gap-3">
                     <span className="mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded-xl border text-xs">
                       ✓
                     </span>
                     <div>
-                      <p className="font-medium font-roboto text-neutral-900">Envíos a todo el país</p>
+                      <p className="font-medium font-roboto">Envíos a todo el país</p>
                       <p className="text-neutral-500 font-roboto">Llega entre 2 y 5 días hábiles</p>
                     </div>
                   </li>
@@ -235,7 +235,7 @@ const Cart = () => {
                       ✓
                     </span>
                     <div>
-                      <p className="font-medium font-roboto text-neutral-900">Devoluciones fáciles</p>
+                      <p className="font-medium font-roboto">Devoluciones fáciles</p>
                       <p className="text-neutral-500 font-roboto">Tenés 10 días desde que lo recibís</p>
                     </div>
                   </li>
@@ -244,7 +244,7 @@ const Cart = () => {
                       ✓
                     </span>
                     <div>
-                      <p className="font-medium text-neutral-900 font-roboto">Pagos 100% seguros</p>
+                      <p className="font-medium font-roboto">Pagos 100% seguros</p>
                       <p className="text-neutral-500 font-roboto">Aceptamos tarjetas y transferencias</p>
                     </div>
                   </li>

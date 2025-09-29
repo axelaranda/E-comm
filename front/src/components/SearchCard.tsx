@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useCart } from "@/app/context/CartContext";
 import { Product } from "@/interfaces/product.interface";
+import Link from "next/link";
 
 export default function SearchCard({ product }: { product: Product }) {
   const { addToCart } = useCart();
@@ -14,6 +15,15 @@ export default function SearchCard({ product }: { product: Product }) {
                         fill
                         className="object-cover"
                         sizes="(max-width: 768px) 50vw, (max-width:1200px) 25vw, 20vw"/>
+
+                           <Link
+                           href={`/product/${encodeURIComponent(String(product.id))}`}
+                           aria-label={`Ver ${product.name}`}
+                           className="absolute inset-0 z-10 cursor-pointer"
+                            >
+                            <span className="sr-only">Ver{product.name}</span>
+                           </Link>
+
                       </div> 
 
                       <div className="flex-1 p-4 flex flex-col">

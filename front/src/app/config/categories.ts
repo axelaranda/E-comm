@@ -18,3 +18,8 @@ export const CATEGORIES: Category[] = [
 export function isStocklessCategory(name: string) {
   return name === "Apps" || name === "Cursos";
 }
+
+export function getCategoryById(id: number) {
+  return CATEGORIES.find((c) => c.id === id);
+}
+

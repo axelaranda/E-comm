@@ -34,3 +34,15 @@ export const getProductById = async(id: string) => {
     throw new Error(error.message || "Error en getProductById");
   }
 };
+
+const BASE =
+  process.env.NEXT_PUBLIC_BACKEND_URL ??
+  process.env.BACKEND_URL ??
+  "http://localhost:3005";
+
+export async function getProductsByCategoryId(categoryId: number): Promise<Product[]> {
+  const url = `${BASE}/products?categoryId=${encodeURIComponent(String(categoryId))}`;
+  const res = await fetch(url, { cache: "no-store" }); 
+  if (!res.ok) throw new Error(`HTTP ${res.status} al cargar productos de la categoría ${categoryId}`);
+  return res.json();
+};

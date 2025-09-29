@@ -33,10 +33,10 @@ export default async function SearchPage({ searchParams }: { searchParams:{ q?:s
     : raw;
 
   return (
-    <div className="bg-custom-ultralight">
-           <h1 className="text-2xl font-roboto ml-3 mt-3">
+    <div className="bg-custom-medium">
+           <h1 className="text-2xl font-poppins text-custom-dark ml-6 mt-3">
         {q
-          ? <>Resultados para <span className="text-blue-600">“{q}”</span></>
+          ? <>Resultados para <span>“{q}”</span></>
           : "Todos los productos"}
       </h1>
 

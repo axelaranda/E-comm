@@ -100,12 +100,12 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
   return (
     <div className="bg-custom-medium min-h-[calc(100dvh-80px)] py-8 px-4">
       <div className="mx-auto w-full max-w-3xl">
-        <h1 className="text-3xl font-poppins text-custom-dark mb-6">Publicá tu producto</h1>
+        <h1 className="text-3xl font-poppins text-custom-dark mb-6 text-center">Publicá tu producto</h1>
 
-        <form onSubmit={onSubmit} className="bg-custom-light rounded-xl shadow-sm border p-4 sm:p-6 grid gap-4">
+        <form onSubmit={onSubmit} className="bg-custom-light rounded-xl shadow-sm border p-4 sm:p-6 grid gap-4 text-custom-dark">
           
           <div>
-            <label className="block text-sm font-roboto mb-1">Nombre *</label>
+            <label className="block font-roboto mb-1">Nombre *</label>
             <input
               value={data.name}
               onChange={(e) => onChange("name", e.target.value)}
@@ -114,11 +114,11 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
               placeholder="Ej: Barra olímpica 20kg"
               maxLength={120}
             />
-            {touched.name && errors.name && <p className="text-sm text-red-600 mt-1">{errors.name}</p>}
+            {touched.name && errors.name && <p className="text-red-600 mt-1">{errors.name}</p>}
           </div>
 
           <div>
-            <label className="block text-sm font-roboto mb-1">Descripción *</label>
+            <label className="block font-roboto mb-1">Descripción *</label>
             <textarea
               value={data.description}
               onChange={(e) => onChange("description", e.target.value)}
@@ -127,12 +127,12 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
               placeholder="Características, estado, garantía, entrega, etc."
               maxLength={2000}
             />
-            {touched.description && errors.description && <p className="text-sm text-red-600 mt-1">{errors.description}</p>}
+            {touched.description && errors.description && <p className="text-red-600 mt-1">{errors.description}</p>}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="sm:col-span-2">
-              <label className="block text-sm font-roboto mb-1">Precio (ARS) *</label>
+              <label className="block font-roboto mb-1">Precio (ARS) *</label>
               <input
                 type="number"
                 min="0"
@@ -144,15 +144,15 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
                 className="w-full rounded-xl border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
                 placeholder="Ej: 250000"
               />
-              {touched.price && errors.price && <p className="text-sm text-red-600 mt-1">{errors.price}</p>}
+              {touched.price && errors.price && <p className="text-red-600 mt-1">{errors.price}</p>}
             </div>
            </div>
            
 <div>
-  <label className="block text-sm font-roboto mb-1">Categoría *</label>
+  <label className="block font-roboto mb-1">Categoría *</label>
 
   {categories.length === 0 ? (
-    <p className="text-sm text-red-600">
+    <p className="text-red-600">
       No hay categorías configuradas en el front
     </p>
   ) : (
@@ -172,11 +172,11 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
       </select>
 
       {touched.categoryId && errors.categoryId && (
-        <p className="text-sm text-red-600 mt-1">{errors.categoryId}</p>
+        <p className="text-red-600 mt-1">{errors.categoryId}</p>
       )}
 
       {selectedCategory && (
-        <p className="text-xs text-gray-600 mt-1">
+        <p className="text-sm text-gray-600 mt-1">
           {hideStock
             ? "Esta categoría no requiere stock (Apps/Cursos)"
             : "Esta categoría requiere stock"}
@@ -188,7 +188,7 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
 
 {!hideStock && (
   <div>
-    <label className="block text-sm font-roboto mb-1">Stock *</label>
+    <label className="block font-roboto mb-1">Stock *</label>
     <input
       inputMode="numeric"
       value={data.stock}
@@ -198,13 +198,13 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
       placeholder="Ej: 1"
     />
     {touched.stock && errors.stock && (
-      <p className="text-sm text-red-600 mt-1">{errors.stock}</p>
+      <p className="text-red-600 mt-1">{errors.stock}</p>
     )}
   </div>
 )}
 
           <div>
-            <label className="block text-sm font-roboto mb-1">Imagen (URL)</label>
+            <label className="block font-roboto mb-1">Imagen (URL)</label>
             <input
               type="url"
               value={data.image}
@@ -213,7 +213,7 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
               className="w-full rounded-xl border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
               placeholder="https://tusitio.com/imagen.jpg"
             />
-            {touched.image && errors.image && <p className="text-sm text-red-600 mt-1">{errors.image}</p>}
+            {touched.image && errors.image && <p className="text-red-600 mt-1">{errors.image}</p>}
           </div>
 
           <div className="flex items-center justify-end gap-3 pt-2">
