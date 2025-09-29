@@ -13,7 +13,7 @@ export default function Categorias({ activeId }: { activeId?: number }) {
           {CATEGORIES.map((c) => (
             <li key={c.id} className="mb-3">
               <Link
-                href={`/categories/${c.id}`}
+                href={`/category/${c.id}`}
                 className={`block w-full px-5 py-2 rounded-xl font-poppins transition
                   ${activeId === c.id
                     ? "bg-blue-500 text-white"

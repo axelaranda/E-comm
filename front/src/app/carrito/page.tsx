@@ -23,14 +23,20 @@ const Cart = () => {
   const {dataUser} = useAuth()
   const router = useRouter();
 
-  const handleCheckOut = async() => {
-    try{
-       await createOrder(getIdItems(), dataUser?.token)
-       clearCart()
-    } catch(error) {
-       
-    }
+const handleCheckOut = async () => {
+  const token = dataUser?.token;           
+  if (!token) {                            
+    router.push("/login");
+    return;
   }
+
+  try {
+    await createOrder(getIdItems(), token); 
+    clearCart();
+  } catch (error) {
+    console.error("createOrder error:", error);
+  }
+};
 
   const formatCurrency = (n: number) =>
     n.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
@@ -43,7 +49,7 @@ const Cart = () => {
           <div>
             <h1 className="text-3xl font-poppins tracking-tight text-custom-dark">Tu carrito</h1>
             <p className="text-custom-dark font-roboto mt-1">
-              {isEmpty ? "No agregaste productos todavía." : "Revisá los productos antes de pagar."}
+              {isEmpty ? "No agregaste productos todavía" : "Revisá los productos antes de pagar."}
             </p>
           </div>
 
