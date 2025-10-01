@@ -33,8 +33,7 @@ const NavBar = () => {
                   className="inline-flex items-center justify-center
                   px-6 py-2
                   text-custom-ultralight
-                  font-poppins 
-                  rounded-xl 
+                  font-poppins
                   shadow-md 
                   hover:text-blue-400 
                   hover:shadow-lg 
