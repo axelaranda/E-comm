@@ -3,7 +3,7 @@ import * as Yup from "yup"
 export interface RegisterFormValuesTypes {
     email: string;
     password: string; 
-    confirmPassword: string; 
+    confirmPassword?: string; 
     name: string;
     address: string;
     phone: string;

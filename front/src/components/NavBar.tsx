@@ -49,10 +49,10 @@ const NavBar = () => {
        
         {dataUser ? (    
         <div className="flex items-center gap-3 ml-auto">
-            <h2 className="text-3xl text-white font poppins">{dataUser?.user.name}</h2>
+            <h2 className="text-3xl text-custom-ultralight border rounded-xl p-2 font poppins">{dataUser?.user.name}</h2>
             <button
               onClick={logout}
-              className="px-4 py-2 text-red-500 font-poppins hover:text-red-600 transition cursor-pointer"
+              className="px-4 py-2 text-red-500 font-poppins hover:text-red-700 transition cursor-pointer"
             >
               Cerrar sesión
             </button>

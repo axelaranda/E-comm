@@ -18,6 +18,6 @@ export const loginValidations = Yup.object({
     .min(8, "La contraseña debe tener al menos 8 caracteres")
     .required("La constraseña es obligatoria")
     .matches(/[0-9]/, "La contraseña debe tener al menos un número")
-    .matches(/[!@#$%^&*(),.?":{}|<>]/, "La contraseña debe tener al menos un caracter especial"),
+    .matches(/[!@#$%^&*(),.?":{}|<>_\-\[\]]/, "La contraseña debe tener al menos un caracter especial"),
 })
 

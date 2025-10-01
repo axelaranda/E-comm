@@ -42,7 +42,7 @@ function OrderList() {
     ) : error ? (
       <div className="rounded-xl border p-6 text-red-600">{error}</div>
     ) : orders.length === 0 ? (
-      <div className="flex flex-col items-center justify-center rounded-xl border p-8">
+      <div className="flex flex-col items-center justify-center p-8">
         <div className="mb-4 h-16 w-16 rounded-xl border flex items-center justify-center">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-10 w-10" fill="currentColor">

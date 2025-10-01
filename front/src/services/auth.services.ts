@@ -7,7 +7,7 @@ export const registerUser = async (userData: RegisterFormValuesTypes) => {
         const response = await fetch("http://localhost:3005/users/register", {
             method: "POST",
             headers: {
-                "Content-type": "aplication/json",
+                "Content-type": "application/json",
             },
             body: JSON.stringify(userData)
         });
@@ -27,7 +27,7 @@ export const loginUser = async (userData: LoginFormValuesTypes) => {
         const response = await fetch("http://localhost:3005/users/login", {
             method: "POST",
             headers: {
-                "Content-type": "aplication/json",
+                "Content-type": "application/json",
             },
             body: JSON.stringify(userData)
         });
