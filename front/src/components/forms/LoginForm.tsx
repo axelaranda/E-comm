@@ -63,7 +63,7 @@ function LoginForm () {
                   duration-300 
                   ease-in-out
                   cursor-pointer"
-            >{formik.isSubmitting ? "Ingresando..." : "Ingresá"}</button>
+            >{formik.isSubmitting ? "Iniciando sesión..." : "Iniciá sesión"}</button>
              <h3 className="font-robot mt-4">¿No tenés cuenta?</h3>
              <Link href="/register"
              className="inline-flex items-center justify-center

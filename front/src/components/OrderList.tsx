@@ -2,7 +2,6 @@
 import { useAuth } from "@/app/context/AuthContext";
 import { Order } from "@/interfaces/orderInterface";
 import { getAllOrders } from "@/services/orders.services";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
 function OrderList() {
@@ -36,7 +35,7 @@ function OrderList() {
     }, [dataUser?.token])
 
     return (
-  <main className="mx-auto w-full max-w-4xl px-4 border border rounded-xl">
+  <main className="mx-auto w-full max-w-4xl px-4 border border rounded-xl bg-custom-light">
     {dataUser && isLoading ? (
       <div className="rounded-xl border p-6 text-gray-700">Cargando órdenes…</div>
     ) : error ? (
