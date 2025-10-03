@@ -2,17 +2,32 @@
 import { registerUser } from "@/services/auth.services";
 import { RegisterFormValuesTypes, RegisterInitialValues, RegisterValidations } from "@/validators/registerSchema";
 import { useFormik } from "formik"
+import { useToast } from "@/components/ToastProvider"
+import { useRouter } from "next/navigation"
 
 function RegisterForm () {
+
+   const { success, error } = useToast()
+   const router = useRouter()
+
   const formik = useFormik<RegisterFormValuesTypes>({
     initialValues: RegisterInitialValues,
     validationSchema: RegisterValidations,
-    onSubmit: async(values, {resetForm}) => {
-      const response = await registerUser(values)
-      console.log("Registrado, con respuesta del server:", response);
-      resetForm()
+    onSubmit: async(values, {resetForm, setSubmitting}) => {
+      try {
+        await registerUser(values);
+        success("Registro exitoso 🎉");      
+        resetForm();
+        router.replace("/login");                              
+      } catch (e) {
+        console.error(e);
+        error("No pudimos registrarte. Intentá de nuevo"); 
+      } finally {
+        setSubmitting(false);
+      }
     }
   });
+  
     return (
       <form className="flex flex-col font-roboto bg-custom-light p-6 border rounded-xl text-custom-dark" onSubmit={formik.handleSubmit}>
         <label htmlFor="email">Email</label>

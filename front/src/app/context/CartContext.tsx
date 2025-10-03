@@ -2,6 +2,7 @@
 import { Product } from "@/interfaces/product.interface"
 import { createContext, useContext, useEffect, useState } from "react";
 import { useAuth } from "./AuthContext";
+import { useToast } from "@/components/ToastProvider";
 
 interface CartContextProps {
     cartItems: Product[];
@@ -30,6 +31,7 @@ interface CartProviderProps {
 export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
     const {dataUser} = useAuth()
     const [cartItems, setCartItems] = useState<Product[]>([])
+    const { info, success, warning, error } = useToast();
 
      useEffect(() => {
         if(cartItems.length > 0) {
@@ -48,32 +50,40 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
 
     const addToCart = (product: Product) => {
         if(!dataUser) {
-            alert("Tenés que ingresar para agregar ítems")
+            warning("Tenés que iniciar sesión para agregar ítems")
             return
         }
         const productExist = cartItems.some(item => item.id === product.id)
         if(productExist){
-            alert("El producto ya fue agregado")
+            info("El producto ya fue agregado")
             return
         }
         setCartItems((prevItems) => [...prevItems, product])
+          success("Producto agregado al carrito")
+          return { ok: true };
     }
-     const removeFromCart = (productId: number) => {
+
+    const removeFromCart = (productId: number) => {
         setCartItems((prevItems) =>
         prevItems.filter((item) => item.id !== productId))
+        error("Producto eliminado del carrito")
      }
+
      const getTotal = () => {
         return cartItems.reduce((total, item) => total + item.price, 0)
      }
+
      const getItemCount = () => {
         return cartItems.length
      }
+
      const clearCart = () => {
         setCartItems([])
         if(typeof window !== "undefined" && window.localStorage) {
             localStorage.removeItem("cart")
         }
      }
+
      const getIdItems = () => {
         return cartItems.map((item) => item.id)
      }

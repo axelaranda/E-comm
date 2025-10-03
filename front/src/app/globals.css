@@ -10,4 +10,6 @@
   --font-roboto: var(--font-roboto);
 }
 
-
+@plugin "daisyui" {
+  themes: light --default;
+}

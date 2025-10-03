@@ -41,7 +41,7 @@ export default async function SearchPage({ searchParams }: { searchParams:{ q?:s
       </h1>
 
       {results.length === 0 ? (
-        <p className="text-gray font-roboto">No encontramos productos que coincidan</p>
+        <p className="text-red-500 font-roboto ml-6 mb-2">Disculpas, no encontramos productos que coincidan</p>
       ) : (
         <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 p-6">
           {results.map((product) => (

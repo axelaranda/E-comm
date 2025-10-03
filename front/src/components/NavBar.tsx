@@ -5,10 +5,17 @@ import Image from "next/image"
 import miLogo from "@/app/image/logo.png"
 import { useAuth } from "@/app/context/AuthContext"
 import SearchBar from "@/app/searchBar/page"
+import { useToast } from "@/components/ToastProvider"
 
 const NavBar = () => {
 
-    const {dataUser, logout} = useAuth();
+    const {dataUser, logout} = useAuth()
+    const { error } = useToast()
+
+    const handleLogout = () => {
+    logout();                         
+    error("Sesión cerrada");          
+   };
    
     return (
 
@@ -49,9 +56,9 @@ const NavBar = () => {
        
         {dataUser ? (    
         <div className="flex items-center gap-3 ml-auto">
-            <h2 className="text-3xl text-custom-ultralight border rounded-xl p-2 font poppins">{dataUser?.user.name}</h2>
+            <h2 className="text-3xl text-custom-ultralight border rounded-xl px-4 py-2 font poppins">{dataUser?.user.name}</h2>
             <button
-              onClick={logout}
+              onClick={handleLogout}
               className="px-4 py-2 text-red-500 font-poppins hover:text-red-700 transition cursor-pointer"
             >
               Cerrar sesión

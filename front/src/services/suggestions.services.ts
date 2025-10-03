@@ -1,22 +1,18 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 export type Suggestion = {
   id: number | string;
   name: string;
   price?: number;
   image?: string;
   description?: string;
-  category?: string | { name?: string } | any; // tolerante (puede venir array/objeto)
+  category?: string | { name?: string } | any; 
 };
 
 export type Options = {
-  endpoint?: string;  // default: "/route"
-  limit?: number;     // default: 6
+  endpoint?: string;  
+  limit?: number;     
   fetchInit?: RequestInit;
   map?: (raw: any) => Suggestion;
 };
-
-/* ---------------- helpers ---------------- */
 
 export function norm(s?: string | null): string {
   return String(s ?? "")
@@ -26,7 +22,6 @@ export function norm(s?: string | null): string {
     .trim();
 }
 
-// toma 1+ etiquetas de categoría, soporta string | objeto(s) | arrays
 function catLabels(raw: any): string[] {
   if (!raw) return [];
   if (Array.isArray(raw)) return raw.flatMap(catLabels).filter(Boolean);
@@ -42,7 +37,6 @@ function catLabels(raw: any): string[] {
 }
 
 function getCategoryName(c: Suggestion["category"]): string {
-  // primera etiqueta “legible” para mostrar/normalizar
   const lbls = catLabels(c as any);
   return lbls[0] ?? "";
 }
@@ -61,7 +55,6 @@ function wordStarts(text: string | undefined, qn: string): boolean {
   return words.some((w) => w.startsWith(qn));
 }
 
-/* prefijo > inicio de palabra > incluye; name > cat > descr */
 function scoreMatch(item: Suggestion, q: string): number {
   const qn = norm(q);
   const { name, descr, cat } = N(item);
@@ -78,15 +71,13 @@ function scoreMatch(item: Suggestion, q: string): number {
   return s;
 }
 
-/* ---------------- mapping ---------------- */
-
 export const defaultMap = (p: any): Suggestion => ({
   id: p.id ?? p.idProduct ?? p.productId ?? p._id ?? p.uid,
   name: p.name ?? p.title ?? p.nombre ?? "",
   price: p.price,
   image: p.image ?? p.thumbnail,
   description: p.description ?? p.desc ?? p.descripcion ?? "",
-  // soporta varias formas: string, objeto(s), arrays
+  
   category:
     p.category ??
     p.categories ??
@@ -99,20 +90,15 @@ export const defaultMap = (p: any): Suggestion => ({
     null,
 });
 
-/* ---------------- cache + índices ---------------- */
-
 let CACHE: Suggestion[] = [];
 let loadPromise: Promise<Suggestion[]> | null = null;
 
-// índice “categoria → [items]” con etiquetas normalizadas
 let INDEX_BY_CAT: Record<string, Suggestion[]> = {};
 
 export function clearCache(): void {
   CACHE = [];
   INDEX_BY_CAT = {};
 }
-
-/* ---------------- red ---------------- */
 
 async function fetchChunk(q: string | null, opts?: Options): Promise<Suggestion[]> {
   const endpoint = opts?.endpoint ?? "/route";
@@ -138,8 +124,6 @@ function ensureIndexed(it: Suggestion): Suggestion {
   return it;
 }
 
-/* ---------------- carga ---------------- */
-
 export async function loadAllOnce(opts: Options = {}): Promise<Suggestion[]> {
   if (CACHE.length) return CACHE;
   if (loadPromise) return loadPromise;
@@ -155,7 +139,6 @@ export async function loadAllOnce(opts: Options = {}): Promise<Suggestion[]> {
       })
       .map(ensureIndexed);
 
-    // construir índice por categoría (todas las etiquetas)
     INDEX_BY_CAT = {};
     for (const it of CACHE) {
       for (const lbl of catLabels(it.category)) {
@@ -168,8 +151,6 @@ export async function loadAllOnce(opts: Options = {}): Promise<Suggestion[]> {
   return loadPromise;
 }
 
-/* ---------------- búsqueda local ---------------- */
-
 export function findSuggestions(list: Suggestion[], q: string, limit = 6): Suggestion[] {
   const qn = norm(q);
   if (!qn) return [];
@@ -178,7 +159,6 @@ export function findSuggestions(list: Suggestion[], q: string, limit = 6): Sugge
   const seen = new Set<string>();
   const out: Suggestion[] = [];
 
-  // 1) por categoría: exacto y prefix de etiqueta
   const catExact = INDEX_BY_CAT[qn] ?? [];
   for (const it of catExact) {
     const k = String(it.id); if (seen.has(k)) continue;
@@ -203,7 +183,6 @@ export function findSuggestions(list: Suggestion[], q: string, limit = 6): Sugge
       .map(x => x.it);
   }
 
-  // 2) filtrado laxo en name/cat/descr
   const filtered = list.filter((it) => {
     const { name, cat, descr } = N(it);
     const hay = `${name} ${descr} ${cat}`;
@@ -216,7 +195,6 @@ export function findSuggestions(list: Suggestion[], q: string, limit = 6): Sugge
       ((a.it as any).__n_name ?? norm(a.it.name)).localeCompare(((b.it as any).__n_name ?? norm(b.it.name))))
     .map(x => x.it);
 
-  // si ya teníamos hits por categoría, anteponerlos (y dedupe)
   const merged: Suggestion[] = [];
   const seen2 = new Set<string>();
   for (const it of [...out, ...ranked]) {
@@ -227,8 +205,6 @@ export function findSuggestions(list: Suggestion[], q: string, limit = 6): Sugge
   return merged.slice(0, limit);
 }
 
-/* ---------------- API principal (con fallback online) ---------------- */
-
 export async function getSuggestions(q: string, opts?: Options): Promise<Suggestion[]> {
   const lim = opts?.limit ?? 6;
 
@@ -237,7 +213,6 @@ export async function getSuggestions(q: string, opts?: Options): Promise<Suggest
   const local = findSuggestions(all, q, lim);
   if (local.length >= Math.min(2, lim)) return local.slice(0, lim);
 
-  // 2) remoto (por término), fusionar y re-rankear
   const remoteRaw = await fetchChunk(q, { ...opts, limit: Math.max(lim, 30) }).catch(() => []);
   const remote = remoteRaw.map(ensureIndexed);
 
@@ -248,13 +223,9 @@ export async function getSuggestions(q: string, opts?: Options): Promise<Suggest
   return findSuggestions(merged, q, lim);
 }
 
-/* ---------------- util navegación ---------------- */
-
 export function buildDetailHref(it: Suggestion, base = "/product"): string {
   return `${base}/${encodeURIComponent(String(it.id))}`;
 }
-
-/* ---------------- debug opcional ---------------- */
 
 export function debugCat(q: string) {
   const qn = norm(q);

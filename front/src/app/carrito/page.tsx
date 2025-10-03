@@ -49,19 +49,9 @@ const handleCheckOut = async () => {
           <div>
             <h1 className="text-3xl font-poppins tracking-tight text-custom-dark">Tu carrito</h1>
             <p className="text-custom-dark font-roboto mt-1">
-              {isEmpty ? "No agregaste productos todavía" : "Revisá los productos antes de pagar."}
+              {isEmpty ? "No agregaste productos todavía" : "Revisá los productos antes de pagar"}
             </p>
-          </div>
-
-          {!isEmpty && (
-            <button
-              type="button"
-              onClick={clearCart}
-              className="rounded-xl border border-neutral-300 bg-white px-4 py-2 text-sm font-poppins text-neutral-700 hover:bg-neutral-50"
-            >
-              Vaciar carrito
-            </button>
-          )}
+          </div>          
         </div>
         
         <section className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -130,7 +120,7 @@ const handleCheckOut = async () => {
                               <button
                                 type="button"
                                 onClick={() => removeFromCart(item?.id)}
-                                className="text-sm font-roboto text-white bg-red-500 hover:bg-red-600 transition"
+                                className="text-sm font-roboto text-custom-ultralight bg-red-500 hover:bg-red-600 transition px-2 py-1 cursor-pointer border rounded-xl"
                                 aria-label="Quitar producto"
                               >
                                 &times;
@@ -159,10 +149,10 @@ const handleCheckOut = async () => {
                     })}
                   </ul>
 
-                  <div className="flex items-center justify-between gap-3 p-4 border-t bg-neutral-50/50">
+                  <div className="flex items-center justify-between gap-3 p-4 border-t">
                     <Link
                       href="/"
-                      className="rounded-xl text-sm font-poppins bg-green-500 text-custom-ultralight hover:bg-green-600 underline-offset-4 hover:underline"
+                      className="rounded-xl text-sm font-poppins bg-green-500 text-custom-ultralight hover:bg-green-600 px-4 py-2"
                     >
                       Seguir comprando
                     </Link>
@@ -170,7 +160,7 @@ const handleCheckOut = async () => {
                     <button
                       type="button"
                       onClick={clearCart}
-                      className="rounded-xl border border-neutral-300 font-poppins bg-red-500 px-4 py-2 text-sm text-custom-ultralight hover:bg-red-600"
+                      className="rounded-xl border border-neutral-300 font-poppins bg-red-500 px-4 py-2 text-sm text-custom-ultralight hover:bg-red-600 cursor-pointer"
                     >
                       Vaciar carrito
                     </button>
@@ -195,14 +185,12 @@ const handleCheckOut = async () => {
 
                   <div className="flex items-center justify-between">
                     <dt className="text-custom-dark">Envío</dt>
-                    <dd className="text-custom-dark font-roboto">
-                      {formatCurrency(getTotal())}
-                    </dd>
+                    <dd className="text-custom-dark font-roboto"></dd>
                   </div>
 
                   <div className="flex items-center justify-between">
                     <dt className="text-custom-dark">Descuentos</dt>
-                    <dd className="text-custom-dark font-roboto">- {formatCurrency(0)}</dd>
+                    <dd className="text-custom-dark font-roboto"></dd>
                   </div>
 
                   <div className="h-px bg-neutral-100 my-2" />
@@ -218,7 +206,7 @@ const handleCheckOut = async () => {
                 <button
                   type="button"
                   onClick={!dataUser ? () => router.push("/login") : handleCheckOut}
-                  className="mt-4 w-full rounded-xl font-poppins bg-green-500 px-4 py-3 text-sm text-white shadow-sm cursor-pointer hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition"
+                  className="mt-4 w-full rounded-xl font-poppins bg-green-500 px-4 py-3 text-sm text-custom-ultralight shadow-sm cursor-pointer hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition"
                 >
                   {!dataUser ? "Ingresá para comprar" : "Finalizar compra"}
                 </button>

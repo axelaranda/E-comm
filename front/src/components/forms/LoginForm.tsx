@@ -4,19 +4,30 @@ import { loginUser } from "@/services/auth.services"
 import { LoginFormValuesTypes, loginInitialValues, loginValidations } from "@/validators/loginSchema"
 import { useFormik } from "formik"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { useToast } from "@/components/ToastProvider"
 
 function LoginForm () {
 
     const {setDataUser} = useAuth()
+    const router = useRouter()
+    const { success } = useToast()
 
     const formik = useFormik<LoginFormValuesTypes>({
         initialValues: loginInitialValues,
         validationSchema: loginValidations,
-        onSubmit: async(values, {resetForm}) => {
-            const response = await loginUser(values)
-            setDataUser(response)
-            console.log("Login exitoso con respuesta del server", response);
-            resetForm()
+        onSubmit: async(values, {resetForm, setSubmitting}) => {
+      try {
+        const response = await loginUser(values);
+        setDataUser(response);
+        success("Sesión iniciada")
+        router.replace("/"); 
+        resetForm();
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setSubmitting(false);
+      }
         }
     })
     return (
@@ -64,7 +75,7 @@ function LoginForm () {
                   ease-in-out
                   cursor-pointer"
             >{formik.isSubmitting ? "Iniciando sesión..." : "Iniciá sesión"}</button>
-             <h3 className="font-robot mt-4">¿No tenés cuenta?</h3>
+             <h3 className="font-roboto mt-4">¿No tenés cuenta?</h3>
              <Link href="/register"
              className="inline-flex items-center justify-center
                   py-2
