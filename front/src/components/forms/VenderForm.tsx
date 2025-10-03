@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { isStocklessCategory } from "../../app/config/categories";
 import type { Category } from "../../app/config/categories";
+import { useToast } from "@/components/ToastProvider";
 
 type ProductCreate = {
   name: string;
@@ -20,7 +21,10 @@ function getErrorMessage(err: unknown) {
 }
 
 export default function VenderForm({ categories, baseUrl }: { categories: Category[]; baseUrl: string }) {
+
   const router = useRouter();
+  const { success, error, warning } = useToast();
+
   const [data, setData] = useState({
     name: "",
     description: "",
@@ -29,6 +33,7 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
     image: "",
     categoryId: "",
   });
+
   const [loading, setLoading] = useState(false);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
 
@@ -36,11 +41,13 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
     () => categories.find((c) => String(c.id) === data.categoryId),
     [categories, data.categoryId]
   );
+
   const hideStock = useMemo(() => {
      return selectedCategory ? isStocklessCategory(selectedCategory.name) : false;
-}, [selectedCategory]);
+  }, [selectedCategory]);
 
   const errors = useMemo(() => {
+
     const e: Record<string, string> = {};
     if (!data.name.trim()) e.name = "El nombre es obligatorio";
     if (!data.description.trim()) e.description = "La descripción es obligatoria";
@@ -64,7 +71,11 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
   async function onSubmit(ev: React.FormEvent) {
     ev.preventDefault();
     setTouched({ name: true, description: true, price: true, stock: true, image: true, categoryId: true });
-    if (!isValid) return;
+
+    if (!isValid) {
+      warning("Revisá los campos marcados en rojo");
+      return;
+    }
 
     const body: ProductCreate = {
       name: data.name.trim(),
@@ -89,9 +100,27 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
         const msg = await safeMsg(res);
         throw new Error(msg || `Error ${res.status}`);
       }
-      router.push("/products?created=1");
-    } catch (err: unknown) {
-      alert(getErrorMessage(err));
+
+          let productId: string | number | null = null;
+    const loc = res.headers.get("Location");
+    if (loc) {
+      const segs = loc.split("/").filter(Boolean);
+      productId = segs[segs.length - 1];
+    } else {
+      const j = await res.json().catch(() => null);
+      productId = j?.id ?? j?.product?.id ?? null;
+    }
+
+      success("Producto publicado exitosamente 🎉");
+
+         if (productId != null) {
+      router.push(`/products/${productId}`);
+    } else {
+      router.push("/product?created=1");
+    } 
+  }
+    catch (err: unknown) {
+      error(getErrorMessage(err));
     } finally {
       setLoading(false);
     }
@@ -148,7 +177,7 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
             </div>
            </div>
            
-<div>
+ <div>
   <label className="block font-roboto mb-1">Categoría *</label>
 
   {categories.length === 0 ? (
@@ -222,7 +251,7 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
               onClick={() =>
                 setData({ name: "", description: "", price: "", stock: "1", image: "", categoryId: "", })
               }
-              className="px-4 py-2 rounded-xl font-poppins border text-custom-ultralight bg-gray-500 hover:bg-red-600 transition cursor-pointer"
+              className="px-4 py-2 rounded-xl font-poppins border text-custom-ultralight bg-red-500 hover:bg-red-600 transition cursor-pointer"
               disabled={loading}
             >
               Limpiar
@@ -230,7 +259,7 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
             <button
               type="submit"
               disabled={!isValid || loading}
-              className="px-5 py-2 rounded-xl font-poppins bg-blue-600 text-custom-ultralight hover:bg-blue-700 transition disabled:opacity-60 cursor-pointer"
+              className="px-5 py-2 rounded-xl font-poppins bg-green-600 text-custom-ultralight hover:bg-green-700 transition cursor-pointer"
             >
               {loading ? "Publicando..." : "Publicar"}
             </button>
@@ -245,6 +274,7 @@ function toNumber(v: string): number | null {
   const n = Number((v || "").replace(",", ".").trim());
   return Number.isFinite(n) ? n : null;
 }
+
 function toInt(v: string): number | null {
   const n = Number((v || "").trim());
   return Number.isInteger(n) ? n : null;

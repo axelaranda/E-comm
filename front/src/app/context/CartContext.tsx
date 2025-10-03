@@ -59,7 +59,7 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
             return
         }
         setCartItems((prevItems) => [...prevItems, product])
-          success("Producto agregado al carrito")
+          success("Producto agregado al carrito 🎉")
           return { ok: true };
     }
 

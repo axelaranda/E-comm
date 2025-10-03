@@ -20,7 +20,7 @@ function LoginForm () {
       try {
         const response = await loginUser(values);
         setDataUser(response);
-        success("Sesión iniciada")
+        success("Sesión iniciada exitosamente 🎉")
         router.replace("/"); 
         resetForm();
       } catch (err) {
