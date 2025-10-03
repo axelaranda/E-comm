@@ -52,13 +52,15 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
     if (!data.name.trim()) e.name = "El nombre es obligatorio";
     if (!data.description.trim()) e.description = "La descripción es obligatoria";
     const price = toNumber(data.price);
-    if (price === null || price <= 0) e.price = "Ingresá un precio válido (> 0)";
+    if (price === null || price <= 0) e.price = "Ingresá un precio válido (mayor a 0)";
     if (!data.categoryId) e.categoryId = "Seleccioná una categoría";
        if (!hideStock) {
       const stock = toInt(data.stock);
-      if (stock === null || stock < 0) e.stock = "Ingresá un stock válido (0 o más)";
+      if (!data.stock) e.stock = "Ingresá el stock disponible";
+      if (stock === null || stock < 0) e.stock = "Ingresá un stock válido (1 o más)";
     }
     if (data.image && !/^https?:\/\//i.test(data.image)) e.image = "La URL debe comenzar con http(s)://";
+    if (!data.image) e.image = "Ingresá una imagen"
     return e;
   }, [data, hideStock]);
 

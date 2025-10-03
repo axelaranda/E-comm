@@ -1,8 +1,13 @@
+"use client"
 import Image from "next/image"
 import miLogo from "@/app/image/logo.png"
 import Link from "next/link"
+import { useAuth } from "@/app/context/AuthContext"
 
 export const Footer = () => {
+
+    const {dataUser} = useAuth()
+
     return (
       <section className="bg-custom-dark "> 
     
@@ -23,12 +28,16 @@ export const Footer = () => {
 
              <div className="text-center text-sm py-6 flex-1 font-roboto">
               <ul className="mt-3 space-y-2">
-                <li><a href="/categorias" className="hover:underline border rounded-xl p-1">Categorías</a></li>
-                <li><a href="/carrito" className="hover:underline border rounded-xl p-1">Carrito</a></li>
-                <li><a href="/vender" className="hover:underline border rounded-xl p-1">Vender</a></li>
-                <li><a href="/dashboard" className="hover:underline border rounded-xl p-1">Mis compras</a></li>
-                <li><a href="/login" className="hover:underline border rounded-xl p-1">Iniciá sesión</a></li>
-                <li><a href="/register" className="hover:underline border rounded-xl p-1">Registrate</a></li>
+                <li><a href="/categorias" className="border rounded-xl p-1">Categorías</a></li>
+                <li><a href="/carrito" className="border rounded-xl p-1">Carrito</a></li>
+                <li><a href="/vender" className="border rounded-xl p-1">Vender</a></li>
+                <li><a href="/dashboard" className="border rounded-xl p-1">Mis compras</a></li>
+                {!dataUser && (
+                <>
+                <li><a href="/login" className="border rounded-xl p-1">Iniciá sesión</a></li>
+                <li><a href="/register" className="border rounded-xl p-1">Registrate</a></li>
+                </>
+                )}
               </ul>
              </div>
 
