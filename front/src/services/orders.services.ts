@@ -1,6 +1,6 @@
 export const createOrder = async (products: number[], token: string) => {
     try{
-        const res = await fetch(`${process.env.BACKEND_URL}/orders`, {
+        const res = await fetch(`http://localhost:3005/orders`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -17,7 +17,7 @@ export const createOrder = async (products: number[], token: string) => {
 
 export const getAllOrders = async(token: string) => {
     try {
-        const res = await fetch(`${process.env.BACKEND_URL}/users/orders`, {
+        const res = await fetch(`http://localhost:3005/users/orders`, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",

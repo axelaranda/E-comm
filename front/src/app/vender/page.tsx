@@ -7,7 +7,7 @@ export default async function VenderPage() {
 
   const categories: Category[] = CATEGORIES;
 
-  return <VenderForm categories={categories} baseUrl={process.env.BACKEND_URL!} />;
+  return <VenderForm categories={categories} baseUrl="http://localhost:3005"/>;
 }
 
 

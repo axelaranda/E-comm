@@ -3,7 +3,7 @@ import { Product } from "@/interfaces/product.interface";
 
 export const getAllProducts = async() => {
   try {
-    const res = await fetch(`${process.env.BACKEND_URL}/products`, {
+    const res = await fetch(`http://localhost:3005/products`, {
       method: "GET"
     });
     if (!res.ok) {
@@ -36,7 +36,7 @@ export const getProductById = async(id: string) => {
 };
 
 export async function getProductsByCategoryId(categoryId: number): Promise<Product[]> {
-  const url = `${process.env.BACKEND_URL}/products?categoryId=${encodeURIComponent(String(categoryId))}`;
+  const url = `http://localhost:3005/products?categoryId=${encodeURIComponent(String(categoryId))}`;
   const res = await fetch(url, { cache: "no-store" }); 
   if (!res.ok) throw new Error(`HTTP ${res.status} al cargar productos de la categoría ${categoryId}`);
   return res.json();
