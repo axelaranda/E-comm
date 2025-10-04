@@ -29,7 +29,7 @@ const Dashboard = () => {
                   duration-300 
                   ease-in-out
                   cursor-pointer"
-       >Iniciá sesión para ver tus órdenes</Link>
+       >Iniciá sesión para ver los productos que has adquirido</Link>
                 </div>
        :
             <OrderList/>}

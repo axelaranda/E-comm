@@ -11,7 +11,7 @@ export default function Custom404() {
         <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
           <Link
             href="/"
-            className="inline-flex items-center justify-center rounded-xl px-5 py-3 font-poppins shadow-sm bg-custom-ultralight text-custom-dark hover:opacity-70 transition"
+            className="inline-flex items-center justify-center rounded-xl px-5 py-3 font-poppins shadow-sm bg-custom-ultralight text-custom-dark hover:bg-blue-400 transition"
           >
             Volver al inicio
           </Link>

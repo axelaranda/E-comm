@@ -6,14 +6,17 @@ import miLogo from "@/app/image/logo.png"
 import { useAuth } from "@/app/context/AuthContext"
 import SearchBar from "@/app/searchBar/page"
 import { useToast } from "@/components/ToastProvider"
+import { useCart } from "@/app/context/CartContext"
 
 const NavBar = () => {
 
     const {dataUser, logout} = useAuth()
     const { error } = useToast()
+    const { clearCart } = useCart()
 
     const handleLogout = () => {
-    logout();                         
+    logout();  
+    clearCart();                       
     error("Sesión cerrada");          
    };
    

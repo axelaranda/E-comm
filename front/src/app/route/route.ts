@@ -16,10 +16,7 @@ export async function GET(req: Request) {
   const q = (searchParams.get("q") || "").trim();
   const limit = Number(searchParams.get("limit") || "6");
 
-  const base =
-    process.env.NEXT_PUBLIC_BACKEND_URL ??
-    process.env.BACKEND_URL ??
-    "http://localhost:3005";
+  const base = process.env.BACKEND_URL 
 
   const query = encodeURIComponent(q);
   const url = `${base}/products${q ? `?search=${query}&q=${query}` : ""}`;

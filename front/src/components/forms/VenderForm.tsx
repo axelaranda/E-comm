@@ -183,8 +183,7 @@ export default function VenderForm({ categories, baseUrl }: { categories: Catego
   <label className="block font-roboto mb-1">Categoría *</label>
 
   {categories.length === 0 ? (
-    <p className="text-red-600">
-      No hay categorías configuradas en el front
+    <p>
     </p>
   ) : (
     <>

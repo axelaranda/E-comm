@@ -4,7 +4,6 @@ import React from "react";
 import { useCart } from "../context/CartContext";
 import Link from "next/link";
 import { Product } from "@/interfaces/product.interface";
-import { createOrder } from "@/services/orders.services";
 import { useAuth } from "../context/AuthContext";
 import { useRouter } from "next/navigation";
 
@@ -14,7 +13,6 @@ const Cart = () => {
     clearCart,
     getItemCount,
     getTotal,
-    getIdItems,
     removeFromCart,
   } = useCart();
 
@@ -23,23 +21,15 @@ const Cart = () => {
   const {dataUser} = useAuth()
   const router = useRouter();
 
-const handleCheckOut = async () => {
-  const token = dataUser?.token;           
-  if (!token) {                            
-    router.push("/login");
-    return;
-  }
-
-  try {
-    await createOrder(getIdItems(), token); 
-    clearCart();
-  } catch (error) {
-    console.error("createOrder error:", error);
-  }
-};
-
   const formatCurrency = (n: number) =>
     n.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
+
+const goToPayment = () => {
+  const total = Number(getTotal() ?? 0);
+  if (!total || Number.isNaN(total) || total <= 0) return;
+  const qs = new URLSearchParams({ total: String(total) });
+  router.push(`/pago?${qs.toString()}`);
+};
 
   return (
     <main className="min-h-screen bg-custom-medium">
@@ -195,7 +185,7 @@ const handleCheckOut = async () => {
 
                   <div className="h-px bg-neutral-100 my-2" />
 
-                  <div className="flex items-center font-roboto ruounded-xl justify-between">
+                  <div className="flex items-center font-roboto rounded-xl justify-between">
                     <dt className="text-custom-dark">Total</dt>
                     <dd className="text-custom-dark font-roboto">
                       {formatCurrency(getTotal())}
@@ -205,7 +195,7 @@ const handleCheckOut = async () => {
                                  
                 <button
                   type="button"
-                  onClick={!dataUser ? () => router.push("/login") : handleCheckOut}
+                  onClick={!dataUser ? () => router.push("/login") : goToPayment}
                   className="mt-4 w-full rounded-xl font-poppins bg-green-500 px-4 py-3 text-sm text-custom-ultralight shadow-sm cursor-pointer hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition"
                 >
                   {!dataUser ? "Ingresá para comprar" : "Finalizar compra"}

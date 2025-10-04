@@ -208,7 +208,6 @@ export function findSuggestions(list: Suggestion[], q: string, limit = 6): Sugge
 export async function getSuggestions(q: string, opts?: Options): Promise<Suggestion[]> {
   const lim = opts?.limit ?? 6;
 
-  // 1) local
   const all = await loadAllOnce(opts);
   const local = findSuggestions(all, q, lim);
   if (local.length >= Math.min(2, lim)) return local.slice(0, lim);
