@@ -12,7 +12,7 @@ function normalize(s: string) {
 
 export default async function SearchPage({ searchParams }: { searchParams:{ q?:string } }) {
   const q = (searchParams.q ?? "").trim();
-  const base = "http://localhost:3005" 
+  const base = `${process.env.NEXT_PUBLIC_API_URL}` 
 
   const query = encodeURIComponent(q);
   const url = `${base}/products${q ? `?search=${query}&q=${query}` : ""}`;

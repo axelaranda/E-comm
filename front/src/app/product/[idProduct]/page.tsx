@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Product } from "@/interfaces/product.interface";
 import Image from "next/image";
 import { useCart } from "@/app/context/CartContext";
+import ExpandableText from "@/components/ExpandableText";
 
 export default function ProductDetail() {
   const params = useParams<{ idProduct: string }>()
@@ -21,7 +22,6 @@ export default function ProductDetail() {
   }, [params.idProduct]);
 
   if (!productData) return <p className="font-roboto bg-custom-medium p-6">Cargando...</p>
-
 
   return (
 
@@ -44,7 +44,11 @@ export default function ProductDetail() {
 
         <div className="flex-1 p-4 flex flex-col">
           <p className="text-2xl font-roboto text-custom-dark line-clamp-1">{productData.name}</p>
-          <p className="text-xl font-roboto text-gray-600 mt-1 line-clamp-2">{productData.description}</p>
+          <ExpandableText
+          key={productData.description} 
+          text={productData.description}
+          initialLines={4}
+          />
           <p className="text-3xl font-roboto mt-3 text-custom-dark">{productData.price}</p>
 
                 <button

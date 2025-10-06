@@ -1,14 +1,5 @@
 "use client";
 
-const fmtARS = (n: number) =>
-  n.toLocaleString("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    maximumFractionDigits: 0,
-  })
-
-  const MOCK_TOTAL = 123456;
-
   export default function PagoPage() {
   return (
     <section className="bg-custom-medium">
@@ -86,7 +77,7 @@ const fmtARS = (n: number) =>
             <button
               className="mt-4 w-full rounded-xl bg-green-600 px-4 py-2 font-poppins text-custom-ultralight hover:bg-green-700 disabled:opacity-60 cursor-pointer"
             >
-              Pagar con tarjeta {fmtARS(MOCK_TOTAL)}
+              Pagar con tarjeta 
             </button>
             </div>
              
@@ -98,7 +89,7 @@ const fmtARS = (n: number) =>
             <button
               className="mt-4 w-full rounded-xl bg-green-600 px-4 py-2 font-poppins text-custom-ultralight hover:bg-green-700 disabled:opacity-60 cursor-pointer"
             >
-              Pagar con Mercado Pago {fmtARS(MOCK_TOTAL)}
+              Pagar con Mercado Pago 
             </button>
             </div>
      
@@ -110,7 +101,7 @@ const fmtARS = (n: number) =>
             <button
               className="mt-4 w-full rounded-xl bg-green-600 px-4 py-2 font-poppins text-custom-ultralight hover:bg-green-700 disabled:opacity-60 cursor-pointer"
             >
-              Pagar con Binance {fmtARS(MOCK_TOTAL)}
+              Pagar con Binance
             </button>
             </div>
     </article>

@@ -3,11 +3,11 @@ import { CATEGORIES } from "@/app/config/categories";
 
 type Category = { id: number; name: string };
 
-export default async function VenderPage() {
+export default function VenderPage() {
 
   const categories: Category[] = CATEGORIES;
 
-  return <VenderForm categories={categories} baseUrl="http://localhost:3005"/>;
+  return <VenderForm categories={categories} baseUrl={`${process.env.NEXT_PUBLIC_API_URL}`}/>;
 }
 
 

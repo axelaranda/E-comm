@@ -3,8 +3,10 @@ import { Product } from "@/interfaces/product.interface";
 
 export const getAllProducts = async() => {
   try {
-    const res = await fetch(`http://localhost:3005/products`, {
-      method: "GET"
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products`, {
+      method: "GET",
+      cache: "no-store", 
+      headers: { Accept: "application/json" },
     });
     if (!res.ok) {
       throw new Error(`Error HTTP: ${res.status}`);
@@ -36,7 +38,7 @@ export const getProductById = async(id: string) => {
 };
 
 export async function getProductsByCategoryId(categoryId: number): Promise<Product[]> {
-  const url = `http://localhost:3005/products?categoryId=${encodeURIComponent(String(categoryId))}`;
+  const url = `${process.env.NEXT_PUBLIC_API_URL}/products?categoryId=${encodeURIComponent(String(categoryId))}`;
   const res = await fetch(url, { cache: "no-store" }); 
   if (!res.ok) throw new Error(`HTTP ${res.status} al cargar productos de la categoría ${categoryId}`);
   return res.json();

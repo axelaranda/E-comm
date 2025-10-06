@@ -2,7 +2,9 @@
 import {Product} from "@/interfaces/product.interface";
 import Image from "next/image";
 import { useCart } from "@/app/context/CartContext";
-import Link from "next/link"
+import Link from "next/link";
+import { useState } from "react";
+import Loader from "@/components/LoadProvider";
 
 interface CardProps {
     product: Product;
@@ -10,6 +12,17 @@ interface CardProps {
 
 export const ProductCard = ({product}: CardProps) => {
     const {addToCart} = useCart();
+    const [isAdding, setIsAdding] = useState(false);
+
+    const handleAdd = async () => {
+    if (isAdding) return;
+    setIsAdding(true);
+    try {
+      await Promise.resolve(addToCart(product));         
+    } finally {
+      setIsAdding(false);
+    }
+  };
 
     return (
                   <article key={product.name} className="border rounded-xl flex flex-col h-[420px] overflow-hidden shadow-sm bg-custom-light">
@@ -36,11 +49,20 @@ export const ProductCard = ({product}: CardProps) => {
                          <p className="text-sm font-roboto text-gray-600 mt-1 line-clamp-2">{product.description}</p>
                          <p className="text-3xl font-roboto mt-3 text-custom-dark">${product.price}</p>
                          <button
-                         onClick={() => addToCart(product)}
+                         onClick={handleAdd}
+                         disabled={isAdding}
+                         aria-busy={isAdding}
                          className="mt-auto w-full px-5 py-2 mb-3 rounded-xl bg-custom-ultralight text-custom-dark font-poppins hover:bg-blue-400 cursor-pointer transition"
                          type="button"
                          >
-                         Agregar al carrito
+                         {isAdding ? (
+                         <span className="inline-flex items-center justify-center gap-2">
+                         <Loader/> 
+                         Agregando…
+                         </span>
+                         ) : (
+                         "Agregar al carrito"
+                         )}
                         </button> 
                       </div>
                         
