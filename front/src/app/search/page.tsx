@@ -1,6 +1,6 @@
-import SearchCard from "@/components/SearchCard";
 import { Product } from "@/interfaces/product.interface";
 import { CATEGORIES } from "@/app/config/categories";
+import { ProductCard } from "@/components/ProductCard";
 
 function normalize(s: string) {
   return (s ?? "")
@@ -46,7 +46,7 @@ export default async function SearchPage({ searchParams }: { searchParams:{ q?:s
         <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 p-6">
           {results.map((product) => (
             <li key={product.id}>
-              <SearchCard product={product} />
+              <ProductCard product={product} />
             </li>
           ))}
         </ul>

@@ -1,13 +1,12 @@
 import VenderForm from "../../components/forms/VenderForm";
 import { CATEGORIES } from "@/app/config/categories";
-
-type Category = { id: number; name: string };
+import type { Category } from "@/app/config/categories";
 
 export default function VenderPage() {
 
   const categories: Category[] = CATEGORIES;
 
-  return <VenderForm categories={categories} baseUrl={`${process.env.NEXT_PUBLIC_API_URL}`}/>;
+  return <VenderForm categories={categories}/>;
 }
 
 

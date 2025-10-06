@@ -1,11 +1,12 @@
 "use client";
-import React from "react";
 import { useCart } from "../context/CartContext";
 import Link from "next/link";
 import { Product } from "@/interfaces/product.interface";
 import { useAuth } from "../context/AuthContext";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import React, { useState } from "react";
+import Loader from "@/components/LoadProvider";
 
 const Cart = () => {
   const {
@@ -14,20 +15,29 @@ const Cart = () => {
     getTotal,
     removeFromCart,
   } = useCart();
-
   const isEmpty = !cartItems || cartItems.length === 0;
-
   const {dataUser} = useAuth()
   const router = useRouter();
-
   const formatCurrency = (n: number) =>
     n.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
+  const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
+  const [isPaying, setIsPaying] = useState(false);
 
-const goToPayment = () => {
+const goToPayment = async() => {
   const total = Number(getTotal() ?? 0);
   if (!total || Number.isNaN(total) || total <= 0) return;
-  const qs = new URLSearchParams({ total: String(total) });
-  router.push(`/pago?${qs.toString()}`);
+   const MIN_MS = 1000;                 
+  setIsPaying(true);
+  const t0 = performance.now();
+  try {
+    await new Promise<void>(r => requestAnimationFrame(() => r()));
+    const elapsed = performance.now() - t0;
+    if (elapsed < MIN_MS) await sleep(MIN_MS - elapsed);
+    const qs = new URLSearchParams({ total: String(total) });
+    router.push(`/pago?${qs.toString()}`);
+  } catch (e) {
+    setIsPaying(false); 
+  }
 };
 
   return (
@@ -96,7 +106,7 @@ const goToPayment = () => {
                             {item.name}
                                   </h3>
 
-                        {item.description && (
+                            {item.description && (
                              <p className="text-sm text-neutral-500 font-roboto line-clamp-2">
                             {item.description}
                               </p>
@@ -116,7 +126,7 @@ const goToPayment = () => {
 
                             <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                              
-                              <div className="inline-flex items-center rounded-xl border px-3 py-1.5 text-sm">
+                              <div className="inline-flex items-center rounded-xl border font-roboto px-3 py-1.5 text-sm">
                                 <span className="text-neutral-500">Cantidad:</span>
                                 <span className="ml-2 text-neutral-900">{qty}</span>
                               </div>
@@ -146,7 +156,7 @@ const goToPayment = () => {
 
                     <button
                       type="button"
-                      onClick={clearCart}
+                      onClick={(_e) => clearCart()}
                       className="rounded-xl border border-neutral-300 font-poppins bg-red-500 px-4 py-2 text-sm text-custom-ultralight hover:bg-red-600 cursor-pointer"
                     >
                       Vaciar carrito
@@ -193,9 +203,17 @@ const goToPayment = () => {
                 <button
                   type="button"
                   onClick={!dataUser ? () => router.push("/login") : goToPayment}
+                  disabled={dataUser ? (isEmpty || !getTotal() || isPaying) : false}
                   className="mt-4 w-full rounded-xl font-poppins bg-green-500 px-4 py-3 text-sm text-custom-ultralight shadow-sm cursor-pointer hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition"
                 >
-                  {!dataUser ? "Ingresá para comprar" : "Finalizar compra"}
+                  {isPaying
+                  ? (
+                  <span className="inline-flex items-center justify-center gap-2">
+                    <Loader/> Procesando...
+                  </span>
+                  )
+                  : (!dataUser ? "Ingresá para comprar" : "Finalizar compra")
+                  }
                 </button>
 
               </div>

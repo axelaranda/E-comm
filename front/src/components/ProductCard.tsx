@@ -14,15 +14,24 @@ export const ProductCard = ({product}: CardProps) => {
     const {addToCart} = useCart();
     const [isAdding, setIsAdding] = useState(false);
 
-    const handleAdd = async () => {
-    if (isAdding) return;
-    setIsAdding(true);
-    try {
-      await Promise.resolve(addToCart(product));         
-    } finally {
-      setIsAdding(false);
-    }
-  };
+function waitFrames(frames = 10) {
+  return new Promise<void>((resolve) => {
+    let left = frames;
+    const tick = () => (--left <= 0 ? resolve() : requestAnimationFrame(tick));
+    requestAnimationFrame(tick);
+  });
+}
+
+const handleAdd = async () => {
+  if (isAdding) return;
+  setIsAdding(true);
+  try {
+    await waitFrames(10);
+    await addToCart(product); 
+  } finally {
+    setIsAdding(false);
+  }
+};
 
     return (
                   <article key={product.name} className="border rounded-xl flex flex-col h-[420px] overflow-hidden shadow-sm bg-custom-light">
@@ -51,7 +60,6 @@ export const ProductCard = ({product}: CardProps) => {
                          <button
                          onClick={handleAdd}
                          disabled={isAdding}
-                         aria-busy={isAdding}
                          className="mt-auto w-full px-5 py-2 mb-3 rounded-xl bg-custom-ultralight text-custom-dark font-poppins hover:bg-blue-400 cursor-pointer transition"
                          type="button"
                          >

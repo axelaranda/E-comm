@@ -5,7 +5,6 @@ export const getAllProducts = async() => {
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products`, {
       method: "GET",
-      cache: "no-store", 
       headers: { Accept: "application/json" },
     });
     if (!res.ok) {

@@ -75,31 +75,31 @@
             </div>
 
             <button
-              className="mt-4 w-full rounded-xl bg-green-600 px-4 py-2 font-poppins text-custom-ultralight hover:bg-green-700 disabled:opacity-60 cursor-pointer"
+              className="mt-4 w-full rounded-xl bg-green-600 px-4 py-2 font-poppins text-custom-ultralight"
             >
               Pagar con tarjeta 
             </button>
             </div>
              
-          <div className="flex flex-col font-roboto bg-custom-light p-6 border rounded-xl text-custom-dark">
+          <div className="flex flex-col font-roboto bg-custom-light p-6 border rounded-xl text-custom-dark mt-4">
             <h2 className="text-xl mb-3">Mercado Pago:</h2>
             <p className="text-sm text-gray-700">
               Serás redirigido a Mercado Pago para completar el pago de forma segura
             </p>
             <button
-              className="mt-4 w-full rounded-xl bg-green-600 px-4 py-2 font-poppins text-custom-ultralight hover:bg-green-700 disabled:opacity-60 cursor-pointer"
+              className="mt-4 w-full rounded-xl bg-green-600 px-4 py-2 font-poppins text-custom-ultralight"
             >
               Pagar con Mercado Pago 
             </button>
             </div>
      
-            <div className="flex flex-col font-roboto bg-custom-light p-6 border rounded-xl text-custom-dark">
+            <div className="flex flex-col font-roboto bg-custom-light p-6 border rounded-xl text-custom-dark mt-4">
               <h2 className="text-xl mb-3">Binance:</h2>
             <p className="text-sm text-gray-700">
               Serás redirigido a Binance para completar el pago de forma segura
             </p>
             <button
-              className="mt-4 w-full rounded-xl bg-green-600 px-4 py-2 font-poppins text-custom-ultralight hover:bg-green-700 disabled:opacity-60 cursor-pointer"
+              className="mt-4 w-full rounded-xl bg-green-600 px-4 py-2 font-poppins text-custom-ultralight"
             >
               Pagar con Binance
             </button>

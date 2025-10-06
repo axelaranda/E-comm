@@ -17,7 +17,7 @@ const NavBar = () => {
     const handleLogout = () => {
     logout();  
     clearCart();                       
-    error("Sesión cerrada");          
+    error("Sesión cerrada exitosamente");          
    };
    
     return (

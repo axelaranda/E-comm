@@ -11,7 +11,6 @@ interface CartContextProps {
     clearCart: () => void;
     getIdItems: () => number[];
     getTotal: () => number;
-    getItemCount: () => number;
 }
 
 const CartContext = createContext<CartContextProps>({
@@ -21,7 +20,6 @@ const CartContext = createContext<CartContextProps>({
     clearCart: () => {},
     getIdItems: () => [],
     getTotal: () => 0,
-    getItemCount: () => 0,
 })
 
 interface CartProviderProps {
@@ -73,10 +71,6 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
         return cartItems.reduce((total, item) => total + item.price, 0)
      }
 
-     const getItemCount = () => {
-        return cartItems.length
-     }
-
      const clearCart = () => {
         setCartItems([])
         if(typeof window !== "undefined" && window.localStorage) {
@@ -89,7 +83,7 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
      }
 
      return(
-        <CartContext.Provider value={{cartItems, addToCart, removeFromCart, getTotal, clearCart, getItemCount, getIdItems}}>
+        <CartContext.Provider value={{cartItems, addToCart, removeFromCart, getTotal, clearCart, getIdItems}}>
             {children}
         </CartContext.Provider>
      )
