@@ -3,7 +3,18 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "../context/AuthContext";
 
-type PaymentMethod = "card" | "mercadopago" | "binance";
+type CardPayResponse = { message?: string };
+type MercadoPagoInit = {
+  init_point?: string;
+  sandbox_init_point?: string;
+  redirectUrl?: string;
+  message?: string;
+};
+type BinanceInit = {
+  checkoutUrl?: string;
+  qrContent?: string;
+  message?: string;
+};
 
 const fmtARS = (n: number) =>
   n.toLocaleString("es-AR", {
@@ -12,13 +23,22 @@ const fmtARS = (n: number) =>
     maximumFractionDigits: 0,
   });
 
+  function getErrorMessage(e: unknown): string {
+  if (e instanceof Error) return e.message;
+  if (typeof e === "string") return e;
+  try {
+    const asObj = e as { message?: unknown };
+    if (asObj && typeof asObj.message === "string") return asObj.message;
+  } catch {}
+  return "Ocurrió un error inesperado";
+}
+
 export default function PagoPage() {
   const router = useRouter();
   const qs = useSearchParams();
 
   const total = useMemo(() => Number(qs.get("total") ?? 0), [qs]);
 
-  const [method, setMethod] = useState<PaymentMethod>("card");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -37,11 +57,6 @@ export default function PagoPage() {
   useEffect(() => {
   if (!dataUser) router.replace("/");   
   }, [dataUser, router]);
-
-  useEffect(() => {
-    if (!total || Number.isNaN(total) || total <= 0) {
-    }
-  }, [total]);
 
   function validateCard() {
     const errs: string[] = [];
@@ -70,11 +85,14 @@ export default function PagoPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ total, card }),
       });
-      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || "Error de pago con tarjeta");
+      if (!res.ok) {
+        const j = (await res.json().catch(() => ({}))) as CardPayResponse;
+        throw new Error(j.message || "Error de pago con tarjeta");
+      }
       setSuccess("Pago aprobado 🎉");
       router.push("/checkout/exito");
-    } catch (e: any) {
-      setError(e?.message || "No se pudo procesar el pago");
+    } catch (e: unknown) {
+      setError(getErrorMessage(e) || "No se pudo procesar el pago");
     } finally {
       setLoading(false);
     }
@@ -89,11 +107,11 @@ export default function PagoPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ total }),
       });
-      const j = await r.json();
+      const j = (await r.json()) as MercadoPagoInit;
       if (!r.ok) throw new Error(j?.message || "No se pudo iniciar Mercado Pago");
-      window.location.href = j.init_point || j.sandbox_init_point || j.redirectUrl;
-    } catch (e: any) {
-      setError(e?.message || "No se pudo iniciar Mercado Pago");
+      window.location.href = j.init_point || j.sandbox_init_point || j.redirectUrl || "/";
+    } catch (e: unknown) {
+      setError(getErrorMessage(e) || "No se pudo iniciar Mercado Pago");
     } finally {
       setLoading(false);
     }
@@ -108,8 +126,8 @@ export default function PagoPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ total }),
       });
-      const j = await r.json();
-      if (!r.ok) throw new Error(j?.message || "No se pudo iniciar Binance Pay");
+      const j = (await r.json()) as BinanceInit;
+      if (!r.ok) throw new Error(j?.message || "No se pudo iniciar Binance");
 
       if (j.checkoutUrl) {
         window.location.href = j.checkoutUrl;
@@ -118,49 +136,21 @@ export default function PagoPage() {
       } else {
         setSuccess("Solicitud enviada. Esperando confirmación…");
       }
-    } catch (e: any) {
-      setError(e?.message || "No se pudo iniciar Binance Pay");
+    } catch (e: unknown) {
+      setError(getErrorMessage(e) || "No se pudo iniciar Binance");
     } finally {
       setLoading(false);
     }
   }
 
-  const MethodCard: React.FC<{
-    id: PaymentMethod;
-    title: string;
-    subtitle?: string;
-    children?: React.ReactNode;
-  }> = ({ id, title, subtitle, children }) => (
-    <div
-      className={`rounded-xl border p-4 sm:p-6 transition shadow-sm bg-custom-light text-custom-dark ${
-        method === id ? "ring-2 ring-blue-600" : "hover:border-blue-300"
-      }`}
-    >
-      <label className="flex items-start gap-3 cursor-pointer select-none">
-        <input
-          type="radio"
-          name="payment-method"
-          className="mt-1"
-          checked={method === id}
-          onChange={() => setMethod(id)}
-        />
-        <div>
-          <div className="font-poppins text-lg">{title}</div>
-          {subtitle && <div className="text-sm text-gray-600">{subtitle}</div>}
-        </div>
-      </label>
-      {method === id && children && <div className="mt-4 font-roboto">{children}</div>}
-    </div>
-  );
-
   return (
-    <div className="min-h-[calc(100dvh-80px)] bg-custom-medium py-8 px-4">
-      <div className="mx-auto grid w-full max-w-6xl gap-6 md:grid-cols-[2fr_1fr]">
-        <section className="space-y-4">
-          <h1 className="text-3xl font-poppins text-custom-dark">Finalizar compra</h1>
-          <p className="text-sm text-gray-700 font-roboto">Elegí tu medio de pago</p>
+    <section className="bg-custom-medium">
+    <article className="mx-auto w-full md:w-1/2 lg:w-1/3 bg-custom-medium p-6">
+    <h1 className="text-3xl font-poppins text-custom-dark mt-3">Finalizar compra</h1>
+    <p className="text-sm text-gray-700 font-roboto mb-3">Elegí tu medio de pago</p>
 
-          <MethodCard id="card" title="Tarjeta de crédito/debito" subtitle="Visa o Mastercard">
+    <div className="flex flex-col font-roboto bg-custom-light p-6 border rounded-xl text-custom-dark">
+      <h2 className="text-xl mb-3">Tarjeta crédito/débito:</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="sm:col-span-2">
                 <label className="text-sm">Titular</label>
@@ -209,11 +199,11 @@ export default function PagoPage() {
                 <label className="text-sm">CVV</label>
                 <input
                   inputMode="numeric"
-                  maxLength={4}
+                  maxLength={3}
                   className="w-full rounded-xl border px-3 py-2 outline-none focus:ring-2 focus:ring-blue-600"
                   placeholder="***"
                   value={card.cvv}
-                  onChange={(e) => setCard((s) => ({ ...s, cvv: e.target.value.replace(/\D/g, "").slice(0,4) }))}
+                  onChange={(e) => setCard((s) => ({ ...s, cvv: e.target.value.replace(/\D/g, "").slice(0,3) }))}
                 />
               </div>
               <div>
@@ -245,69 +235,38 @@ export default function PagoPage() {
               onClick={payWithCard}
               className="mt-4 w-full rounded-xl bg-green-600 px-4 py-2 font-poppins text-custom-ultralight hover:bg-green-700 disabled:opacity-60 cursor-pointer"
             >
-              {loading ? "Procesando…" : `Pagar ${fmtARS(total)}`}
+              {loading ? "Procesando…" : `Pagar con tarjeta ${fmtARS(total)}`}
             </button>
-          </MethodCard>
-
-          <MethodCard id="mercadopago" title="Mercado Pago" subtitle="Tarjeta, débito, dinero en cuenta, efectivo">
+            </div>
+             
+          <div className="flex flex-col font-roboto bg-custom-light p-6 border rounded-xl text-custom-dark">
+            <h2 className="text-xl mb-3">Mercado Pago:</h2>
             <p className="text-sm text-gray-700">
               Serás redirigido a Mercado Pago para completar el pago de forma segura
             </p>
             <button
               disabled={loading}
               onClick={payWithMercadoPago}
-              className="mt-4 w-full rounded-xl bg-[#009ee3] px-4 py-2 font-poppins text-custom-dark hover:opacity-90 disabled:opacity-60"
+              className="mt-4 w-full rounded-xl bg-green-600 px-4 py-2 font-poppins text-custom-ultralight hover:bg-green-700 disabled:opacity-60 cursor-pointer"
             >
-              {loading ? "Redirigiendo…" : `Pagar con Mercado Pago (${fmtARS(total)})`}
+              {loading ? "Procesando…" : `Pagar con Mercado Pago ${fmtARS(total)}`}
             </button>
-          </MethodCard>
-
-          <MethodCard id="binance" title="Binance" subtitle="Pagá en USDT, BTC u otras criptos">
+            </div>
+     
+            <div className="flex flex-col font-roboto bg-custom-light p-6 border rounded-xl text-custom-dark">
+              <h2 className="text-xl mb-3">Binance:</h2>
             <p className="text-sm text-gray-700">
-              Crearemos una orden en Binance
+              Serás redirigido a Binance para completar el pago de forma segura
             </p>
             <button
               disabled={loading}
               onClick={payWithBinance}
-              className="mt-4 w-full rounded-xl bg-yellow-400 px-4 py-2 font-poppins text-black hover:brightness-95 disabled:opacity-60"
+              className="mt-4 w-full rounded-xl bg-green-600 px-4 py-2 font-poppins text-custom-ultralight hover:bg-green-700 disabled:opacity-60 cursor-pointer"
             >
-              {loading ? "Creando orden…" : `Pagar con Binance`}
+              {loading ? "Procesando…" : `Pagar con Binance ${fmtARS(total)}`}
             </button>
-          </MethodCard>
-
-          {error && (
-            <div className="rounded-xl border border-red-300 bg-red-50 p-3 text-red-700">
-              {error}
             </div>
-          )}
-          {success && (
-            <div className="rounded-xl border border-green-300 bg-green-50 p-3 text-green-700">
-              {success}
-            </div>
-          )}
-        </section>
-
-        <aside className="h-fit rounded-xl border bg-custom-light p-4 sm:p-6 text-custom-dark shadow-sm">
-          <h2 className="font-poppins text-lg">Resumen</h2>
-          <div className="mt-3 space-y-2 text-sm">
-            <div className="flex items-center justify-between">
-              <span>Subtotal</span>
-              <span>{fmtARS(total)}</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span>Envío</span>
-              <span>{fmtARS(0)}</span>
-            </div>
-            <div className="flex items-center justify-between border-t pt-2 font-medium">
-              <span>Total</span>
-              <span>{fmtARS(total)}</span>
-            </div>
-          </div>
-          <div className="mt-4 text-xs text-gray-600">
-            Al continuar, aceptás nuestros Términos y Condiciones y Política de Privacidad
-          </div>
-        </aside>
-      </div>
-    </div>
+    </article>
+    </section>
   );
 }

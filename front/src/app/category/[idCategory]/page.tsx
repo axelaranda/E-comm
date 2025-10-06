@@ -25,7 +25,7 @@ export default async function CategoryPage({ params }: { params: { idCategory: s
     <section className="bg-custom-medium p-2">
       
       <h1 className="text-3xl font-poppins text-custom-dark p-6">
-        Categoría "{title}"          
+        Categoría: {title}        
       </h1>
 
       {products.length === 0 ? (

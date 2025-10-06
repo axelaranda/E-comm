@@ -17,9 +17,9 @@ export const Footer = () => {
         </h2>
          
          <div className="w-full flex justify-center mt-6">
-          <Link href="/" className="inline-block rounded-xl border-2 border-transparent  hover:border-white transition duration-300 ease-in-out">
+          <Link href="/" className="inline-block rounded-xl transition duration-300 ease-in-out group">
           <Image src={miLogo} alt="Logo"
-          className="rounded-xl"
+          className="rounded-xl transition duration-300 ease-in-out group-hover:brightness-125"
           width={300}
           height={300}
           />
@@ -28,14 +28,14 @@ export const Footer = () => {
 
              <div className="text-center text-sm py-6 flex-1 font-roboto">
               <ul className="mt-3 space-y-2">
-                <li><a href="/categorias" className="border rounded-xl p-1">Categorías</a></li>
-                <li><a href="/carrito" className="border rounded-xl p-1">Carrito</a></li>
-                <li><a href="/vender" className="border rounded-xl p-1">Vender</a></li>
-                <li><a href="/dashboard" className="border rounded-xl p-1">Mis compras</a></li>
+                <li><a href="/categorias" className="hover:text-custom-medium">Categorías</a></li>
+                <li><a href="/carrito" className="hover:text-custom-medium">Carrito</a></li>
+                <li><a href="/vender" className="hover:text-custom-medium">Vender</a></li>
+                <li><a href="/dashboard" className="hover:text-custom-medium">Mis compras</a></li>
                 {!dataUser && (
                 <>
-                <li><a href="/login" className="border rounded-xl p-1">Iniciá sesión</a></li>
-                <li><a href="/register" className="border rounded-xl p-1">Registrate</a></li>
+                <li><a href="/login" className="hover:text-custom-medium">Iniciá sesión</a></li>
+                <li><a href="/register" className="hover:text-custom-medium">Registrate</a></li>
                 </>
                 )}
               </ul>

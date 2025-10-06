@@ -1,17 +1,16 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 import React from "react";
 import { useCart } from "../context/CartContext";
 import Link from "next/link";
 import { Product } from "@/interfaces/product.interface";
 import { useAuth } from "../context/AuthContext";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 const Cart = () => {
   const {
     cartItems,
     clearCart,
-    getItemCount,
     getTotal,
     removeFromCart,
   } = useCart();
@@ -52,11 +51,12 @@ const goToPayment = () => {
                 <div className="p-10 text-center">
                   <div className="mx-auto mb-4 h-16 w-16 rounded-xl border flex items-center justify-center text-custom-dark">   
                                  
-                                 <img
+                                 <Image
                                   src="https://cdn-icons-png.flaticon.com/512/3144/3144456.png"
                                   alt="Icono carrito"
+                                  width={40}
+                                  height={40}
                                   className="h-10 w-10"
-                                  loading="lazy"
                                   />
                                        
                   </div>
@@ -77,17 +77,14 @@ const goToPayment = () => {
                     const price = Number(item.price) || 0;
                     const lineTotal = price; 
 
-                    <h1 className="text-2xl font-roboto">
-                    Tu carrito ({getItemCount()} {getItemCount() === 1 ? "producto" : "productos"})
-                    </h1>
-
-
-                      return (
+                return (
                         <li key={item?.id} className="flex flex-col sm:flex-row gap-4 p-4">
                           <div className="w-full sm:w-32 aspect-square overflow-hidden rounded-xl bg-neutral-100">
-                            <img
-                              src={item?.image || item?.image || "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800&auto=format&fit=crop"}
+                            <Image
+                              src={item?.image || "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800&auto=format&fit=crop"}
                               alt={item?.name || "Producto"}
+                              width={512}
+                              height={512}
                               className="h-full w-full object-cover"
                             />
                           </div>
@@ -119,7 +116,7 @@ const goToPayment = () => {
 
                             <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                              
-                              <div className="inline-flex items-center rounded-xl border bg-white px-3 py-1.5 text-sm">
+                              <div className="inline-flex items-center rounded-xl border px-3 py-1.5 text-sm">
                                 <span className="text-neutral-500">Cantidad:</span>
                                 <span className="ml-2 text-neutral-900">{qty}</span>
                               </div>

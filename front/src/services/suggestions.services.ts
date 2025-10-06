@@ -1,17 +1,26 @@
+type CategoryLike =
+  | string
+  | number
+  | { name?: string; [k: string]: unknown }
+  | Array<unknown>
+  | Record<string, unknown>
+  | null
+  | undefined;
+
 export type Suggestion = {
   id: number | string;
   name: string;
   price?: number;
   image?: string;
   description?: string;
-  category?: string | { name?: string } | any; 
+  category?: CategoryLike;
 };
 
 export type Options = {
   endpoint?: string;  
   limit?: number;     
   fetchInit?: RequestInit;
-  map?: (raw: any) => Suggestion;
+  map?: (raw: unknown) => Suggestion;   
 };
 
 export function norm(s?: string | null): string {
@@ -22,30 +31,53 @@ export function norm(s?: string | null): string {
     .trim();
 }
 
-function catLabels(raw: any): string[] {
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return !!v && typeof v === "object";
+}
+function toStr(v: unknown): string | undefined {
+  return typeof v === "string" ? v : undefined;
+}
+function toNum(v: unknown): number | undefined {
+  return typeof v === "number" ? v : undefined;
+}
+
+function catLabels(raw: unknown): string[] {
   if (!raw) return [];
   if (Array.isArray(raw)) return raw.flatMap(catLabels).filter(Boolean);
   if (typeof raw === "string") return [norm(raw)];
-  if (typeof raw === "object") {
+  if (isRecord(raw)) {
     const cand = [
-      raw.name, raw.nombre, raw.title, raw.label,
-      raw.slug, raw.displayName, raw.name_es, raw.text,
+      raw.name,
+      (raw as Record<string, unknown>).nombre,
+      (raw as Record<string, unknown>).title,
+      (raw as Record<string, unknown>).label,
+      (raw as Record<string, unknown>).slug,
+      (raw as Record<string, unknown>).displayName,
+      (raw as Record<string, unknown>).name_es,
+      (raw as Record<string, unknown>).text,
     ].filter(Boolean);
-    return cand.map(norm);
+    return cand.map((x) => norm(toStr(x) ?? ""));
   }
   return [];
 }
 
 function getCategoryName(c: Suggestion["category"]): string {
-  const lbls = catLabels(c as any);
+  const lbls = catLabels(c);
   return lbls[0] ?? "";
 }
 
-function N(it: Suggestion) {
+type AugSuggestion = Suggestion & {
+  __n_name?: string;
+  __n_descr?: string;
+  __n_cat?: string;
+};
+
+function getMeta(it: Suggestion): { name: string; descr: string; cat: string } {
+  const s = it as AugSuggestion;
   return {
-    name: (it as any).__n_name ?? norm(it.name),
-    descr: (it as any).__n_descr ?? norm(it.description ?? ""),
-    cat:   (it as any).__n_cat  ?? norm(getCategoryName(it.category)),
+    name: s.__n_name ?? norm(it.name),
+    descr: s.__n_descr ?? norm(it.description ?? ""),
+    cat: s.__n_cat ?? norm(getCategoryName(it.category)),
   };
 }
 
@@ -57,7 +89,7 @@ function wordStarts(text: string | undefined, qn: string): boolean {
 
 function scoreMatch(item: Suggestion, q: string): number {
   const qn = norm(q);
-  const { name, descr, cat } = N(item);
+  const { name, descr, cat } = getMeta(item);
   const isShort = qn.length <= 1;
   let s = 0;
   if (name.startsWith(qn)) s += isShort ? 150 : 100;
@@ -71,28 +103,51 @@ function scoreMatch(item: Suggestion, q: string): number {
   return s;
 }
 
-export const defaultMap = (p: any): Suggestion => ({
-  id: p.id ?? p.idProduct ?? p.productId ?? p._id ?? p.uid,
-  name: p.name ?? p.title ?? p.nombre ?? "",
-  price: p.price,
-  image: p.image ?? p.thumbnail,
-  description: p.description ?? p.desc ?? p.descripcion ?? "",
-  
-  category:
-    p.category ??
-    p.categories ??
-    p.categoryName ??
-    p.categoria ??
-    p.subcategory ??
-    p.subcategoria ??
-    p.category_id ??
-    p.cat ??
-    null,
-});
+export const defaultMap = (p: unknown): Suggestion => {
+  const r = isRecord(p) ? p : {};
+
+  const id =
+    (r.id as number | string | undefined) ??
+    (r.idProduct as number | string | undefined) ??
+    (r.productId as number | string | undefined) ??
+    (r._id as number | string | undefined) ??
+    (r.uid as number | string | undefined) ??
+    cryptoRandom(); 
+
+  const name =
+    toStr(r.name) ??
+    toStr(r.title) ??
+    toStr((r as Record<string, unknown>).nombre) ??
+    "";
+
+  const price = toNum(r.price);
+  const image = toStr(r.image) ?? toStr((r as Record<string, unknown>).thumbnail);
+
+  const description =
+    toStr(r.description) ??
+    toStr((r as Record<string, unknown>).desc) ??
+    toStr((r as Record<string, unknown>).descripcion) ??
+    "";
+
+  const rawCategory =
+    r.category ??
+    (r as Record<string, unknown>).categories ??
+    (r as Record<string, unknown>).categoryName ??
+    (r as Record<string, unknown>).categoria ??
+    (r as Record<string, unknown>).subcategory ??
+    (r as Record<string, unknown>).subcategoria ??
+    (r as Record<string, unknown>).category_id ??
+    (r as Record<string, unknown>).cat ??
+    null;
+
+  const categoryValue: CategoryLike =
+  typeof rawCategory === "number" ? String(rawCategory) : (rawCategory as CategoryLike);
+
+  return { id, name, price, image, description, category: categoryValue };
+};
 
 let CACHE: Suggestion[] = [];
 let loadPromise: Promise<Suggestion[]> | null = null;
-
 let INDEX_BY_CAT: Record<string, Suggestion[]> = {};
 
 export function clearCache(): void {
@@ -111,17 +166,25 @@ async function fetchChunk(q: string | null, opts?: Options): Promise<Suggestion[
   const res = await fetch(url, { cache: "no-store", ...(opts?.fetchInit ?? {}) });
   if (!res.ok) throw new Error(`HTTP ${res.status} en ${url}`);
 
-  const data = await res.json();
-  const arr: any[] = Array.isArray(data) ? data : (data?.results ?? data?.data ?? []);
+  const data: unknown = await res.json();
+  const arr: unknown[] = Array.isArray(data)
+    ? data
+    : isRecord(data) && Array.isArray((data as Record<string, unknown>).results)
+    ? ((data as Record<string, unknown>).results as unknown[])
+    : isRecord(data) && Array.isArray((data as Record<string, unknown>).data)
+    ? ((data as Record<string, unknown>).data as unknown[])
+    : [];
+
   const mapFn = opts?.map ?? defaultMap;
   return arr.map(mapFn);
 }
 
-function ensureIndexed(it: Suggestion): Suggestion {
-  (it as any).__n_name = (it as any).__n_name ?? norm(it.name);
-  (it as any).__n_descr = (it as any).__n_descr ?? norm(it.description ?? "");
-  (it as any).__n_cat  = (it as any).__n_cat  ?? norm(getCategoryName(it.category));
-  return it;
+function ensureIndexed(it: Suggestion): AugSuggestion {
+  const s = it as AugSuggestion;
+  s.__n_name = s.__n_name ?? norm(it.name);
+  s.__n_descr = s.__n_descr ?? norm(it.description ?? "");
+  s.__n_cat = s.__n_cat ?? norm(getCategoryName(it.category));
+  return s;
 }
 
 export async function loadAllOnce(opts: Options = {}): Promise<Suggestion[]> {
@@ -178,22 +241,29 @@ export function findSuggestions(list: Suggestion[], q: string, limit = 6): Sugge
   if (out.length >= limit) {
     return out
       .map((it) => ({ it, s: scoreMatch(it, q) }))
-      .sort((a, b) => (b.s - a.s))
+      .sort((a, b) => b.s - a.s)
       .slice(0, limit)
-      .map(x => x.it);
+      .map((x) => x.it);
   }
 
   const filtered = list.filter((it) => {
-    const { name, cat, descr } = N(it);
+    const { name, cat, descr } = getMeta(it);
     const hay = `${name} ${descr} ${cat}`;
     return tokens.every((t) => hay.includes(t));
   });
 
-  const ranked = (out.length ? out : filtered.length ? filtered : list)
+  const rankedBase = out.length ? out : filtered.length ? filtered : list;
+
+  const ranked = rankedBase
     .map((it) => ({ it, s: scoreMatch(it, q) }))
-    .sort((a, b) => (b.s - a.s) ||
-      ((a.it as any).__n_name ?? norm(a.it.name)).localeCompare(((b.it as any).__n_name ?? norm(b.it.name))))
-    .map(x => x.it);
+    .sort((a, b) => {
+      const ds = b.s - a.s;
+      if (ds !== 0) return ds;
+      const aName = (getMeta(a.it).name);
+      const bName = (getMeta(b.it).name);
+      return aName.localeCompare(bName);
+    })
+    .map((x) => x.it);
 
   const merged: Suggestion[] = [];
   const seen2 = new Set<string>();
@@ -228,12 +298,19 @@ export function buildDetailHref(it: Suggestion, base = "/product"): string {
 
 export function debugCat(q: string) {
   const qn = norm(q);
+  const sample = (INDEX_BY_CAT[qn] ?? []).slice(0, 10).map((it) => {
+    const meta = getMeta(it);
+    return { id: it.id, name: meta.name, cat: meta.cat };
+  });
   return {
     total: CACHE.length,
     catLabel: qn,
     catSize: INDEX_BY_CAT[qn]?.length ?? 0,
-    sample: (INDEX_BY_CAT[qn] ?? []).slice(0, 10).map(it => ({
-      id: it.id, name: (it as any).__n_name, cat: (it as any).__n_cat
-    })),
+    sample,
   };
 }
+
+function cryptoRandom(): string {
+  return Math.random().toString(36).slice(2);
+}
+

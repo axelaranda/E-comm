@@ -25,8 +25,8 @@ const NavBar = () => {
        <nav className="bg-custom-dark flex flex-wrap items-center px-4 py-2 gap-3">
 
         <section>
-            <Link href="/" className="inline-block rounded-xl border-2 border-transparent  hover:border-white transition duration-300 ease-in-out">
-            <Image src={miLogo} alt="Logo" width={65} height={65} className="rounded-xl cursor-pointer" priority/>
+            <Link href="/" className="inline-block rounded-xl transition duration-300 ease-in-out group">
+            <Image src={miLogo} alt="Logo" width={65} height={65} className="rounded-xl transition duration-300 ease-in-out group-hover:brightness-125" priority/>
             </Link>
         </section>
 

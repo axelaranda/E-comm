@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Suggestion, getSuggestions, buildDetailHref, loadAllOnce } from "@/services/suggestions.services"
+import Image from "next/image"
 
 export default function SearchBar() {
   const [q, setQ] = useState("")
@@ -121,8 +122,13 @@ export default function SearchBar() {
                 className={`flex cursor-pointer items-center gap-3 px-4 py-3 text-sm md:text-base ${i === active ? "bg-gray-100" : ""}`}
               >
                 {it.image ? (
-                  
-                  <img src={it.image} alt="" className="h-10 w-10 object-cover rounded" />
+                    <Image
+                    src={it.image}
+                    alt={it.name ?? "Producto"}
+                    width={40}
+                    height={40}
+                    className="h-10 w-10 object-cover rounded"
+                     />
                 ) : (
                   <div className="h-10 w-10 rounded bg-gray-200" />
                 )}
