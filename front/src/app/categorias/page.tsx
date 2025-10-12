@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { CATEGORIES } from "@/app/config/categories"; 
+import { CATEGORIES } from "@/config/categories"; 
 
 export default function Categorias({ activeId }: { activeId?: number }) {
 

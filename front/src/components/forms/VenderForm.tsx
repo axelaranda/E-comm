@@ -1,6 +1,6 @@
 "use client";
 import React, { useState,useMemo } from "react";
-import type { Category } from "@/app/config/categories";
+import type { Category } from "@/config/categories";
 
 type Props = {
   categories: Category[];

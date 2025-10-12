@@ -1,5 +1,5 @@
 import { Product } from "@/interfaces/product.interface";
-import { CATEGORIES } from "@/app/config/categories";
+import { CATEGORIES } from "@/config/categories";
 import { ProductCard } from "@/components/ProductCard";
 
 function normalize(s: string) {

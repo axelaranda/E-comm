@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { CATEGORIES } from "@/app/config/categories";
+import { CATEGORIES } from "@/config/categories";
 
 export const revalidate = 0;
 

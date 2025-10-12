@@ -1,7 +1,7 @@
 import {ProductCard} from "@/components/ProductCard"; 
 import type { Product } from "@/interfaces/product.interface";
 import { getProductsByCategoryId } from "@/services/products.services";
-import { getCategoryById } from "@/app/config/categories";
+import { getCategoryById } from "@/config/categories";
 import { notFound } from "next/navigation";
 
 export default async function CategoryPage({ params }: { params: { idCategory: string } }) {

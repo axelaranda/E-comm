@@ -4,7 +4,7 @@ import Link from "next/link"
 import Image from "next/image"
 import miLogo from "@/app/image/logo.png"
 import { useAuth } from "@/app/context/AuthContext"
-import SearchBar from "@/app/searchBar/page"
+import SearchBar from "@/components/SearchBar"
 import { useToast } from "@/components/ToastProvider"
 import { useCart } from "@/app/context/CartContext"
 
