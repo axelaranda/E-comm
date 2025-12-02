@@ -1,3 +1,5 @@
+import { LOCAL_PRODUCTS } from "@/data/products";
+
 type CategoryLike =
   | string
   | number
@@ -156,27 +158,8 @@ export function clearCache(): void {
 }
 
 async function fetchChunk(q: string | null, opts?: Options): Promise<Suggestion[]> {
-  const endpoint = opts?.endpoint ?? "/route";
-  const limit = opts?.limit ?? 1000;
-  const params = new URLSearchParams();
-  if (q && q.length) params.set("q", q);
-  params.set("limit", String(limit));
-  const url = `${endpoint}?${params.toString()}`;
-
-  const res = await fetch(url, { cache: "no-store", ...(opts?.fetchInit ?? {}) });
-  if (!res.ok) throw new Error(`HTTP ${res.status} en ${url}`);
-
-  const data: unknown = await res.json();
-  const arr: unknown[] = Array.isArray(data)
-    ? data
-    : isRecord(data) && Array.isArray((data as Record<string, unknown>).results)
-    ? ((data as Record<string, unknown>).results as unknown[])
-    : isRecord(data) && Array.isArray((data as Record<string, unknown>).data)
-    ? ((data as Record<string, unknown>).data as unknown[])
-    : [];
-
   const mapFn = opts?.map ?? defaultMap;
-  return arr.map(mapFn);
+  return LOCAL_PRODUCTS.map(mapFn);
 }
 
 function ensureIndexed(it: Suggestion): AugSuggestion {
