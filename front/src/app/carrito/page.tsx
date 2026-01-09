@@ -40,6 +40,8 @@ const goToPayment = async() => {
   }
 };
 
+   if(!dataUser) return <h2>Tenés que loguearte</h2>
+
   return (
     <main className="min-h-screen bg-custom-medium">
       <div className="mx-auto w-full max-w-6xl px-4 py-8">
