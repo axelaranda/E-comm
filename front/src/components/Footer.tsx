@@ -1,8 +1,8 @@
 "use client"
 import Image from "next/image"
-import miLogo from "@/app/image/logo.png"
+import miLogo from "@/app/imagen/logo.png"
 import Link from "next/link"
-import { useAuth } from "@/app/context/AuthContext"
+import { useAuth } from "@/app/contexto/AuthContext"
 
 export const Footer = () => {
 

@@ -18,7 +18,7 @@ function RegisterForm () {
         await registerUser(values);
         success("Registro exitoso 🎉");      
         resetForm();
-        router.replace("/login");                              
+        router.replace("/ingreso");                              
       } catch (e) {
         console.error(e);
         error("No pudimos registrarte. Intentá de nuevo"); 

@@ -2,11 +2,11 @@
 import { navItems } from "@/helpers/navItems"
 import Link from "next/link"
 import Image from "next/image"
-import miLogo from "@/app/image/logo.png"
-import { useAuth } from "@/app/context/AuthContext"
+import miLogo from "@/app/imagen/logo.png"
+import { useAuth } from "@/app/contexto/AuthContext"
 import SearchBar from "@/components/SearchBar"
 import { useToast } from "@/components/ToastProvider"
-import { useCart } from "@/app/context/CartContext"
+import { useCart } from "@/app/contexto/CartContext"
 
 const NavBar = () => {
 
@@ -70,13 +70,13 @@ const NavBar = () => {
          ) : (
           <div className="flex gap-2 ml-auto">
           <Link
-            href="/login"
+            href="/ingreso"
             className="px-4 py-2 text-green-500 font-poppins hover:text-green-700 transition cursor-pointer"
           >
             Iniciá sesión
           </Link>
           <Link
-            href="/register"
+            href="/registro"
             className="px-4 py-2 text-green-500 font-poppins hover:text-green-700 transition cursor-pointer"
           >
             Registrate

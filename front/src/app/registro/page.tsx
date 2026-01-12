@@ -1,6 +1,6 @@
 "use client"
 import RegisterForm from "@/components/forms/RegisterForm"
-import { useAuth } from "../context/AuthContext"
+import { useAuth } from "../contexto/AuthContext"
 
 function Register () {
 

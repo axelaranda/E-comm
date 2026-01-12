@@ -1,12 +1,13 @@
 "use client";
-import { useCart } from "../context/CartContext";
+import { useCart } from "../contexto/CartContext";
 import Link from "next/link";
 import { Product } from "@/interfaces/product.interface";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../contexto/AuthContext";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import React, { useState } from "react";
 import Loader from "@/components/LoadProvider";
+import Advice from "../advice";
 
 const Cart = () => {
   const {
@@ -40,7 +41,9 @@ const goToPayment = async() => {
   }
 };
 
-   if(!dataUser) return <h2>Tenés que loguearte</h2>
+   if(!dataUser) return (
+   <Advice/>
+   )
 
   return (
     <main className="min-h-screen bg-custom-medium">
@@ -204,7 +207,7 @@ const goToPayment = async() => {
                                  
                 <button
                   type="button"
-                  onClick={!dataUser ? () => router.push("/login") : goToPayment}
+                  onClick={!dataUser ? () => router.push("/ingreso") : goToPayment}
                   disabled={dataUser ? (isEmpty || !getTotal() || isPaying) : false}
                   className="mt-4 w-full rounded-xl font-poppins bg-green-500 px-4 py-3 text-sm text-custom-ultralight shadow-sm cursor-pointer hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition"
                 >

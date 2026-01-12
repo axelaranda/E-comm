@@ -15,7 +15,7 @@ const INITIAL = {
   categoryId: "",
 };
 
-export default function VenderForm({ categories }: Props) {
+export default function SaleForm({ categories }: Props) {
 
   const [data, setData] = useState(INITIAL);
   const [loading, setLoading] = useState(false);

@@ -1,5 +1,5 @@
 "use client"
-import { useAuth } from "@/app/context/AuthContext";
+import { useAuth } from "@/app/contexto/AuthContext";
 import { Order } from "@/interfaces/orderInterface";
 import { getAllOrders } from "@/services/orders.services";
 import { useEffect, useState } from "react";

@@ -1,5 +1,5 @@
 "use client"
-import { useAuth } from "@/app/context/AuthContext"
+import { useAuth } from "@/app/contexto/AuthContext"
 import { loginUser } from "@/services/auth.services"
 import { LoginFormValuesTypes, loginInitialValues, loginValidations } from "@/validators/loginSchema"
 import { useFormik } from "formik"
@@ -76,7 +76,7 @@ function LoginForm () {
                   cursor-pointer"
             >{formik.isSubmitting ? "Iniciando sesión..." : "Iniciá sesión"}</button>
              <h3 className="font-roboto mt-4">¿No tenés cuenta?</h3>
-             <Link href="/register"
+             <Link href="/registro"
              className="inline-flex items-center justify-center
                   py-2
                   mt-4

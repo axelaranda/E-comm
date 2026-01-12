@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Product } from "@/interfaces/product.interface";
 import Image from "next/image";
-import { useCart } from "@/app/context/CartContext";
+import { useCart } from "@/app/contexto/CartContext";
 import ExpandableText from "@/components/ExpandableText";
 import Loader from "@/components/LoadProvider"
 
