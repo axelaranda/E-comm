@@ -4,8 +4,8 @@ import { getProductsByCategoryId } from "@/services/products.services";
 import { getCategoryById } from "@/config/categories";
 import { notFound } from "next/navigation";
 
-export default async function CategoryPage({ params }: { params: { idCategory: string } }) {
-  const id = Number(params.idCategory);
+export default async function CategoryPage({ params }: { params: { idCategoria: string } }) {
+  const id = Number(params.idCategoria);
   const cat = getCategoryById(id); 
   const title = cat?.name ?? `Categoría #${id}`;
 

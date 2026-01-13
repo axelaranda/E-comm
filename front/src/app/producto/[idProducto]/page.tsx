@@ -9,19 +9,19 @@ import ExpandableText from "@/components/ExpandableText";
 import Loader from "@/components/LoadProvider"
 
 export default function ProductDetail() {
-  const params = useParams<{ idProduct: string }>()
+  const params = useParams<{ idProducto: string }>()
   const [productData, setProductData] = useState<Product | null>(null)
   const {addToCart} = useCart()
   const [isAdding, setIsAdding] = useState(false)
 
   useEffect(() => {
-    console.log(params.idProduct)
+    console.log(params.idProducto)
     const fetchProductById = async () => {
-      const product = await getProductById(params.idProduct as string);
+      const product = await getProductById(params.idProducto as string);
       setProductData(product)
     };
     fetchProductById()
-  }, [params.idProduct]);
+  }, [params.idProducto]);
 
   function waitFrames(frames = 10) {
   return new Promise<void>((resolve) => {
