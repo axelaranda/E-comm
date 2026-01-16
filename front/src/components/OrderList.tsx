@@ -116,8 +116,7 @@ function OrderList() {
     ) : (
       <div className="space-y-4">
         <header className="flex items-center justify-between">
-          <h1 className="text-2xl font-poppins mt-3">Tus órdenes</h1>
-          <span className="text-sm text-gray-700">
+          <span className="text-sm mt-3">
             {orders.length} {orders.length === 1 ? "orden" : "órdenes"}
           </span>
         </header>

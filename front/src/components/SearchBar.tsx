@@ -1,17 +1,46 @@
 "use client"
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { LOCAL_PRODUCTS } from "@/data/products";
+import { Product } from "@/interfaces/product.interface";
 
 export default function SearchBar() {
   const router = useRouter();
   const [q, setQ] = useState("");
+  const [results, setResults] = useState<Product[]>([]);
 
-  const results = LOCAL_PRODUCTS
-    .filter((p) => p.name.toLowerCase().includes(q.toLowerCase()));
+    useEffect(() => {
+    const text = q.trim();
+    if (!text) {
+      setResults([]);
+      return;
+    }
 
-  function goToProduct(categoryId: number | string) {
-    router.push(`/producto/${categoryId}`);
+    (async () => {
+      const base = process.env.NEXT_PUBLIC_API_URL;
+      const query = encodeURIComponent(text);
+
+      const res = await fetch(`${base}/products?search=${query}`);
+      const data: Product[] = res.ok ? await res.json() : [];
+
+     const ordered = data.sort((a, b) => {
+     const A = a.name.toLowerCase();
+     const B = b.name.toLowerCase();
+     const Q = text.toLowerCase();
+     const aStarts = A.startsWith(Q) ? 0 : 1;
+     const bStarts = B.startsWith(Q) ? 0 : 1;
+
+     return aStarts - bStarts;
+    });
+
+setResults(ordered);
+
+    })();
+  }, [q]);
+
+  const top = results.slice(0, 6);
+
+  function goToProduct(id: number | string) {
+    router.push(`/producto/${id}`);
   }
 
   return (
@@ -27,7 +56,7 @@ export default function SearchBar() {
 
         <button
           type="button"
-          onClick={() => results[0] && goToProduct(results[0].categoryId)}
+          onClick={() => top[0] && goToProduct(top[0].id)}
           className="transition duration-300 ease-in-out cursor-pointer"
           aria-label="Buscar"
         >
@@ -55,11 +84,11 @@ export default function SearchBar() {
       ) : (
       results.slice(0, 6).map((p) => (
        <button
-                key={p.categoryId}
+                key={p.id}
                 type="button"
                 onMouseDown={(e) => {
                   e.preventDefault();
-                  goToProduct(p.categoryId);
+                  goToProduct(p.id);
                 }}
                 className="w-full text-left p-3 text-sm hover:bg-gray-100 cursor-pointer"
               >
