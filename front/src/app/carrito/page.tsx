@@ -8,6 +8,7 @@ import Image from "next/image";
 import React, { useState } from "react";
 import Loader from "@/components/LoadProvider";
 import Advice from "../advice";
+import { postOrder } from "@/services/pay.services";
 
 const Cart = () => {
   const {
@@ -24,20 +25,17 @@ const Cart = () => {
   const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
   const [isPaying, setIsPaying] = useState(false);
 
-const goToPayment = async() => {
-  const total = Number(getTotal() ?? 0);
-  if (!total || Number.isNaN(total) || total <= 0) return;
-   const MIN_MS = 1000;                 
-  setIsPaying(true);
-  const t0 = performance.now();
+  const goToPayment = async () => {
+  if (!dataUser) return;         
+  if (isEmpty) return;           
+  setIsPaying(true);              
   try {
-    await new Promise<void>(r => requestAnimationFrame(() => r()));
-    const elapsed = performance.now() - t0;
-    if (elapsed < MIN_MS) await sleep(MIN_MS - elapsed);
-    const qs = new URLSearchParams({ total: String(total) });
-    router.push(`/pago?${qs.toString()}`);
-  } catch (e) {
-    setIsPaying(false); 
+    await sleep(2000);
+    await postOrder(cartItems, dataUser); 
+    clearCart();                         
+    router.push("/mis-compras");       
+  } finally {
+    setIsPaying(false);
   }
 };
 

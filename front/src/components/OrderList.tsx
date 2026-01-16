@@ -116,13 +116,13 @@ function OrderList() {
     ) : (
       <div className="space-y-4">
         <header className="flex items-center justify-between">
-          <h1 className="text-2xl font-poppins">Tus órdenes</h1>
-          <span className="text-sm text-gray-500">
+          <h1 className="text-2xl font-poppins mt-3">Tus órdenes</h1>
+          <span className="text-sm text-gray-700">
             {orders.length} {orders.length === 1 ? "orden" : "órdenes"}
           </span>
         </header>
 
-        <ul className="rounded-xl border bg-white divide-y">
+        <ul className="rounded-xl border bg-custom-ultralight divide-y mb-3">
           {orders.map(
                 (o: Order, idx: number) => {
                 const id = pickId(o, idx);
