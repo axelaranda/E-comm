@@ -71,7 +71,7 @@ const handleAdd = async () => {
           text={productData.description}
           initialLines={4}
           />
-          <p className="text-3xl font-roboto mt-3 text-custom-dark">{productData.price}</p>
+          <p className="text-3xl font-roboto mt-3 text-custom-dark">${productData.price}</p>
 
                 <button
                    onClick={handleAdd}
