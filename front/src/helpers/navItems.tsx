@@ -20,7 +20,6 @@ const CartIcon = (
 export enum PATHROUTES  {
     CATEGORIES = "/categorias",
     CART = "/carrito",
-    VENDER = "/vender",
     DASHBOARD = "/mis-compras",
 }
 
@@ -28,10 +27,6 @@ export const navItems: { name?: string; route: string; icon?: ReactNode }[] = [
     {
         name: "Categorías",
         route: PATHROUTES.CATEGORIES,
-    },
-    {
-        name: "Vender",
-        route: PATHROUTES.VENDER,
     },
     {
         name: "Mis compras",
