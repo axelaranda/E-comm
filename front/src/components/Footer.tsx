@@ -30,7 +30,6 @@ export const Footer = () => {
               <ul className="mt-3 space-y-2">
                 <li><a href="/categorias" className="hover:text-custom-medium">Categorías</a></li>
                 <li><a href="/carrito" className="hover:text-custom-medium">Carrito</a></li>
-                <li><a href="/vender" className="hover:text-custom-medium">Vender</a></li>
                 <li><a href="/dashboard" className="hover:text-custom-medium">Mis compras</a></li>
                 {!dataUser && (
                 <>

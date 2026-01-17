@@ -16,19 +16,15 @@ export default function SearchBar() {
     }
 
     (async () => {
-      const base = process.env.NEXT_PUBLIC_API_URL;
       const query = encodeURIComponent(text);
-
-      const res = await fetch(`${base}/products?search=${query}`);
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products?search=${query}`)
       const data: Product[] = res.ok ? await res.json() : [];
-
-     const ordered = data.sort((a, b) => {
-     const A = a.name.toLowerCase();
-     const B = b.name.toLowerCase();
-     const Q = text.toLowerCase();
-     const aStarts = A.startsWith(Q) ? 0 : 1;
-     const bStarts = B.startsWith(Q) ? 0 : 1;
-
+      const ordered = data.sort((a, b) => {
+      const A = a.name.toLowerCase();
+      const B = b.name.toLowerCase();
+      const Q = text.toLowerCase();
+      const aStarts = A.startsWith(Q) ? 0 : 1;
+      const bStarts = B.startsWith(Q) ? 0 : 1;
      return aStarts - bStarts;
     });
 
@@ -39,7 +35,16 @@ setResults(ordered);
 
   const top = results.slice(0, 6);
 
+  function handleEnter(e: React.KeyboardEvent<HTMLInputElement>) {
+  if (e.key === "Enter" && top[0]) {
+    goToProduct(top[0].id);
+   }
+  }
+
+
   function goToProduct(id: number | string) {
+    setQ("");
+    setResults([]);
     router.push(`/producto/${id}`);
   }
 
@@ -49,6 +54,7 @@ setResults(ordered);
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
+          onKeyDown={handleEnter}
           placeholder="Buscá productos"
           className="w-full bg-transparent outline-none text-sm md:text-base"
           aria-label="Buscar productos"
