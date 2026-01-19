@@ -2,7 +2,7 @@
 import { navItems } from "@/helpers/navItems"
 import Link from "next/link"
 import Image from "next/image"
-import miLogo from "@/app/imagen/logo.png"
+import miLogo from "../image/logo.png"
 import { useAuth } from "@/app/contexto/AuthContext"
 import SearchBar from "@/components/SearchBar"
 import { useToast } from "@/components/ToastProvider"
