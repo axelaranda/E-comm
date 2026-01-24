@@ -1,6 +1,6 @@
 "use client"
 import OrderList from "@/components/OrderList"
-import { useAuth } from "../contexto/AuthContext"
+import { useAuth } from "../context/AuthContext"
 import Advice from "../advice"
 
 const Dashboard = () => {

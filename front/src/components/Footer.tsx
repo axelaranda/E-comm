@@ -2,7 +2,7 @@
 import Image from "next/image"
 import miLogo from "@/app/logo.png"
 import Link from "next/link"
-import { useAuth } from "@/app/contexto/AuthContext"
+import { useAuth } from "@/app/context/AuthContext"
 
 export const Footer = () => {
 

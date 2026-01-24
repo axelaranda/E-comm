@@ -1,8 +1,8 @@
 "use client";
-import { useCart } from "../contexto/CartContext";
+import { useCart } from "../context/CartContext";
 import Link from "next/link";
 import { Product } from "@/interfaces/product.interface";
-import { useAuth } from "../contexto/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import React, { useState } from "react";

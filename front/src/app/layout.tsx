@@ -3,8 +3,8 @@ import { Poppins, Roboto } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/NavBar";
 import { Footer } from "@/components/Footer";
-import { AuthProvider } from "./contexto/AuthContext";
-import { CartProvider } from "./contexto/CartContext";
+import { AuthProvider } from "./context/AuthContext";
+import { CartProvider } from "./context/CartContext";
 import { ToastProvider } from "@/components/ToastProvider";
 
 const poppins = Poppins({

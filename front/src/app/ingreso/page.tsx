@@ -1,6 +1,6 @@
 "use client"
 import LoginForm from "@/components/forms/LoginForm"
-import { useAuth } from "../contexto/AuthContext"
+import { useAuth } from "../context/AuthContext"
 
 function Login () {
 

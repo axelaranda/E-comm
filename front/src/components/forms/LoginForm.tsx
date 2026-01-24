@@ -1,5 +1,5 @@
 "use client"
-import { useAuth } from "@/app/contexto/AuthContext"
+import { useAuth } from "@/app/context/AuthContext"
 import { loginUser } from "@/services/auth.services"
 import { LoginFormValuesTypes, loginInitialValues, loginValidations } from "@/validators/loginSchema"
 import { useFormik } from "formik"

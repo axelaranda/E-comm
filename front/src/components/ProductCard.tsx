@@ -1,7 +1,7 @@
 "use client"
 import {Product} from "@/interfaces/product.interface";
 import Image from "next/image";
-import { useCart } from "@/app/contexto/CartContext";
+import { useCart } from "@/app/context/CartContext";
 import Link from "next/link";
 import { useState } from "react";
 import Loader from "@/components/LoadProvider";
