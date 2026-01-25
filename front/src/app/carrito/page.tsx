@@ -10,7 +10,7 @@ import Loader from "@/components/LoadProvider";
 import Advice from "../advice";
 import { postOrder } from "@/services/pay.services";
 
-const Cart = () => {
+const Carrito = () => {
   const {
     cartItems,
     clearCart,
@@ -260,4 +260,4 @@ const Cart = () => {
   );
 };
 
-export default Cart;
+export default Carrito;

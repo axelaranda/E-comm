@@ -2,7 +2,7 @@
 import RegisterForm from "@/components/forms/RegisterForm"
 import { useAuth } from "../context/AuthContext"
 
-function Register () {
+function Registro () {
 
    const {dataUser} = useAuth()
 
@@ -16,6 +16,6 @@ function Register () {
     )
 }
 
-export default Register
+export default Registro
 
 

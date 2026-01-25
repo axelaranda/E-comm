@@ -7,7 +7,7 @@ import Image from "next/image";
 import { useCart } from "@/app/context/CartContext";
 import Loader from "@/components/LoadProvider"
 
-export default function ProductDetail() {
+export default function DetalleDeProducto() {
   const params = useParams<{ idProducto: string }>()
   const [productData, setProductData] = useState<Product | null>(null)
   const {addToCart} = useCart()

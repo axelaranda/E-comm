@@ -3,7 +3,7 @@ import OrderList from "@/components/OrderList"
 import { useAuth } from "../context/AuthContext"
 import Advice from "../advice"
 
-const Dashboard = () => {
+const MisCompras = () => {
     const {dataUser} = useAuth()
 
         if(!dataUser) return (
@@ -21,5 +21,5 @@ const Dashboard = () => {
     
 }
 
-export default Dashboard
+export default MisCompras
 

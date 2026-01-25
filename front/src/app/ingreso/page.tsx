@@ -2,7 +2,7 @@
 import LoginForm from "@/components/forms/LoginForm"
 import { useAuth } from "../context/AuthContext"
 
-function Login () {
+function Ingreso () {
 
    const {dataUser} = useAuth()
 
@@ -16,4 +16,4 @@ function Login () {
     )
 }
 
-export default Login
+export default Ingreso
