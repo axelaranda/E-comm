@@ -1,6 +1,6 @@
 import { type ReactNode } from "react"
 
-const CartIcon = (
+const IconoCarrito = (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     className="w-6 h-6"
@@ -18,22 +18,22 @@ const CartIcon = (
 );
 
 export enum PATHROUTES  {
-    CATEGORIES = "/categorias",
-    CART = "/carrito",
-    DASHBOARD = "/mis-compras",
+    CATEGORIAS = "/categorias",
+    CARRITO = "/carrito",
+    MIS_COMPRAS = "/mis-compras",
 }
 
 export const navItems: { name?: string; route: string; icon?: ReactNode }[] = [
     {
         name: "Categorías",
-        route: PATHROUTES.CATEGORIES,
+        route: PATHROUTES.CATEGORIAS,
+    },
+    {
+        icon: IconoCarrito,
+        route: PATHROUTES.CARRITO,
     },
     {
         name: "Mis compras",
-        route: PATHROUTES.DASHBOARD,
-    },
-    {
-        icon: CartIcon,
-        route: PATHROUTES.CART,
+        route: PATHROUTES.MIS_COMPRAS,
     },
 ]
