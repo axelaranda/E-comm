@@ -13,6 +13,7 @@ interface CardProps {
 export const ProductCard = ({product}: CardProps) => {
     const {addToCart} = useCart();
     const [isAdding, setIsAdding] = useState(false);
+    const [fav, setIsFav] = useState(false)
 
 function waitFrames(frames = 40) {
   return new Promise<void>((resolve) => {
@@ -36,8 +37,7 @@ const handleAdd = async () => {
     return (
                   <article key={product.name} className="border rounded-xl flex flex-col h-[420px] overflow-hidden shadow-sm bg-custom-light">
                     
-                      <div className="relative h-1/2 w-full">
-                       
+                     <div className="relative h-1/2 w-full">
                        <Image src={product.image} alt={`Image product ${product.name}`}
                         fill
                         className="object-cover"
@@ -50,7 +50,6 @@ const handleAdd = async () => {
                             >
                             <span className="sr-only">Ver{product.name}</span>
                            </Link>
-                        
                       </div> 
 
                       <div className="flex-1 p-4 flex flex-col">
