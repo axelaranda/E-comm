@@ -6,7 +6,7 @@ import { useAuth } from "../context/AuthContext";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import React, { useState } from "react";
-import Loader from "@/components/LoadProvider";
+import LoadProvider from "@/components/LoadProvider";
 import Advice from "../advice";
 import { postOrder } from "@/services/pay.services";
 
@@ -212,7 +212,7 @@ const Carrito = () => {
                   {isPaying
                   ? (
                   <span className="inline-flex items-center justify-center gap-2">
-                    <Loader/> Procesando...
+                    <LoadProvider/> Procesando...
                   </span>
                   )
                   : (!dataUser ? "Ingresá para comprar" : "Finalizar compra")

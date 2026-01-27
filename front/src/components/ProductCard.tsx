@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCart } from "@/app/context/CartContext";
 import Link from "next/link";
 import { useState } from "react";
-import Loader from "@/components/LoadProvider";
+import LoadProvider from "@/components/LoadProvider";
 
 interface CardProps {
     product: Product;
@@ -14,7 +14,7 @@ export const ProductCard = ({product}: CardProps) => {
     const {addToCart} = useCart();
     const [isAdding, setIsAdding] = useState(false);
 
-function waitFrames(frames = 10) {
+function waitFrames(frames = 40) {
   return new Promise<void>((resolve) => {
     let left = frames;
     const tick = () => (--left <= 0 ? resolve() : requestAnimationFrame(tick));
@@ -26,7 +26,7 @@ const handleAdd = async () => {
   if (isAdding) return;
   setIsAdding(true);
   try {
-    await waitFrames(10);
+    await waitFrames(40);
     await addToCart(product); 
   } finally {
     setIsAdding(false);
@@ -65,7 +65,7 @@ const handleAdd = async () => {
                          >
                          {isAdding ? (
                          <span className="inline-flex items-center justify-center gap-2">
-                         <Loader/> 
+                         <LoadProvider/> 
                          Agregando…
                          </span>
                          ) : (

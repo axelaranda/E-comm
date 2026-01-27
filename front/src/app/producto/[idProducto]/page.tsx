@@ -5,9 +5,9 @@ import { useEffect, useState } from "react";
 import { Product } from "@/interfaces/product.interface";
 import Image from "next/image";
 import { useCart } from "@/app/context/CartContext";
-import Loader from "@/components/LoadProvider"
+import LoadProvider from "@/components/LoadProvider"
 
-export default function DetalleDeProducto() {
+export default function Producto() {
   const params = useParams<{ idProducto: string }>()
   const [productData, setProductData] = useState<Product | null>(null)
   const {addToCart} = useCart()
@@ -22,7 +22,7 @@ export default function DetalleDeProducto() {
     fetchProductById()
   }, [params.idProducto]);
 
-  function waitFrames(frames = 10) {
+  function waitFrames(frames = 40) {
   return new Promise<void>((resolve) => {
     let left = frames;
     const tick = () => (--left <= 0 ? resolve() : requestAnimationFrame(tick));
@@ -35,7 +35,7 @@ const handleAdd = async () => {
   if (isAdding) return;
   setIsAdding(true);
   try {
-    await waitFrames(10);
+    await waitFrames(40);
     await addToCart(productData); 
   } finally {
     setIsAdding(false);
@@ -76,7 +76,7 @@ const handleAdd = async () => {
                    > 
                    {isAdding ? (
                    <span className="inline-flex items-center justify-center gap-2">
-                    <Loader/>
+                    <LoadProvider/>
                     Agregando...
                    </span>
                    ) : (
