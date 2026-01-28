@@ -13,7 +13,6 @@ interface CardProps {
 export const ProductCard = ({product}: CardProps) => {
     const {addToCart} = useCart();
     const [isAdding, setIsAdding] = useState(false);
-    const [fav, setIsFav] = useState(false)
 
 function waitFrames(frames = 40) {
   return new Promise<void>((resolve) => {
@@ -72,7 +71,7 @@ const handleAdd = async () => {
                          )}
                         </button> 
                       </div>
-                        
+
                   </article>                    
         )
 }
