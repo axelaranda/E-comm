@@ -42,7 +42,7 @@ setResults(ordered);
   }
 
 
-  function goToProduct(id: number | string) {
+  function goToProduct(id: number) {
     setQ("");
     setResults([]);
     router.push(`/producto/${id}`);
