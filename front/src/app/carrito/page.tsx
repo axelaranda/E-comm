@@ -121,7 +121,6 @@ const Carrito = () => {
                                 type="button"
                                 onClick={() => removeFromCart(item?.id)}
                                 className="text-sm font-roboto text-custom-ultralight bg-red-500 hover:bg-red-600 transition px-2 py-1 cursor-pointer border rounded-xl"
-                                aria-label="Quitar producto"
                               >
                                 &times;
                               </button>

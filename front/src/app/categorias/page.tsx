@@ -17,8 +17,6 @@ export default function Categorias({ activeId }: { activeId?: number }) {
                   ${activeId === c.id
                     ? "bg-blue-500 text-white"
                     : "bg-custom-ultralight text-custom-dark hover:bg-blue-400"}`}
-                aria-current={activeId === c.id ? "page" : undefined}
-                aria-label={`Ver productos en ${c.name}`}
               >
                 {c.name}
               </Link>

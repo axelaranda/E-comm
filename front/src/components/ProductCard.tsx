@@ -44,7 +44,6 @@ const handleAdd = async () => {
 
                            <Link
                            href={`/producto/${encodeURIComponent(String(product.id))}`}
-                           aria-label={`Ver ${product.name}`}
                            className="absolute inset-0 z-10 cursor-pointer"
                             >
                             <span className="sr-only">Ver{product.name}</span>

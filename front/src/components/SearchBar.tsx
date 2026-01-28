@@ -57,14 +57,12 @@ setResults(ordered);
           onKeyDown={handleEnter}
           placeholder="Buscá productos"
           className="w-full bg-transparent outline-none text-sm md:text-base"
-          aria-label="Buscar productos"
         />
 
         <button
           type="button"
           onClick={() => top[0] && goToProduct(top[0].id)}
           className="transition duration-300 ease-in-out cursor-pointer"
-          aria-label="Buscar"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -75,7 +73,6 @@ setResults(ordered);
             strokeWidth="3.2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            aria-hidden="true"
           >
             <circle cx="11" cy="11" r="7" />
             <path d="M16 16 L22.5 22.5" strokeWidth="3.2" />
