@@ -4,6 +4,7 @@ import { getAllOrders } from "@/services/orders.services";
 import { useEffect, useState } from "react";
 import type { Order } from "@/interfaces/orderInterface";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function OrderList() {
   const { dataUser } = useAuth();
@@ -25,7 +26,17 @@ export default function OrderList() {
 
   if (loading) return <p>Cargando órdenes…</p>;
   if (error) return <p className="text-red-600">{error}</p>;
-  if (orders.length === 0) return <p>No tenés órdenes todavía</p>;
+  if (orders.length === 0) return (
+    <div className="flex items-center justify-center">
+    <p className="font-poppins mx-2 text-custom-dark">No tenés órdenes todavía:</p>
+             <Link
+             href="/"
+             className="rounded-xl text-sm font-poppins bg-custom-ultralight text-custom-dark hover:bg-blue-400 px-4 py-2"
+             >
+             Ir a los productos
+             </Link>
+             </div>
+  );
   
   return (
     <ul className="space-y-3">
