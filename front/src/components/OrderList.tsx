@@ -23,11 +23,10 @@ export default function OrderList() {
       .finally(() => setLoading(false));
   }, [dataUser?.token]);
 
-  if (!dataUser) return null;
   if (loading) return <p>Cargando órdenes…</p>;
   if (error) return <p className="text-red-600">{error}</p>;
   if (orders.length === 0) return <p>No tenés órdenes todavía</p>;
-
+  
   return (
     <ul className="space-y-3">
       {orders.map((o) => (
