@@ -49,8 +49,8 @@ const Carrito = () => {
 
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-poppins tracking-tight text-custom-dark">Tu carrito</h1>
-            <p className="text-custom-dark font-roboto mt-1">
+            <h1 className="text-3xl font-poppins tracking-tight text-custom-light">Tu carrito</h1>
+            <p className="text-custom-light font-roboto mt-1">
               {isEmpty ? "No agregaste productos todavía" : "Revisá los productos antes de pagar"}
             </p>
           </div>          
@@ -105,7 +105,7 @@ const Carrito = () => {
                       <div className="flex-1">
                         <div className="flex items-start justify-between gap-4">
                          <div>
-                          <h3 className="text-base font-roboto text-neutral-900">
+                          <h3 className="text-base font-roboto text-custom-dark">
                             {item.name}
                                   </h3>
 
@@ -120,7 +120,7 @@ const Carrito = () => {
                               <button
                                 type="button"
                                 onClick={() => removeFromCart(item?.id)}
-                                className="text-sm font-roboto text-custom-ultralight bg-red-500 hover:bg-red-600 transition px-2 py-1 cursor-pointer border rounded-xl"
+                                className="text-sm font-roboto text-custom-dark bg-red-500 hover:bg-red-600 transition px-2 py-1 cursor-pointer border rounded-xl"
                               >
                                 &times;
                               </button>
@@ -130,14 +130,14 @@ const Carrito = () => {
                              
                               <div className="inline-flex items-center rounded-xl border font-roboto px-3 py-1.5 text-sm">
                                 <span className="text-neutral-500">Cantidad:</span>
-                                <span className="ml-2 text-neutral-900">{qty}</span>
+                                <span className="ml-2 text-custom-dark">{qty}</span>
                               </div>
 
                               <div className="text-right font-roboto sm:text-left">
                                 <p className="text-sm text-neutral-500">
                                   {formatCurrency(price)} c/u
                                 </p>
-                                <p className="text-lg text-neutral-900">
+                                <p className="text-lg text-custom-dark">
                                   {formatCurrency(lineTotal)}
                                 </p>
                               </div>
@@ -151,7 +151,7 @@ const Carrito = () => {
                   <div className="flex items-center justify-between gap-3 p-4 border-t">
                     <Link
                       href="/"
-                      className="rounded-xl text-sm font-poppins bg-green-500 text-custom-ultralight hover:bg-green-600 px-4 py-2"
+                      className="inline-block mt-4 font-poppins rounded-xl bg-custom-ultralight px-5 py-2.5 text-sm text-custom-dark hover:bg-blue-400 transition"
                     >
                       Seguir comprando
                     </Link>
@@ -159,7 +159,7 @@ const Carrito = () => {
                     <button
                       type="button"
                       onClick={(_e) => clearCart()}
-                      className="rounded-xl border border-neutral-300 font-poppins bg-red-500 px-4 py-2 text-sm text-custom-ultralight hover:bg-red-600 cursor-pointer"
+                      className="rounded-xl border border-neutral-300 font-poppins bg-red-500 px-4 py-2 text-sm text-custom-dark hover:bg-red-600 cursor-pointer"
                     >
                       Vaciar carrito
                     </button>
@@ -177,7 +177,7 @@ const Carrito = () => {
                 <dl className="mt-3 space-y-2 text-sm">
                   <div className="flex items-center justify-between">
                     <dt className="text-custom-dark font-roboto">Subtotal</dt>
-                    <dd className="text-neutral-900">
+                    <dd className="text-neutral-400">
                       {formatCurrency(getTotal())}
                     </dd>
                   </div>
@@ -206,7 +206,7 @@ const Carrito = () => {
                   type="button"
                   onClick={!dataUser ? () => router.push("/ingreso") : goToPayment}
                   disabled={dataUser ? (isEmpty || !getTotal() || isPaying) : false}
-                  className="mt-4 w-full rounded-xl font-poppins bg-green-500 px-4 py-3 text-sm text-custom-ultralight shadow-sm cursor-pointer hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition"
+                  className="mt-4 w-full rounded-xl font-poppins bg-green-500 px-4 py-3 text-sm text-custom-dark shadow-sm cursor-pointer hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition"
                 >
                   {isPaying
                   ? (

@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --color-custom-dark: #213448;
-  --color-custom-medium: #547792;
-  --color-custom-light: #94B4C1;
-  --color-custom-ultralight: #ECEFCA ;
+  --color-custom-dark: #000000;
+  --color-custom-medium: #0A0A0A;
+  --color-custom-light: #292929;
+  --color-custom-ultralight: #4F4F4F;
 
   --font-poppins: var(--font-poppins);
   --font-roboto: var(--font-roboto);

@@ -31,7 +31,8 @@ export const RegisterValidations = Yup.object({
     .oneOf([Yup.ref("password")], "La contraseña debe ser igual a la anterior")
     .required("Confirmar la contraseña es obligatorio"),
     name: Yup.string()
-    .required("El nombre es obligatorio"),
+    .required("El nombre es obligatorio")
+    .max(12, "El nombre de usuario no puede tener más de 12 caracteres"),
     address: Yup.string()
     .required("La dirección es obligatoria"),
     phone: Yup.string()

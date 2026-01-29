@@ -28,19 +28,19 @@ export const Footer = () => {
 
              <div className="text-center text-sm py-6 flex-1 font-roboto">
               <ul className="mt-3 space-y-2">
-                <li><a href="/categorias" className="hover:text-custom-medium">Categorías</a></li>
-                <li><a href="/carrito" className="hover:text-custom-medium">Carrito</a></li>
-                <li><a href="/dashboard" className="hover:text-custom-medium">Mis compras</a></li>
+                <li><a href="/categorias" className="text-custom-light hover:text-custom-ultralight">Categorías</a></li>
+                <li><a href="/carrito" className="text-custom-light hover:text-custom-ultralight">Carrito</a></li>
+                <li><a href="/dashboard" className="text-custom-light hover:text-custom-ultralight">Mis compras</a></li>
                 {!dataUser && (
                 <>
-                <li><a href="/login" className="hover:text-custom-medium">Iniciá sesión</a></li>
-                <li><a href="/register" className="hover:text-custom-medium">Registrate</a></li>
+                <li><a href="/login" className="text-custom-light hover:text-custom-ultralight">Iniciá sesión</a></li>
+                <li><a href="/register" className="text-custom-light hover:text-custom-ultralight">Registrate</a></li>
                 </>
                 )}
               </ul>
              </div>
 
-          <div className="text-center text-sm py-6 flex-1 font-roboto">
+          <div className="text-center text-custom-light text-sm py-6 flex-1 font-roboto">
             <p>Localidad: Argentina</p>
             <p>Idioma: Español</p>
             <p>Todos los derechos reservados</p>

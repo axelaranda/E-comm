@@ -14,10 +14,8 @@ export default function OrderList() {
 
   useEffect(() => {
     if (!dataUser?.token) return;
-
     setLoading(true);
     setError("");
-
     getAllOrders(dataUser.token)
       .then(setOrders)
       .catch(() => setError("Ups, no pudimos cargar las órdenes"))
@@ -40,9 +38,9 @@ export default function OrderList() {
   
   return (
     <ul className="space-y-3">
-      {orders.map((o) => (
+      {orders.map((o, index) => (
         <li key={o.id} className="rounded-xl border p-4 bg-custom-ultralight">
-          <p className="font-roboto">Orden #{o.id}</p>
+          <p className="font-roboto">Orden #{index + 1}</p>
           <p className="text-sm text-gray-500">
             {new Date(o.date).toLocaleString("es-AR")}
           </p>

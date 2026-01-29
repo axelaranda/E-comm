@@ -63,8 +63,8 @@ function LoginForm () {
              className="inline-flex items-center justify-center
                   py-2
                   mt-4
-                  bg-green-600 
-                  text-custom-ultralight 
+                  bg-green-500 
+                  text-custom-dark 
                   font-poppins 
                   rounded-xl 
                   shadow-md 
