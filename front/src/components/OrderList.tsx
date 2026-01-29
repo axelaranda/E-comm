@@ -1,11 +1,10 @@
 "use client";
 import { useAuth } from "@/app/context/AuthContext";
 import { getAllOrders } from "@/services/orders.services";
-import { useEffect, useState } from "react";
+import { useEffect, useState} from "react";
 import type { Order } from "@/interfaces/orderInterface";
 import Image from "next/image";
 import Link from "next/link";
-
 export default function OrderList() {
   const { dataUser } = useAuth();
   const [orders, setOrders] = useState<Order[]>([]);
