@@ -16,8 +16,8 @@ export default function Producto() {
   useEffect(() => {
     console.log(params.idProducto)
     const fetchProductById = async () => {
-      const product = await getProductById(params.idProducto as string);
-      setProductData(product)
+    const product = await getProductById(params.idProducto as string);
+    setProductData(product)
     };
     fetchProductById()
   }, [params.idProducto]);
@@ -28,19 +28,19 @@ export default function Producto() {
     const tick = () => (--left <= 0 ? resolve() : requestAnimationFrame(tick));
     requestAnimationFrame(tick);
   });
-}
+  }
 
-const handleAdd = async () => {
-  if (isAdding || !productData) return;
-  if (isAdding) return;
-  setIsAdding(true);
-  try {
+  const handleAdd = async () => {
+   if (isAdding || !productData) return;
+   if (isAdding) return;
+   setIsAdding(true);
+   try {
     await waitFrames(40);
     await addToCart(productData); 
-  } finally {
+   } finally {
     setIsAdding(false);
-  }
-};
+   }
+  };
 
   if (!productData) return <p className="font-roboto bg-custom-medium p-6">Cargando...</p>
 

@@ -15,10 +15,10 @@ const NavBar = () => {
     const { clearCart } = useCart()
 
     const handleLogout = () => {
-    logout();  
-    clearCart();                       
-    error("Sesión cerrada exitosamente");          
-   };
+     logout();  
+     clearCart();                       
+     error("Sesión cerrada exitosamente");          
+    };
    
     return (
 

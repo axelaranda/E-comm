@@ -7,8 +7,8 @@ import { useRouter } from "next/navigation"
 
 function RegisterForm () {
 
-   const { success, error } = useToast()
-   const router = useRouter()
+  const { success, error } = useToast()
+  const router = useRouter()
 
   const formik = useFormik<RegisterFormValuesTypes>({
     initialValues: RegisterInitialValues,

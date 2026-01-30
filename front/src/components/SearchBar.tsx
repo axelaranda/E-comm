@@ -27,11 +27,9 @@ export default function SearchBar() {
       const bStarts = B.startsWith(Q) ? 0 : 1;
      return aStarts - bStarts;
     });
-
-setResults(ordered);
-
+    setResults(ordered);
     })();
-  }, [q]);
+    }, [q]);
 
   const top = results.slice(0, 6);
 

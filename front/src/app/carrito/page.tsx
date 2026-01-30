@@ -37,7 +37,7 @@ const Carrito = () => {
   } finally {
     setIsPaying(false);
   }
-};
+  };
 
    if(!dataUser) return (
    <Advice/>

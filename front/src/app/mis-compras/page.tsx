@@ -6,9 +6,9 @@ import Advice from "../advice"
 const MisCompras = () => {
     const {dataUser} = useAuth()
 
-        if(!dataUser) return (
-         <Advice/>
-         )
+    if(!dataUser) return (
+    <Advice/>  
+    )
 
     return (
         <div className="bg-custom-medium">

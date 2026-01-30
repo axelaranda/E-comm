@@ -17,7 +17,7 @@ const ToastContext = createContext<ToastContextType | null>(null);
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const push = (message: string, variant: ToastVariant = "info", duration = 2200) => {
-    const id = Date.now() + Math.random();
+  const id = Date.now() + Math.random();
     setToasts((t) => [...t, { id, message, variant, duration }]);
     setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), duration);
   };
