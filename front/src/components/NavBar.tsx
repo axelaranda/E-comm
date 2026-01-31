@@ -9,7 +9,6 @@ import { useToast } from "@/components/ToastProvider"
 import { useCart } from "@/app/context/CartContext"
 
 const NavBar = () => {
-
     const {dataUser, logout} = useAuth()
     const { error } = useToast()
     const { clearCart } = useCart()
@@ -21,7 +20,6 @@ const NavBar = () => {
     };
    
     return (
-
        <nav className="bg-custom-dark flex flex-wrap items-center px-4 py-2 gap-3">
 
         <section>

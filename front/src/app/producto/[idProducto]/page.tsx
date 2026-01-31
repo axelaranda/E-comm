@@ -45,7 +45,6 @@ export default function Producto() {
   if (!productData) return <p className="font-roboto bg-custom-medium p-6">Cargando...</p>
 
   return (
-
     <article className="bg-custom-medium min-h-dvh flex items-center justify-center items-start pt-8">
     <section
       className="border rounded-xl flex flex-col h-[700px] w-[700px] overflow-hidden shadow-sm bg-custom-light"

@@ -5,8 +5,7 @@ import Link from "next/link"
 import { useAuth } from "@/app/context/AuthContext"
 
 export const Footer = () => {
-
-    const {dataUser} = useAuth()
+   const {dataUser} = useAuth()
 
     return (
       <section className="bg-custom-dark "> 

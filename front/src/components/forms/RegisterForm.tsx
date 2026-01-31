@@ -6,7 +6,6 @@ import { useToast } from "@/components/ToastProvider"
 import { useRouter } from "next/navigation"
 
 function RegisterForm () {
-
   const { success, error } = useToast()
   const router = useRouter()
 
@@ -29,7 +28,7 @@ function RegisterForm () {
   });
   
     return (
-      <form className="flex flex-col font-roboto bg-custom-light p-6 border rounded-xl text-custom-dark" onSubmit={formik.handleSubmit}>
+        <form className="flex flex-col font-roboto bg-custom-light p-6 border rounded-xl text-custom-dark" onSubmit={formik.handleSubmit}>
         <label htmlFor="email">Email</label>
         <input 
         className="border rounded-xl px-2 py-1"

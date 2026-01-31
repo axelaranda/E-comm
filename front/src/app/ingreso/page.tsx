@@ -3,7 +3,6 @@ import LoginForm from "@/components/forms/LoginForm"
 import { useAuth } from "../context/AuthContext"
 
 function Ingreso () {
-
    const {dataUser} = useAuth()
 
     return (

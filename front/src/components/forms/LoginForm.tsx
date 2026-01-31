@@ -8,7 +8,6 @@ import { useRouter } from "next/navigation"
 import { useToast } from "@/components/ToastProvider"
 
 function LoginForm () {
-
     const {setDataUser} = useAuth()
     const router = useRouter()
     const { success } = useToast()
@@ -30,6 +29,7 @@ function LoginForm () {
       }
         }
     })
+
     return (
         <form className="flex flex-col font-roboto bg-custom-light p-6 border rounded-xl text-custom-dark" onSubmit={formik.handleSubmit}>
             <label htmlFor="email">Correo electrónico</label>
