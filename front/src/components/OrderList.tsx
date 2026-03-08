@@ -26,7 +26,7 @@ export default function OrderList() {
   if (error) return <p className="text-red-600">{error}</p>;
   if (orders.length === 0) return (
     <div className="flex items-center justify-center">
-    <p className="font-poppins mx-2 text-custom-dark">No tenés órdenes todavía:</p>
+    <p className="font-poppins mx-2 text-custom-light">No tenés órdenes todavía:</p>
              <Link
              href="/"
              className="rounded-xl text-sm font-poppins bg-custom-ultralight text-custom-dark hover:bg-blue-400 px-4 py-2"
