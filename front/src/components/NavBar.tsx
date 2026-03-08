@@ -58,7 +58,7 @@ const NavBar = () => {
         {dataUser ? (    
         <div className="flex items-center gap-3 ml-auto">
             <Link href="/mi-perfil">
-            <h2 className="text-3xl text-orange-400 border rounded-xl px-4 py-2 font-poppins hover:text-blue-400">¡Hola {dataUser?.user.name}!</h2>
+            <h2 className="text-3xl text-orange-400 border rounded-xl px-4 py-2 font-poppins hover:text-orange-600">¡Hola {dataUser?.user.name}!</h2>
             </Link>
             <button
               onClick={handleLogout}

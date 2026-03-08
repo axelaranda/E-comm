@@ -1,7 +1,18 @@
+"use client"
+import { useAuth } from "../context/AuthContext"
+
 const miPerfil = () => {
+  const {dataUser} = useAuth();
+
   return (
     <div className='bg-custom-medium'>
-      <h1>mi perfil</h1>
+      <h1 className="text-center pt-8 text-custom-light font-poppins text-3xl">Tus datos:</h1>
+      <main className="p-8 mb-20 text-custom-light underline text-center font-roboto">
+      <p>Nombre: {dataUser?.user?.name}</p>
+      <p>Email: {dataUser?.user?.email}</p>
+      <p>Dirección: {dataUser?.user?.address}</p>
+      <p>Teléfono: {dataUser?.user?.phone}</p>
+      </main>
     </div>
   )
 }
