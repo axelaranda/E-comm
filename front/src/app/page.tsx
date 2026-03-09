@@ -3,6 +3,7 @@ import { getAllProducts } from "@/services/products.services";
 
 export default async function Home() {
   const allProducts = await getAllProducts();
+  
   return (
     <div className="bg-custom-medium">
       <h1 className="text-3xl font-poppins bg-custom-medium text-custom-light p-4 shadow-md text-center mt-4">TU PORTAL HACIA LA FORTALEZA Y EL BIENESTAR</h1>
