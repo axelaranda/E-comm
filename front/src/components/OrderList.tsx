@@ -43,7 +43,7 @@ export default function OrderList() {
           </p>
           <p className="text-sm mt-1">Estado: {o.status}</p>
        <div className="mt-3 flex gap-2 flex-wrap">
-         {o.products.slice(0, 4).map((p) => (
+         {o.products.slice(0, 4).map((p: any) => (
           <Image
             key={p.id}
             src={p.image}
