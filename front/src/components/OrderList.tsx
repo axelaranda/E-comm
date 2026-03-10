@@ -9,21 +9,18 @@ import Link from "next/link";
 export default function OrderList() {
   const { dataUser } = useAuth();
   const [orders, setOrders] = useState<Order[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+
+  const handleGetAllOrders = async () => {
+    if(dataUser?.token) {
+      const orders = await getAllOrders(dataUser?.token)
+      setOrders(orders)
+    }
+  }
 
   useEffect(() => {
-    if (!dataUser?.token) return;
-    setLoading(true);
-    setError("");
-    getAllOrders(dataUser.token)
-      .then(setOrders)
-      .catch(() => setError("Ups, no pudimos cargar las órdenes"))
-      .finally(() => setLoading(false));
-  }, [dataUser?.token]);
+      handleGetAllOrders()
+  },[])
 
-  if (loading) return <p>Cargando órdenes…</p>;
-  if (error) return <p className="text-red-600">{error}</p>;
   if (orders.length === 0) return (
     <div className="flex items-center justify-center">
     <p className="font-poppins mx-2 text-custom-light">No tenés órdenes todavía:</p>
