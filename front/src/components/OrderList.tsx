@@ -38,12 +38,12 @@ export default function OrderList() {
       {orders.map((o, index) => (
         <li key={o.id} className="rounded-xl border p-4 bg-custom-ultralight">
           <p className="font-roboto">Orden #{index + 1}</p>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-400">
             {new Date(o.date).toLocaleString("es-AR")}
           </p>
-          <p className="text-sm mt-1">Estado: {o.status}</p>
-       <div className="mt-3 flex gap-2 flex-wrap">
-         {o.products.slice(0, 4).map((p: any) => (
+          <p className="text-sm mt-1">Estado: {o.status === "approved" ? "aprobado" : "cancelado"}</p>
+       <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-2 mt-4">
+         {o.products.map((p: any) => (
           <Image
             key={p.id}
             src={p.image}
