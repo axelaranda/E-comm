@@ -2,12 +2,7 @@
 import { userSessionInterface } from "@/interfaces/userSession.interface"
 import { createContext, useContext, useEffect, useState } from "react"
 import { useCart } from "./CartContext"
-
-interface AuthContextProps {
-    dataUser: userSessionInterface | null
-    setDataUser: (dataUser: userSessionInterface | null) => void
-    logout: () => void
-}
+import { AuthContextProps } from "@/interfaces/auth.interface"
 
 const AuthContext = createContext<AuthContextProps>({
     dataUser: null,

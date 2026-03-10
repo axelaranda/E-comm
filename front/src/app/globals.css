@@ -11,5 +11,8 @@
 }
 
 @plugin "daisyui" {
-  themes: light --default;
+  themes: dark --default;
 }
+
+
+

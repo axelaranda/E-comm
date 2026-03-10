@@ -9,6 +9,7 @@ import React, { useState } from "react";
 import LoadProvider from "@/components/LoadProvider";
 import Advice from "../advice";
 import { postOrder } from "@/services/pay.services";
+import { useToast } from "@/components/ToastProvider";
 
 const Carrito = () => {
   const {
@@ -24,6 +25,7 @@ const Carrito = () => {
     n.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
   const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
   const [isPaying, setIsPaying] = useState(false);
+  const {success} = useToast();
 
   const goToPayment = async () => {
   if (!dataUser) return;         
@@ -37,6 +39,7 @@ const Carrito = () => {
   } finally {
     setIsPaying(false);
   }
+  success("¡Felicidades, compra finalizada con éxito!")
   };
 
    if(!dataUser) return (

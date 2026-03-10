@@ -3,22 +3,13 @@ import { Product } from "@/interfaces/product.interface"
 import { createContext, useContext, useEffect, useState } from "react";
 import { useAuth } from "./AuthContext";
 import { useToast } from "@/components/ToastProvider";
-
-interface CartContextProps {
-    cartItems: Product[];
-    addToCart: (product: Product) => void;
-    removeFromCart: (productId: number) => void;
-    clearCart: () => void;
-    getIdItems: () => number[];
-    getTotal: () => number;
-}
+import { CartContextProps } from "@/interfaces/cart.interface";
 
 const CartContext = createContext<CartContextProps>({
     cartItems: [],
     addToCart: () => {},
     removeFromCart: () => {},
     clearCart: () => {},
-    getIdItems: () => [],
     getTotal: () => 0,
 })
 
@@ -78,12 +69,8 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
         }
      }
 
-     const getIdItems = () => {
-        return cartItems.map((item) => item.id)
-     }
-
      return(
-        <CartContext.Provider value={{cartItems, addToCart, removeFromCart, getTotal, clearCart, getIdItems}}>
+        <CartContext.Provider value={{cartItems, addToCart, removeFromCart, getTotal, clearCart}}>
             {children}
         </CartContext.Provider>
      )

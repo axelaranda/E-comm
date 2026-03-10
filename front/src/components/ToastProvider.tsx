@@ -1,16 +1,8 @@
 "use client";
 import React, { createContext, useContext, useMemo, useState } from "react";
+import { ToastItem, ToastContextType } from "@/interfaces/toast.interface";
 
-type ToastVariant = "info" | "success" | "warning" | "error";
-type ToastItem = { id: number; message: string; variant: ToastVariant; duration: number };
-
-type ToastContextType = {
-  push: (message: string, variant?: ToastVariant, durationMs?: number) => void;
-  info: (m: string, d?: number) => void;
-  success: (m: string, d?: number) => void;
-  warning: (m: string, d?: number) => void;
-  error: (m: string, d?: number) => void;
-};
+export type ToastVariant = "info" | "success" | "warning" | "error";
 
 const ToastContext = createContext<ToastContextType | null>(null);
 

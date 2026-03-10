@@ -2,7 +2,7 @@
 import { useAuth } from "@/app/context/AuthContext";
 import { getAllOrders } from "@/services/orders.services";
 import { useEffect, useState} from "react";
-import type { Order } from "@/interfaces/orderInterface";
+import type { Order } from "@/interfaces/order.interface";
 import Image from "next/image";
 import Link from "next/link";
 

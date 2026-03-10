@@ -6,9 +6,7 @@ import Link from "next/link";
 import { useState } from "react";
 import LoadProvider from "@/components/LoadProvider";
 
-interface CardProps {
-    product: Product;
-}
+interface CardProps { product: Product }
 
 export const ProductCard = ({product}: CardProps) => {
     const {addToCart} = useCart();
