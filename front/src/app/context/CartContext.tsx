@@ -4,6 +4,8 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { useAuth } from "./AuthContext";
 import { useToast } from "@/components/ToastProvider";
 import { CartContextProps } from "@/interfaces/cart.interface";
+import { useRouter } from "next/navigation";
+import { postOrder } from "@/services/pay.services";
 
 const CartContext = createContext<CartContextProps>({
     cartItems: [],
@@ -11,16 +13,20 @@ const CartContext = createContext<CartContextProps>({
     removeFromCart: () => {},
     clearCart: () => {},
     getTotal: () => 0,
+    payment: async() => {},
+    isPaying: false,
 })
 
-interface CartProviderProps {
-    children: React.ReactElement;
-}
+interface CartProviderProps {children: React.ReactElement}
 
 export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
     const {dataUser} = useAuth()
     const [cartItems, setCartItems] = useState<Product[]>([])
     const { info, success, warning, error } = useToast();
+    const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
+    const [isPaying, setIsPaying] = useState(false);
+    const router = useRouter();
+    const isEmpty = !cartItems || cartItems.length === 0;
 
      useEffect(() => {
         if(cartItems.length > 0) {
@@ -69,8 +75,23 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
         }
      }
 
+     const payment = async () => {
+       if (!dataUser) return;         
+       if (isEmpty) return;           
+       setIsPaying(true);              
+       try {
+         await sleep(2000);
+         await postOrder(cartItems, dataUser); 
+         clearCart();                         
+         router.push("/mis-compras");       
+       } finally {
+         setIsPaying(false);
+       }
+       success("¡Felicidades, compra finalizada con éxito!")
+       };
+
      return(
-        <CartContext.Provider value={{cartItems, addToCart, removeFromCart, getTotal, clearCart}}>
+        <CartContext.Provider value={{cartItems, addToCart, removeFromCart, getTotal, clearCart, payment, isPaying}}>
             {children}
         </CartContext.Provider>
      )

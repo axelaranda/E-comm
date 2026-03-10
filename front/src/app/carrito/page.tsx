@@ -5,11 +5,8 @@ import { Product } from "@/interfaces/product.interface";
 import { useAuth } from "../context/AuthContext";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import React, { useState } from "react";
 import LoadProvider from "@/components/LoadProvider";
 import Advice from "../advice";
-import { postOrder } from "@/services/pay.services";
-import { useToast } from "@/components/ToastProvider";
 
 const Carrito = () => {
   const {
@@ -17,30 +14,14 @@ const Carrito = () => {
     clearCart,
     getTotal,
     removeFromCart,
+    payment,
+    isPaying
   } = useCart();
   const isEmpty = !cartItems || cartItems.length === 0;
   const {dataUser} = useAuth()
   const router = useRouter();
   const formatCurrency = (n: number) =>
     n.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
-  const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
-  const [isPaying, setIsPaying] = useState(false);
-  const {success} = useToast();
-
-  const goToPayment = async () => {
-  if (!dataUser) return;         
-  if (isEmpty) return;           
-  setIsPaying(true);              
-  try {
-    await sleep(2000);
-    await postOrder(cartItems, dataUser); 
-    clearCart();                         
-    router.push("/mis-compras");       
-  } finally {
-    setIsPaying(false);
-  }
-  success("¡Felicidades, compra finalizada con éxito!")
-  };
 
    if(!dataUser) return (
    <Advice/>
@@ -207,7 +188,7 @@ const Carrito = () => {
                                  
                 <button
                   type="button"
-                  onClick={!dataUser ? () => router.push("/ingreso") : goToPayment}
+                  onClick={!dataUser ? () => router.push("/ingreso") : payment}
                   disabled={dataUser ? (isEmpty || !getTotal() || isPaying) : false}
                   className="mt-4 w-full rounded-xl font-poppins bg-green-500 px-4 py-3 text-sm text-custom-dark shadow-sm cursor-pointer hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition"
                 >
