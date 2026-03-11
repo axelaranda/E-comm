@@ -10,11 +10,13 @@ import { postOrder } from "@/services/pay.services";
 const CartContext = createContext<CartContextProps>({
     cartItems: [],
     addToCart: () => {},
+    handleAdd: async() => {},
     removeFromCart: () => {},
     clearCart: () => {},
     getTotal: () => 0,
     payment: async() => {},
     isPaying: false,
+    addingId: null,
 })
 
 interface CartProviderProps {children: React.ReactElement}
@@ -27,6 +29,7 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
     const [isPaying, setIsPaying] = useState(false);
     const router = useRouter();
     const isEmpty = !cartItems || cartItems.length === 0;
+    const [addingId, setAddingId] = useState<number | null>(null)
 
      useEffect(() => {
         if(cartItems.length > 0) {
@@ -53,9 +56,18 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
             info("El producto ya fue agregado")
             return
         }
+        
         setCartItems((prevItems) => [...prevItems, product])
           success("Producto agregado al carrito 🎉")
           return { ok: true };
+    }
+
+    const handleAdd = async (product: Product) => {
+        if(addingId === product.id) return
+        setAddingId(product.id)
+        await new Promise((r) => setTimeout(r, 800))
+        await addToCart(product)
+        setAddingId(null)
     }
 
     const removeFromCart = (productId: number) => {
@@ -83,7 +95,7 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
          await sleep(2000);
          await postOrder(cartItems, dataUser); 
          clearCart();                         
-         router.push("/mis-compras");       
+         router.replace("/mis-compras");       
        } finally {
          setIsPaying(false);
        }
@@ -91,7 +103,7 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
        };
 
      return(
-        <CartContext.Provider value={{cartItems, addToCart, removeFromCart, getTotal, clearCart, payment, isPaying}}>
+        <CartContext.Provider value={{cartItems, addToCart, handleAdd, removeFromCart, getTotal, clearCart, payment, isPaying, addingId}}>
             {children}
         </CartContext.Provider>
      )

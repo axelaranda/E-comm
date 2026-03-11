@@ -38,7 +38,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
     }, [])
 
     const logout = () => {
-        router.push("/")
+        router.replace("/")
         setDataUser(null)
         clearCart()
         if(typeof window !== "undefined" && window.localStorage) {
