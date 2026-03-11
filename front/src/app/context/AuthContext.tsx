@@ -3,6 +3,8 @@ import { userSessionInterface } from "@/interfaces/userSession.interface"
 import { createContext, useContext, useEffect, useState } from "react"
 import { useCart } from "./CartContext"
 import { AuthContextProps } from "@/interfaces/auth.interface"
+import { useRouter } from "next/navigation"
+import { useToast } from "@/components/ToastProvider"
 
 const AuthContext = createContext<AuthContextProps>({
     dataUser: null,
@@ -17,6 +19,8 @@ interface AuthProviderProps {
 export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
     const [dataUser, setDataUser] = useState<userSessionInterface | null>(null)
     const {clearCart} = useCart()
+    const router = useRouter()
+    const {success} = useToast()
 
     useEffect(() => {
         if(dataUser) {
@@ -34,11 +38,13 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
     }, [])
 
     const logout = () => {
+        router.push("/")
         setDataUser(null)
         clearCart()
         if(typeof window !== "undefined" && window.localStorage) {
             localStorage.removeItem("userSession");
         }
+        success("Sesión cerrada exitosamente")
     }
 
     return(

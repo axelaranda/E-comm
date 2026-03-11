@@ -36,8 +36,8 @@ export default function RootLayout({
       <body
         className={`${poppins.variable} ${roboto.variable} antialiased min-h-screen flex flex-col`}
       >
-       <AuthProvider>
        <ToastProvider>
+       <AuthProvider>
        <CartProvider>
         <>
          <NavBar/>
@@ -45,8 +45,8 @@ export default function RootLayout({
          <Footer/>
         </>
        </CartProvider>
-       </ToastProvider>
        </AuthProvider>
+       </ToastProvider>
       </body>
     </html>
   );
