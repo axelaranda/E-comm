@@ -64,7 +64,7 @@ export default function SearchBar() {
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            className="w-4 h-4 md:w-5 md:h-5 stroke-2"
+            className="w-4 h-4 md:w-5 md:h-5 stroke-2 hover:text-gray-50"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -84,14 +84,14 @@ export default function SearchBar() {
       <p className="p-3 text-sm text-gray-600">Sin resultados</p>
       ) : (
       results.slice(0, 6).map((p) => (
-       <button
+              <button
                 key={p.id}
                 type="button"
                 onMouseDown={(e) => {
                   e.preventDefault();
                   goToProduct(p.id);
                 }}
-                className="w-full text-left p-3 text-sm hover:bg-gray-100 cursor-pointer"
+                className="w-full text-left p-3 text-sm hover:text-gray-50 cursor-pointer text-gray-500"
               >
                 {p.name}
               </button>
