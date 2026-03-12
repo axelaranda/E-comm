@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CATEGORIES } from "@/config/categories"; 
+import { CATEGORIES } from "@/mock/categories"; 
 
 export default function Categorias({ activeId }: { activeId?: number }) {
 
