@@ -27,7 +27,7 @@ const Carrito = () => {
 
   return (
     <main className="min-h-screen bg-custom-medium">
-      <div className="mx-auto w-full max-w-6xl px-4 py-8">
+      <div className="mx-auto w-full max-w-6xl px-4 py-8 mb-32">
 
         <div className="flex items-end justify-between gap-4">
           <div>

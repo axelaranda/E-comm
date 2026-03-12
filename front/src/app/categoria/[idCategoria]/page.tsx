@@ -31,7 +31,7 @@ export default async function Categoria({ params }: { params: { idCategoria: str
       {products.length === 0 ? (
         <p className="text-gray-600 font-roboto">No hay productos en esta categoría</p>
       ) : (
-        <ul className="bg-custom-medium grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 p-6">
+        <ul className="bg-custom-medium grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 p-6 mb-32">
           {products.map((p) => (
             <li key={p.id}>
               <ProductCard product={p} /> 

@@ -10,7 +10,7 @@ export const Footer = () => {
     return (
       <section className="bg-custom-dark "> 
     
-        <h1 className="text-custom-ultralight font-roboto text-3xl text-center mt-30">CUIDÁ TU CUERPO, ES EL ÚNICO QUE TENÉS
+        <h1 className="text-custom-ultralight font-roboto text-3xl text-center mt-32">CUIDÁ TU CUERPO, ES EL ÚNICO QUE TENÉS
         </h1>
         <h2 className="text-custom-ultralight font-roboto text-xl text-center mt-6 ml-6 mr-6">En MAGNI nuestra principal preocupación es que tu cuerpo y tu mente esten en óptimas condiciones para que puedas disfrutar al máximo cada momento de tu vida, por eso hemos creado este lugar donde vas a encontrar los mejores productos relacionados al fitness y al wellness
         </h2>
@@ -39,7 +39,7 @@ export const Footer = () => {
               </ul>
              </div>
 
-          <div className="text-center text-custom-light text-sm py-6 flex-1 font-roboto">
+          <div className="text-center text-custom-light text-sm py-6 flex-1 font-roboto mb-32">
             <p>Localidad: Argentina</p>
             <p>Idioma: Español</p>
             <p>Todos los derechos reservados</p>
