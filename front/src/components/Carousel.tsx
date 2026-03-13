@@ -1,35 +1,36 @@
 "use client"
-import React, {useEffect, useState} from "react"
+import React from "react"
 
-export interface CarouselProps {images: string[]}
+export interface CarouselProps {
+  images: string[]
+}
 
-const Carousel: React.FC<CarouselProps> = ({images}) => {
-    const [index, setIndex] = useState(0)
+const Carousel: React.FC<CarouselProps> = ({ images }) => {
+  return (
+    <div className="mt-36 mb-44">
+    <div className="w-full overflow-hidden">
+      <div className="flex whitespace-nowrap animate-[scroll_30s_linear_infinite]">
 
-useEffect (() => {
-    const interval = setInterval(() => {
-        if(index == images.length - 1) {
-            setIndex(0)
-        } else {
-            setIndex(index + 1)
-        }
-    }, 2500)
-    return () => clearInterval(interval)
-}, [index, images.length])
+        {images.map((img, i) => (
+          <img
+            key={i}
+            src={img}
+            className="h-64 w-auto object-cover"
+          />
+        ))}
 
-return (
-  <div className="relative w-full h-72 overflow-hidden mb-38 mt-32">
-    {images.map((img, i) => (
-      <img
-        key={i}
-        src={img}
-        className={`absolute inset-0 w-full h-full object-cover ${
-          i === index ? "opacity-100" : "opacity-0"
-        }`}
-      />
-    ))}
-  </div>
-)
+        {images.map((img, i) => (
+          <img
+            key={`dup-${i}`}
+            src={img}
+            className="h-64 w-auto object-cover"
+          />
+        ))}
+
+      </div>
+    </div>
+    </div>
+  )
 }
 
 export default Carousel

@@ -12,7 +12,7 @@ export default function ProductDetailCard({product}: Props) {
       return (
         <article className="bg-custom-medium min-h-dvh flex justify-center items-start pt-8">
         <section
-          className="border rounded-xl flex flex-col h-[700px] w-[700px] overflow-hidden shadow-sm bg-custom-light"
+          className="border rounded-xl flex flex-col h-[700px] w-[700px] overflow-hidden shadow-sm bg-custom-light mt-32"
           aria-label={`Detalle del producto: ${product.name}`}
         >
           
