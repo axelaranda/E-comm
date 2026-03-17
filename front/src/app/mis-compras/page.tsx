@@ -1,9 +1,7 @@
 "use client"
 import OrderList from "@/components/OrderList"
-import { useAuth } from "../context/AuthContext"
 
 const MisCompras = () => {
-    const {dataUser} = useAuth()
 
     return (
         <div className="bg-custom-medium">
