@@ -27,19 +27,19 @@ export const Footer = () => {
 
              <div className="text-center text-sm py-6 flex-1 font-roboto">
               <ul className="mt-3 space-y-2">
-                <li><a href="/categorias" className="text-custom-light hover:text-custom-ultralight">Categorías</a></li>
-                <li><a href="/carrito" className="text-custom-light hover:text-custom-ultralight">Carrito</a></li>
-                <li><a href="/dashboard" className="text-custom-light hover:text-custom-ultralight">Mis compras</a></li>
+                <li><a href="/categorias" className="text-custom-ultralight hover:text-white">Categorías</a></li>
+                <li><a href="/carrito" className="text-custom-ultralight hover:text-white">Carrito</a></li>
+                <li><a href="/dashboard" className="text-custom-ultralight hover:text-white">Mis compras</a></li>
                 {!dataUser && (
                 <>
-                <li><a href="/login" className="text-custom-light hover:text-custom-ultralight">Iniciá sesión</a></li>
-                <li><a href="/register" className="text-custom-light hover:text-custom-ultralight">Registrate</a></li>
+                <li><a href="/login" className="text-custom-ultralight hover:text-white">Iniciá sesión</a></li>
+                <li><a href="/register" className="text-custom-ultralight hover:text-white">Registrate</a></li>
                 </>
                 )}
               </ul>
              </div>
 
-          <div className="text-center text-custom-light text-sm py-6 flex-1 font-roboto mb-32">
+          <div className="text-center text-custom-ultralight text-sm py-6 flex-1 font-roboto mb-32">
             <p>Localidad: Argentina</p>
             <p>Idioma: Español</p>
             <p>Todos los derechos reservados</p>

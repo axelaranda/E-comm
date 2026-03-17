@@ -34,15 +34,20 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
     const isFirstLoad = useRef(true)
 
     useEffect(() => {
-        if (dataUser?.user.id) {
+        if (!dataUser?.user.id) { 
+            setCartItems([]) 
+            return
+        }
         const key = `cart_${dataUser.user.id}`
         const cartData = localStorage.getItem(key)
         if (cartData) {
-            setCartItems(JSON.parse(cartData))
+           try { setCartItems(JSON.parse(cartData))
+           } catch {
+                setCartItems([])
+            }        
         } else {
             setCartItems([])
         }
-       }
     }, [dataUser])
 
     useEffect(() => {

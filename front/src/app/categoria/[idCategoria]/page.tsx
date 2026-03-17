@@ -24,7 +24,7 @@ export default async function Categoria({ params }: { params: { idCategoria: str
     <div className="bg-custom-medium">
     <section className="bg-custom-medium p-2 mt-28">
       
-      <h1 className="text-3xl font-poppins text-custom-light p-6">
+      <h1 className="text-3xl font-poppins text-custom-ultralight p-6">
         Categoría: {title}        
       </h1>
 

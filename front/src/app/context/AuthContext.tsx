@@ -46,6 +46,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
         if(typeof window !== "undefined" && window.localStorage) {
             localStorage.removeItem("userSession");
         }
+        Cookies.remove("userSession", {path:"/"})
         router.replace("/")
         success("Sesión cerrada exitosamente")
      } catch(err) {

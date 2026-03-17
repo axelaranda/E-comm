@@ -26,8 +26,8 @@ const Carrito = () => {
 
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-poppins tracking-tight text-custom-light">Tu carrito</h1>
-            <p className="text-custom-light font-roboto mt-1">
+            <h1 className="text-3xl font-poppins tracking-tight text-custom-ultralight">Tu carrito</h1>
+            <p className="text-custom-ultralight font-roboto mt-1">
               {isEmpty ? "No agregaste productos todavía" : "Revisá los productos antes de pagar"}
             </p>
           </div>          
@@ -191,7 +191,7 @@ const Carrito = () => {
                     <LoadProvider/> Procesando...
                   </span>
                   )
-                  : (!dataUser ? "Ingresá para comprar" : "Finalizar compra")
+                  : (dataUser && "Finalizar compra")
                   }
                 </button>
 
