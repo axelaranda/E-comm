@@ -6,6 +6,7 @@ import { useToast } from "@/components/ToastProvider";
 import { CartContextProps } from "@/interfaces/cart.interface";
 import { useRouter } from "next/navigation";
 import { postOrder } from "@/services/pay.services";
+import { useRef } from "react";
 
 const CartContext = createContext<CartContextProps>({
     cartItems: [],
@@ -30,21 +31,29 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
     const router = useRouter();
     const isEmpty = !cartItems || cartItems.length === 0;
     const [addingId, setAddingId] = useState<number | null>(null)
+    const isFirstLoad = useRef(true)
 
-     useEffect(() => {
-        if(cartItems.length > 0) {
-            localStorage.setItem("cart", JSON.stringify(cartItems))
+    useEffect(() => {
+        if (dataUser?.user.id) {
+        const key = `cart_${dataUser.user.id}`
+        const cartData = localStorage.getItem(key)
+        if (cartData) {
+            setCartItems(JSON.parse(cartData))
+        } else {
+            setCartItems([])
         }
-     }, [cartItems])
+       }
+    }, [dataUser])
 
-     useEffect(() => {
-        if(typeof window !== "undefined" && window.localStorage) {
-            const cartData = localStorage.getItem("cart")
-            if(cartData) {
-                setCartItems(JSON.parse(cartData))
-            }
-        }
-     }, [])
+    useEffect(() => {
+       if (!dataUser?.user.id) return
+       if (isFirstLoad.current) {
+        isFirstLoad.current = false;
+        return;
+      }
+      const key = `cart_${dataUser.user.id}`
+      localStorage.setItem(key, JSON.stringify(cartItems))
+    }, [cartItems, dataUser])
 
     const addToCart = (product: Product) => {
         try {
@@ -91,9 +100,11 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
      const clearCart = (showToast = true) => {
         try {
         setCartItems([])
-        if(typeof window !== "undefined" && window.localStorage) {
-            localStorage.removeItem("cart")
-        } if(showToast) {
+         if (dataUser?.user.id) {
+           const key = `cart_${dataUser.user.id}`
+           localStorage.removeItem(key)
+     }
+         if(showToast) {
         success("Carrito vaciado con éxito")
         }
       } catch(err) {
