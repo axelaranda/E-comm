@@ -18,7 +18,7 @@ export const Footer = () => {
          <div className="w-full flex justify-center mt-6">
           <Link href="/" className="inline-block rounded-xl transition duration-300 ease-in-out group">
           <Image src={miLogo} alt="Logo"
-          className="rounded-xl transition duration-300 ease-in-out group-hover:brightness-125 m-30 mx-auto object-contain"
+          className="rounded-xl transition duration-300 ease-in-out group-hover:brightness-225 m-30 mx-auto object-contain"
           width={300}
           height={300}
           />

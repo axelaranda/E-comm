@@ -14,7 +14,7 @@ const NavBar = () => {
 
         <section>
             <Link href="/" className="inline-block rounded-xl transition duration-300 ease-in-out group">
-            <Image src={miLogo} alt="Logo" width={65} height={65} className="rounded-xl transition duration-300 ease-in-out group-hover:brightness-125" priority/>
+            <Image src={miLogo} alt="Logo" width={65} height={65} className="rounded-xl transition duration-300 ease-in-out group-hover:brightness-225" priority/>
             </Link>
         </section>
 
@@ -48,12 +48,12 @@ const NavBar = () => {
         {dataUser ? (    
         <div className="flex items-center gap-3 ml-auto">
             <Link href="/mi-perfil">
-            <h2 className="text-3xl text-orange-400 border rounded-xl px-4 py-2 font-poppins hover:text-orange-600">¡Hola {dataUser?.user.name}!</h2>
+            <h2 className="text-3xl text-orange-400 border rounded-xl px-4 py-2 font-poppins hover:text-orange-800">¡Hola {dataUser?.user.name}!</h2>
             </Link>
 
             <button
               onClick={logout}
-              className="px-4 py-2 text-red-500 font-poppins hover:text-red-700 transition cursor-pointer"
+              className="px-4 py-2 text-red-500 font-poppins hover:text-red-900 transition cursor-pointer"
             >
               Cerrar sesión
             </button>
