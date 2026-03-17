@@ -5,6 +5,7 @@ import { useCart } from "./CartContext"
 import { AuthContextProps } from "@/interfaces/auth.interface"
 import { useRouter } from "next/navigation"
 import { useToast } from "@/components/ToastProvider"
+import Cookies from "js-cookie"
 
 const AuthContext = createContext<AuthContextProps>({
     dataUser: null,
@@ -20,11 +21,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
     const [dataUser, setDataUser] = useState<userSessionInterface | null>(null)
     const {clearCart} = useCart()
     const router = useRouter()
-    const {success} = useToast()
+    const {success, error} = useToast()
 
     useEffect(() => {
         if(dataUser) {
             localStorage.setItem("userSession", JSON.stringify(dataUser))
+            Cookies.set("userSession", JSON.stringify(dataUser))
         }
     }, [dataUser])
 
@@ -38,13 +40,17 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({children}) => {
     }, [])
 
     const logout = () => {
-        router.replace("/")
+        try {
         setDataUser(null)
         clearCart()
         if(typeof window !== "undefined" && window.localStorage) {
             localStorage.removeItem("userSession");
         }
+        router.replace("/")
         success("Sesión cerrada exitosamente")
+     } catch(err) {
+        error("No pudimos cerrar tu sesión. Intentá de nuevo")
+     }
     }
 
     return(

@@ -47,6 +47,7 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
      }, [])
 
     const addToCart = (product: Product) => {
+        try {
         if(!dataUser) {
             warning("Tenés que iniciar sesión para agregar ítems")
             return
@@ -60,6 +61,9 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
         setCartItems((prevItems) => [...prevItems, product])
           success("Producto agregado al carrito 🎉")
           return { ok: true };
+    } catch(err) {
+        error("No pudimos agregar el producto. Intentá de nuevo")
+    }
     }
 
     const handleAdd = async (product: Product) => {
@@ -71,43 +75,57 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
     }
 
     const removeFromCart = (productId: number) => {
+        try {
         setCartItems((prevItems) =>
         prevItems.filter((item) => item.id !== productId))
-        error("Producto eliminado del carrito")
+        success("Producto eliminado del carrito")
+     } catch(err) {
+        error("No pudimos eliminar el producto. Intentá de nuevo")
      }
+    }
 
      const getTotal = () => {
         return cartItems.reduce((total, item) => total + item.price, 0)
      }
 
-     const clearCart = () => {
+     const clearCart = (showToast = true) => {
+        try {
         setCartItems([])
         if(typeof window !== "undefined" && window.localStorage) {
             localStorage.removeItem("cart")
+        } if(showToast) {
+        success("Carrito vaciado con éxito")
         }
+      } catch(err) {
+        error("No pudimos vaciar el carrito. Intentá de nuevo")
+      }
      }
 
      const payment = async () => {
+       try {
        if (!dataUser) return;         
        if (isEmpty) return;           
        setIsPaying(true);              
        try {
          await sleep(2000);
          await postOrder(cartItems, dataUser); 
-         clearCart();                         
+         clearCart(false);                         
          router.replace("/mis-compras");       
        } finally {
          setIsPaying(false);
        }
        success("¡Felicidades, compra finalizada con éxito!")
-       };
+       } catch(err) {
+        error("No pudimos procesar el pago. Intentá ded nuevo")
+       }
+       }
 
      return(
         <CartContext.Provider value={{cartItems, addToCart, handleAdd, removeFromCart, getTotal, clearCart, payment, isPaying, addingId}}>
             {children}
         </CartContext.Provider>
      )
-};
+}
 
 export const useCart = (): CartContextProps => {
     const context = useContext(CartContext)

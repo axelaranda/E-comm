@@ -10,7 +10,7 @@ export default function ProductDetailCard({product}: Props) {
     const {handleAdd, addingId} = useCart();
 
       return (
-        <article className="bg-custom-medium min-h-dvh flex justify-center items-start pt-8">
+        <article className="bg-custom-medium min-h-dvh flex justify-center items-start pt-8 pb-38">
         <section
           className="border rounded-xl flex flex-col h-[700px] w-[700px] overflow-hidden shadow-sm bg-custom-light mt-32"
           aria-label={`Detalle del producto: ${product.name}`}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function Advice() {
+export default function Aviso() {
   return (
     <main className="min-h-screen grid place-items-center bg-custom-medium">
       <section className="text-center px-6">

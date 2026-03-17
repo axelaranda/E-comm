@@ -10,7 +10,7 @@ import { useToast } from "@/components/ToastProvider"
 function LoginForm () {
     const {setDataUser} = useAuth()
     const router = useRouter()
-    const { success } = useToast()
+    const { success, error } = useToast()
 
     const formik = useFormik<LoginFormValuesTypes>({
         initialValues: loginInitialValues,
@@ -24,6 +24,7 @@ function LoginForm () {
         resetForm();
       } catch (err) {
         console.error(err);
+        error("No pudimos iniciar tu sesión. Intentá de nuevo")
       } finally {
         setSubmitting(false);
       }

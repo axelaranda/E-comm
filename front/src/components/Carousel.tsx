@@ -6,29 +6,25 @@ export interface CarouselProps {
 }
 
 const Carousel: React.FC<CarouselProps> = ({ images }) => {
-  return (
-    <div className="mt-36 mb-44">
-    <div className="w-full overflow-hidden">
-      <div className="flex whitespace-nowrap animate-[scroll_30s_linear_infinite]">
+  const duplicated = [...images, ...images]
 
-        {images.map((img, i) => (
+  return (
+    <div className="mt-36 mb-44 w-full overflow-hidden">
+      <div className="flex w-max
+      animate-[scroll_35s_linear_infinite] 
+      sm:animate-[scroll_40s_linear_infinite] 
+      md:animate-[scroll_45s_linear_infinite] 
+      lg:animate-[scroll_50s_linear_infinite]
+      hover:[animation-play-state:paused]">
+
+        {duplicated.map((img, i) => (
           <img
             key={i}
             src={img}
-            className="h-64 w-auto object-cover"
+            className="h-64 w-auto object-cover flex-shrink-0"
           />
         ))}
-
-        {images.map((img, i) => (
-          <img
-            key={`dup-${i}`}
-            src={img}
-            className="h-64 w-auto object-cover"
-          />
-        ))}
-
       </div>
-    </div>
     </div>
   )
 }

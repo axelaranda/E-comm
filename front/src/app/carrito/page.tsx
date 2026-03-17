@@ -5,7 +5,6 @@ import { Product } from "@/interfaces/product.interface";
 import { useAuth } from "../context/AuthContext";
 import Image from "next/image";
 import LoadProvider from "@/components/LoadProvider";
-import Advice from "../advice";
 
 const Carrito = () => {
   const {
@@ -20,10 +19,6 @@ const Carrito = () => {
   const {dataUser} = useAuth()
   const formatCurrency = (n: number) =>
     n.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
-
-   if(!dataUser) return (
-   <Advice/>
-   )
 
   return (
     <main className="min-h-screen bg-custom-medium">

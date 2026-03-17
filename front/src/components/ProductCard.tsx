@@ -46,6 +46,7 @@ export const ProductCard = ({product}: CardProps) => {
                          "Agregar al carrito"
                          )}
                         </button> 
+
                       </div>
 
                   </article>                    

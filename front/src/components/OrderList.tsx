@@ -18,8 +18,10 @@ export default function OrderList() {
   }
 
   useEffect(() => {
+    if(dataUser?.token) {
       handleGetAllOrders()
-  },[])
+    }
+  },[dataUser])
 
   if (orders.length === 0) return (
     <div className="flex items-center justify-center">

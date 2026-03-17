@@ -50,6 +50,7 @@ const NavBar = () => {
             <Link href="/mi-perfil">
             <h2 className="text-3xl text-orange-400 border rounded-xl px-4 py-2 font-poppins hover:text-orange-600">¡Hola {dataUser?.user.name}!</h2>
             </Link>
+
             <button
               onClick={logout}
               className="px-4 py-2 text-red-500 font-poppins hover:text-red-700 transition cursor-pointer"
