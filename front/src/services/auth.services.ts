@@ -25,10 +25,11 @@ export const loginUser = async (userData: LoginFormValuesTypes) => {
             },
             body: JSON.stringify(userData)
         });
-            if (!response.ok) {
-        throw new Error("Login fallido")
-    }
-    return response.json();
+          const data = await response.json()
+          if (!response.ok) {
+            throw{status: response.status, message: data.message || "Login fallido"}
+          }
+          return data;
 };        
 
 

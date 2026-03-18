@@ -22,9 +22,12 @@ function LoginForm () {
         success("Sesión iniciada exitosamente 🎉")
         router.replace("/"); 
         resetForm();
-      } catch (err) {
-        console.error(err);
+      } catch (e: any) {
+        if(e?.status === 400 && e?.message.toLowerCase().includes("user does not exist")) {
+          error("Usuario inexistente")
+        } else {
         error("No pudimos iniciar tu sesión. Intentá de nuevo")
+        }
       } finally {
         setSubmitting(false);
       }
