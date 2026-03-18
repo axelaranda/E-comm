@@ -16,8 +16,6 @@ const categoriesToPreLoad: ICategory[] = [
     { name: 'Indumentaria sport' },
     { name: 'Elementos deportivos' },
     { name: 'Tecnología' },
-    { name: 'Aromaterapia' },
-    { name: 'Skincare' },
     { name: 'Apps' },
 ];
 

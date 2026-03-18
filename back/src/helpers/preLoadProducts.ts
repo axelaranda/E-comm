@@ -98,30 +98,12 @@ const productsToPreLoad: IProduct[] = [
     stock: 25,
   },
   {
-    name: "Aceites esenciales",
-    price: 1,
-    description:
-      "Antisépctico, analgésico y antiinflamatorio",
-    image: "https://res.cloudinary.com/dahmjd1ew/image/upload/v1759731034/essentialOils-899747886-770x533-1_jpg_pcyist.webp",
-    categoryId: 10,
-    stock: 23105,
-  },
-  {
-    name: "Crema facial",
-    price: 3,
-    description:
-      "Hidrata, nutre y protege la piel del rostro",
-    image: "https://res.cloudinary.com/dahmjd1ew/image/upload/v1759731075/205073-800-800_glct6p.webp",
-    categoryId: 11,
-    stock: 4352,
-  },
-  {
     name: "App fitness",
     price: 13,
     description:
       "Ideal para rastrear las calorías que consumis y armar un plan de entrenamiento adecuado para vos",
     image: "https://res.cloudinary.com/dahmjd1ew/image/upload/v1759731117/plantilla-aplicacion-fitness-gradient_23-2151095465_bjmokn.avif",
-    categoryId: 12,
+    categoryId: 10,
     stock: 999999,
   },
 ];
