@@ -50,8 +50,8 @@ const Carrito = () => {
                                   />
                                        
                   </div>
-                  <h2 className="text-lg font-roboto text-custom-dark">Tu carrito está vacío</h2>
-                  <p className="text-custom-dark font-roboto mt-1">Sumá productos para verlos acá</p>
+                  <h2 className="text-lg font-poppins text-custom-dark">Tu carrito está vacío</h2>
+                  <p className="text-custom-dark font-poppins mt-1">Sumá productos para verlos acá</p>
                   <Link
                     href="/"
                     className="inline-block mt-4 font-poppins rounded-xl bg-custom-ultralight px-5 py-2.5 text-sm text-custom-dark hover:bg-blue-400 transition"

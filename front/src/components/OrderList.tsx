@@ -23,9 +23,9 @@ export default function OrderList() {
     }
   },[dataUser])
 
-  if (orders.length === 0) return (
-    <div className="flex items-center justify-center">
-    <p className="font-poppins mx-2 text-custom-light">No tenés órdenes todavía:</p>
+   if (orders.length === 0) return (
+    <div className="flex items-center justify-center bg-custom-medium">
+    <p className="font-poppins text-custom-ultralight mt-30 mb-30 mx-10">No tenés órdenes todavía:</p>
              <Link
              href="/"
              className="rounded-xl text-sm font-poppins bg-custom-ultralight text-custom-dark hover:bg-blue-400 px-4 py-2"
@@ -36,6 +36,8 @@ export default function OrderList() {
   );
   
   return (
+    <div>
+    <h1 className="text-3xl font-poppins text-custom-ultralight bg-custom-medium py-2 px-6 mb-3 text-center">Tus compras</h1>
     <ul className="space-y-3">
       {orders.map((o, index) => (
         <li key={o.id} className="rounded-xl border p-4 bg-custom-ultralight">
@@ -60,5 +62,6 @@ export default function OrderList() {
         </li>
       ))}
     </ul>
+    </div>
   );
 }

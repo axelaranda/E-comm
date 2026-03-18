@@ -3,6 +3,7 @@ import { Product } from "@/interfaces/product.interface";
 import Image from "next/image";
 import { useCart } from "@/app/context/CartContext";
 import LoadProvider from "@/components/LoadProvider";
+import Favorites from "./Favorites";
 
 interface Props {product: Product}
 
@@ -47,6 +48,9 @@ export default function ProductDetailCard({product}: Props) {
                        "Agregar al carrito"
                        )}
                     </button> 
+
+                   <Favorites product={product}/>
+
             </div>
           
         </section>

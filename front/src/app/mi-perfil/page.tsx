@@ -1,5 +1,6 @@
 "use client"
 import { useAuth } from "../context/AuthContext"
+import Link from "next/link";
 
 const miPerfil = () => {
   const {dataUser} = useAuth();
@@ -13,6 +14,16 @@ const miPerfil = () => {
       <p>Dirección: {dataUser?.user?.address}</p>
       <p>Teléfono: {dataUser?.user?.phone}</p>
       </main>
+
+              <div className="text-center">
+                    <Link
+                      href="/mi-perfil/favoritos"
+                      className="inline-block mt-4 font-poppins rounded-xl bg-custom-ultralight px-5 py-2.5 text-sm text-custom-dark hover:bg-blue-400 transition mb-30"
+                    >
+                      Ver tus favoritos
+                    </Link>
+              </div>
+
     </div>
   )
 }

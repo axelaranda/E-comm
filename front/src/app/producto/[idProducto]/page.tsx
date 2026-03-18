@@ -17,7 +17,7 @@ export default function Producto() {
     fetchProductById()
   }, [params.idProducto]);
 
-  if (!productData) return <p className="font-roboto bg-custom-medium p-6">Cargando...</p>
+  if (!productData) return <p className="font-poppins text-custom-ultralight bg-custom-medium p-12">Cargando...</p>
 
   return (
     <ProductDetailCard product={productData}/>

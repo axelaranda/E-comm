@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCart } from "@/app/context/CartContext";
 import Link from "next/link";
 import LoadProvider from "@/components/LoadProvider";
+import Favorites from "./Favorites";
 
 interface CardProps { product: Product }
 
@@ -46,6 +47,8 @@ export const ProductCard = ({product}: CardProps) => {
                          "Agregar al carrito"
                          )}
                         </button> 
+
+                        <Favorites product={product}/>
 
                       </div>
 
