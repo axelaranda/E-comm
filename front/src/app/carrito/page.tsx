@@ -97,7 +97,7 @@ const Carrito = () => {
                               <button
                                 type="button"
                                 onClick={() => removeFromCart(item?.id)}
-                                className="text-sm font-roboto text-custom-dark bg-red-700 hover:bg-red-400 transition px-2 py-1 cursor-pointer border rounded-xl"
+                                className="text-2xl font-roboto text-custom-dark bg-red-700 hover:bg-red-400 transition px-2 cursor-pointer border rounded-xl border-transparent"
                               >
                                 &times;
                               </button>
@@ -136,7 +136,7 @@ const Carrito = () => {
                     <button
                       type="button"
                       onClick={(_e) => clearCart()}
-                      className="rounded-xl border border-neutral-300 font-poppins bg-red-700 px-4 py-2 text-sm text-custom-dark hover:bg-red-400 cursor-pointer"
+                      className="rounded-xl border border-transparent font-poppins bg-red-700 px-4 py-2 text-sm text-custom-dark hover:bg-red-400 cursor-pointer"
                     >
                       Vaciar carrito
                     </button>
