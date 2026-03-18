@@ -10,9 +10,7 @@ export const CATEGORIES: Category[] = [
   { categoryId: 7,  name: "Indumentaria sport" },
   { categoryId: 8,  name: "Elementos deportivos" },
   { categoryId: 9,  name: "Tecnología" },
-  { categoryId: 10, name: "Aromaterapia" },
-  { categoryId: 11, name: "Skincare" },
-  { categoryId: 12, name: "Apps" },
+  { categoryId: 10, name: "Apps" },
 ];
 
 export function isStocklessCategory(name: string) {

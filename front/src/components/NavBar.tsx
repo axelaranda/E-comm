@@ -22,7 +22,6 @@ const NavBar = () => {
         <SearchBar/>
         </div>
 
-
         <div className="flex gap-2 overflow-x-auto no-scrollbar">
         {navItems.map((navigationitem) => {
             return (

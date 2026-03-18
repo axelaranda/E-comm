@@ -23,7 +23,7 @@ const roboto = Roboto({
 
 export const metadata: Metadata = {
   title: "Magni",
-  description: "Fitness y wellness",
+  description: "Fitness",
 };
 
 export default function RootLayout({
