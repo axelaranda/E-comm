@@ -113,7 +113,7 @@ function RegisterForm () {
                   font-poppins 
                   rounded-xl 
                   shadow-md 
-                  hover:bg-green-700 
+                  hover:bg-green-900 
                   hover:shadow-lg 
                   transition 
                   duration-300 

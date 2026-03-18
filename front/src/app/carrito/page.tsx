@@ -97,7 +97,7 @@ const Carrito = () => {
                               <button
                                 type="button"
                                 onClick={() => removeFromCart(item?.id)}
-                                className="text-sm font-roboto text-custom-dark bg-red-500 hover:bg-red-600 transition px-2 py-1 cursor-pointer border rounded-xl"
+                                className="text-sm font-roboto text-custom-dark bg-red-500 hover:bg-red-900 transition px-2 py-1 cursor-pointer border rounded-xl"
                               >
                                 &times;
                               </button>
@@ -136,7 +136,7 @@ const Carrito = () => {
                     <button
                       type="button"
                       onClick={(_e) => clearCart()}
-                      className="rounded-xl border border-neutral-300 font-poppins bg-red-500 px-4 py-2 text-sm text-custom-dark hover:bg-red-600 cursor-pointer"
+                      className="rounded-xl border border-neutral-300 font-poppins bg-red-500 px-4 py-2 text-sm text-custom-dark hover:bg-red-900 cursor-pointer"
                     >
                       Vaciar carrito
                     </button>
@@ -183,7 +183,7 @@ const Carrito = () => {
                   type="button"
                   onClick={payment}
                   disabled={dataUser ? (isEmpty || !getTotal() || isPaying) : false}
-                  className="mt-4 w-full rounded-xl font-poppins bg-green-500 px-4 py-3 text-sm text-custom-dark shadow-sm cursor-pointer hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition"
+                  className="mt-4 w-full rounded-xl font-poppins bg-green-500 px-4 py-3 text-sm text-custom-dark shadow-sm cursor-pointer hover:bg-green-900 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.99] transition"
                 >
                   {isPaying
                   ? (

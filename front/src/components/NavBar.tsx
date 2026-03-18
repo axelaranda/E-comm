@@ -62,13 +62,13 @@ const NavBar = () => {
           <div className="flex gap-2 ml-auto">
           <Link
             href="/ingreso"
-            className="px-4 py-2 text-green-500 font-poppins hover:text-green-700 transition cursor-pointer"
+            className="px-4 py-2 text-green-500 font-poppins hover:text-green-900 transition cursor-pointer"
           >
             Iniciá sesión
           </Link>
           <Link
             href="/registro"
-            className="px-4 py-2 text-green-500 font-poppins hover:text-green-700 transition cursor-pointer"
+            className="px-4 py-2 text-green-500 font-poppins hover:text-green-900 transition cursor-pointer"
           >
             Registrate
           </Link>
