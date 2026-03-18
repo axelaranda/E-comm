@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CATEGORIES } from "@/mock/categories"; 
 
-export default function Categorias({ activeId }: { activeId?: number }) {
+export default function Categorias() {
 
     return (
       <section className="bg-custom-medium">
@@ -13,10 +13,7 @@ export default function Categorias({ activeId }: { activeId?: number }) {
             <li key={c.categoryId} className="mb-3">
               <Link
                 href={`/categoria/${c.categoryId}`}
-                className={`block w-full px-5 py-2 rounded-xl font-poppins transition
-                  ${activeId === c.categoryId
-                    ? "bg-blue-500 text-white"
-                    : "bg-custom-ultralight text-custom-dark hover:bg-blue-400"}`}
+                className="block w-full px-5 py-2 rounded-xl font-poppins transition bg-custom-ultralight text-custom-dark hover:bg-blue-400"
               >
                 {c.name}
               </Link>
