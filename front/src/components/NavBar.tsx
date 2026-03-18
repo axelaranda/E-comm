@@ -48,12 +48,12 @@ const NavBar = () => {
         {dataUser ? (    
         <div className="flex items-center gap-3 ml-auto">
             <Link href="/mi-perfil">
-            <h2 className="text-3xl text-orange-400 border rounded-xl px-4 py-2 font-poppins hover:text-orange-800">¡Hola {dataUser?.user.name}!</h2>
+            <h2 className="text-3xl text-orange-700 border rounded-xl px-4 py-2 font-poppins hover:text-orange-400">¡Hola {dataUser?.user.name}!</h2>
             </Link>
 
             <button
               onClick={logout}
-              className="px-4 py-2 text-red-500 font-poppins hover:text-red-900 transition cursor-pointer"
+              className="px-4 py-2 text-red-700 font-poppins hover:text-red-400 transition cursor-pointer"
             >
               Cerrar sesión
             </button>
@@ -62,13 +62,13 @@ const NavBar = () => {
           <div className="flex gap-2 ml-auto">
           <Link
             href="/ingreso"
-            className="px-4 py-2 text-green-500 font-poppins hover:text-green-900 transition cursor-pointer"
+            className="px-4 py-2 text-green-700 font-poppins hover:text-green-400 transition cursor-pointer"
           >
             Iniciá sesión
           </Link>
           <Link
             href="/registro"
-            className="px-4 py-2 text-green-500 font-poppins hover:text-green-900 transition cursor-pointer"
+            className="px-4 py-2 text-green-700 font-poppins hover:text-green-400 transition cursor-pointer"
           >
             Registrate
           </Link>

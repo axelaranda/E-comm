@@ -108,12 +108,12 @@ function RegisterForm () {
              className="inline-flex items-center justify-center
                   py-2
                   mt-4
-                  bg-green-500 
+                  bg-green-700 
                   text-custom-dark 
                   font-poppins 
                   rounded-xl 
                   shadow-md 
-                  hover:bg-green-900 
+                  hover:bg-green-400 
                   hover:shadow-lg 
                   transition 
                   duration-300 
