@@ -10,11 +10,11 @@ export const registerUser = async (userData: RegisterFormValuesTypes) => {
             },
             body: JSON.stringify(userData)
         });
+           const data = await response.json()
            if (!response.ok) {
-        throw new Error("Registro fallido")
-    }
-
-    return response.json();
+            throw{status: response.status, message: data.message || "Registro fallido"}
+           }
+           return data;
 };
 
 export const loginUser = async (userData: LoginFormValuesTypes) => {
@@ -28,6 +28,7 @@ export const loginUser = async (userData: LoginFormValuesTypes) => {
             if (!response.ok) {
         throw new Error("Login fallido")
     }
-
     return response.json();
 };        
+
+

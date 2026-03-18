@@ -18,9 +18,12 @@ function RegisterForm () {
         success("Registro exitoso 🎉");      
         resetForm();
         router.replace("/ingreso");                              
-      } catch (e) {
-        console.error(e);
+      } catch (e: any) {
+        if(e?.status === 400 && e?.message.toLowerCase().includes("user already exists")) {
+          error("Este email ya está registrado")
+        } else {
         error("No pudimos registrarte. Intentá de nuevo"); 
+        }
       } finally {
         setSubmitting(false);
       }
