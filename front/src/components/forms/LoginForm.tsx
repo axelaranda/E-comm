@@ -25,7 +25,11 @@ function LoginForm () {
       } catch (e: any) {
         if(e?.status === 400 && e?.message.toLowerCase().includes("user does not exist")) {
           error("Usuario inexistente")
-        } else {
+        } 
+        if(e?.status === 400 && e?.message.toLowerCase().includes("invalid password")) {
+          error("Contraseña incorrecta")
+        }
+        else {
         error("No pudimos iniciar tu sesión. Intentá de nuevo")
         }
       } finally {
