@@ -29,11 +29,11 @@ export const Footer = () => {
               <ul className="mt-3 space-y-2">
                 <li><a href="/categorias" className="text-custom-ultralight hover:text-white">Categorías</a></li>
                 <li><a href="/carrito" className="text-custom-ultralight hover:text-white">Carrito</a></li>
-                <li><a href="/dashboard" className="text-custom-ultralight hover:text-white">Mis compras</a></li>
+                <li><a href="/mis-compras" className="text-custom-ultralight hover:text-white">Mis compras</a></li>
                 {!dataUser && (
                 <>
-                <li><a href="/login" className="text-custom-ultralight hover:text-white">Iniciá sesión</a></li>
-                <li><a href="/register" className="text-custom-ultralight hover:text-white">Registrate</a></li>
+                <li><a href="/ingreso" className="text-custom-ultralight hover:text-white">Iniciá sesión</a></li>
+                <li><a href="/registro" className="text-custom-ultralight hover:text-white">Registrate</a></li>
                 </>
                 )}
               </ul>

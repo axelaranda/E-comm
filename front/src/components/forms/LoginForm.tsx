@@ -27,7 +27,7 @@ function LoginForm () {
           error("Usuario inexistente")
         } 
         if(e?.status === 400 && e?.message.toLowerCase().includes("invalid password")) {
-          error("Contraseña incorrecta")
+          error("Datos incorrectos")
         }
         else {
         error("No pudimos iniciar tu sesión. Intentá de nuevo")

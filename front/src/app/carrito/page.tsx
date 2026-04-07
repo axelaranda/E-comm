@@ -19,7 +19,7 @@ const Carrito = () => {
   const {dataUser} = useAuth()
   const formatCurrency = (n: number) =>
     n.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
-
+  
   return (
     <main className="min-h-screen bg-custom-medium">
       <div className="mx-auto w-full max-w-6xl px-4 py-8 mb-32 mt-28">
