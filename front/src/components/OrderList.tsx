@@ -37,7 +37,7 @@ export default function OrderList() {
   
   return (
     <div>
-    <h1 className="text-3xl font-poppins text-custom-ultralight bg-custom-medium py-2 px-6 mb-3 text-center">Tus compras</h1>
+    <h1 className="text-3xl font-poppins text-custom-ultralight bg-custom-medium py-2 px-6 mb-3 text-center">Mis compras</h1>
     <ul className="space-y-3">
       {orders.map((o, index) => (
         <li key={o.id} className="rounded-xl border p-4 bg-custom-ultralight">

@@ -15,6 +15,7 @@ function LoginForm () {
     const formik = useFormik<LoginFormValuesTypes>({
         initialValues: loginInitialValues,
         validationSchema: loginValidations,
+        validateOnMount: true,
         onSubmit: async(values, {resetForm, setSubmitting}) => {
       try {
         const response = await loginUser(values);
@@ -67,21 +68,23 @@ function LoginForm () {
             />
             {formik.errors.password && formik.touched.password ? <p id="password-error" className="text-red-600">
             {formik.errors.password}</p> : null}
-            <button type="submit" disabled={formik.isSubmitting}
-             className="inline-flex items-center justify-center
+          <button type="submit" disabled={formik.isSubmitting || !formik.isValid}
+          className={`inline-flex items-center justify-center
                   py-2
                   mt-4
-                  bg-green-700 
                   text-custom-dark 
                   font-poppins 
                   rounded-xl 
                   shadow-md 
-                  hover:bg-green-400 
                   hover:shadow-lg 
                   transition 
                   duration-300 
                   ease-in-out
-                  cursor-pointer"
+                  ${ 
+                    formik.isSubmitting || !formik.isValid
+                    ? 'bg-green-400 cursor-not-allowed opacity-70'
+                    : 'bg-green-700 hover:bg-green-400 hover:shadow-lg cursor-pointer'
+                  }`}
             >{formik.isSubmitting ? "Iniciando sesión..." : "Iniciá sesión"}</button>
              <h3 className="font-roboto mt-4">¿No tenés cuenta?</h3>
              <Link href="/registro"

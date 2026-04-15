@@ -12,6 +12,7 @@ function RegisterForm () {
   const formik = useFormik<RegisterFormValuesTypes>({
     initialValues: RegisterInitialValues,
     validationSchema: RegisterValidations,
+    validateOnMount: true,
     onSubmit: async(values, {resetForm, setSubmitting}) => {
       try {
         await registerUser(values);
@@ -56,7 +57,7 @@ function RegisterForm () {
          />
             {formik.errors.password && formik.touched.password ? <p id="password-error" className="text-red-600">
             {formik.errors.password}</p> : null}
-        <label htmlFor="password">Confirmar contraseña</label>
+        <label htmlFor="confirmPassword">Confirmar contraseña</label>
         <input 
         className="border rounded-xl px-2 py-1"
         id="confirmPassword" 
@@ -104,21 +105,23 @@ function RegisterForm () {
         />
             {formik.errors.phone && formik.touched.phone ? <p id="phone-error" className="text-red-600">
             {formik.errors.phone}</p> : null}
-         <button type="submit" disabled={formik.isSubmitting}
-             className="inline-flex items-center justify-center
+         <button type="submit" disabled={formik.isSubmitting || !formik.isValid}
+             className={`inline-flex items-center justify-center
                   py-2
                   mt-4
-                  bg-green-700 
                   text-custom-dark 
                   font-poppins 
                   rounded-xl 
                   shadow-md 
-                  hover:bg-green-400 
                   hover:shadow-lg 
                   transition 
                   duration-300 
                   ease-in-out
-                  cursor-pointer"
+                  ${ 
+                    formik.isSubmitting || !formik.isValid
+                    ? 'bg-green-400 cursor-not-allowed opacity-70'
+                    : 'bg-green-700 hover:bg-green-400 hover:shadow-lg cursor-pointer'
+                  }`}
             >{formik.isSubmitting ? "Registrandote..." : "Registrate"}</button>
       </form>
     )
