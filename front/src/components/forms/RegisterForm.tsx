@@ -98,7 +98,7 @@ function RegisterForm () {
         className="border rounded-xl px-2 py-1"
         id="phone" 
         name="phone" 
-        type="string" 
+        type="number" 
         value={formik.values.phone}
         onChange={formik.handleChange}
         onBlur={formik.handleBlur}
