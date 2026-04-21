@@ -2,14 +2,14 @@
 import { useEffect, useState } from "react"
 import { Product } from "@/interfaces/product.interface"
 import Link from "next/link"
-import { useAuth } from "@/app/context/AuthContext"
+import { useAuth } from "@/app/contexto/AuthContext"
 
 export default function Favoritos() {
    const [favorites, setFavorites] = useState<Product[]>([])
    const {dataUser} = useAuth()
 
    useEffect(() => {
-    if(typeof window !== undefined) {
+    if(typeof window !== "undefined") {
       if(dataUser) {
         const key = `favorites_${dataUser?.user.id}`
         const favs = JSON.parse(localStorage.getItem(key) || "[]")

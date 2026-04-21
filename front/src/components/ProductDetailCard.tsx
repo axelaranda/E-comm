@@ -1,7 +1,7 @@
 "use client"
 import { Product } from "@/interfaces/product.interface";
 import Image from "next/image";
-import { useCart } from "@/app/context/CartContext";
+import { useCart } from "@/app/contexto/CartContext";
 import LoadProvider from "@/components/LoadProvider";
 import Favorites from "./Favorites";
 

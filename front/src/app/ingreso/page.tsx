@@ -1,6 +1,6 @@
 "use client"
 import LoginForm from "@/components/forms/LoginForm"
-import { useAuth } from "../context/AuthContext"
+import { useAuth } from "../contexto/AuthContext"
 
 function Ingreso () {
    const {dataUser} = useAuth()

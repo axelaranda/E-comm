@@ -1,7 +1,7 @@
 "use client"
 import { useEffect, useState } from "react"
 import { Product } from "@/interfaces/product.interface"
-import { useAuth } from "@/app/context/AuthContext"
+import { useAuth } from "@/app/contexto/AuthContext"
 import { useToast } from "./ToastProvider"
 
 interface FavoritesProps {product: Product}

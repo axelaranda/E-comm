@@ -1,5 +1,5 @@
 "use client"
-import { useAuth } from "../context/AuthContext"
+import { useAuth } from "../contexto/AuthContext"
 import Link from "next/link";
 
 const miPerfil = () => {

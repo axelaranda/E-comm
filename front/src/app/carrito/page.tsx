@@ -1,8 +1,8 @@
 "use client";
-import { useCart } from "../context/CartContext";
+import { useCart } from "../contexto/CartContext";
 import Link from "next/link";
 import { Product } from "@/interfaces/product.interface";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../contexto/AuthContext";
 import Image from "next/image";
 import LoadProvider from "@/components/LoadProvider";
 
@@ -99,7 +99,7 @@ const Carrito = () => {
                                 onClick={() => removeFromCart(item?.id)}
                                 className="text-2xl font-roboto text-custom-dark bg-red-700 hover:bg-red-400 transition px-2 cursor-pointer border rounded-xl border-transparent"
                               >
-                                &times;
+                                x
                               </button>
                             </div>
 

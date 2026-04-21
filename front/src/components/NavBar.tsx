@@ -3,7 +3,7 @@ import { navItems } from "@/helpers/navItems"
 import Link from "next/link"
 import Image from "next/image"
 import miLogo from "@/app/logo.png"
-import { useAuth } from "@/app/context/AuthContext"
+import { useAuth } from "@/app/contexto/AuthContext"
 import SearchBar from "@/components/SearchBar"
 
 const NavBar = () => {
