@@ -38,6 +38,6 @@ export const RegisterValidations = Yup.object({
     .required("La dirección es obligatoria"),
     phone: Yup.string()
     .required("El número telefónico es obligatorio")
-    .matches(/^(?:\d{10}|\d{12})$/, "El teléfono debe tener 10 o 12 cifras y solo números"),
+    .matches(/^(?:\d{10}|\d{12})$/, "El teléfono debe tener 10 o 12 cifras"),
 })
 
