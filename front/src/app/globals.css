@@ -3,8 +3,8 @@
 @theme {
   --color-custom-dark: #000000;
   --color-custom-medium: #0A0A0A;
-  --color-custom-light: #292929;
-  --color-custom-ultralight: #4F4F4F;
+  --color-custom-light: #4F4F4F;
+  --color-custom-ultralight: #ffffff;
 
   --font-poppins: var(--font-poppins);
   --font-roboto: var(--font-roboto);

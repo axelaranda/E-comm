@@ -27,13 +27,13 @@ export const Footer = () => {
 
              <div className="text-center text-sm py-6 flex-1 font-roboto">
               <ul className="mt-3 space-y-2">
-                <li><a href="/categorias" className="text-custom-ultralight hover:text-white">Categorías</a></li>
-                <li><a href="/carrito" className="text-custom-ultralight hover:text-white">Carrito</a></li>
-                <li><a href="/mis-compras" className="text-custom-ultralight hover:text-white">Mis compras</a></li>
+                <li><a href="/categorias" className="text-custom-ultralight hover:text-custom-light">Categorías</a></li>
+                <li><a href="/carrito" className="text-custom-ultralight hover:text-custom-light">Carrito</a></li>
+                <li><a href="/mis-compras" className="text-custom-ultralight hover:text-custom-light">Mis compras</a></li>
                 {!dataUser && (
                 <>
-                <li><a href="/ingreso" className="text-custom-ultralight hover:text-white">Iniciá sesión</a></li>
-                <li><a href="/registro" className="text-custom-ultralight hover:text-white">Registrate</a></li>
+                <li><a href="/ingreso" className="text-custom-ultralight hover:text-custom-light">Iniciá sesión</a></li>
+                <li><a href="/registro" className="text-custom-ultralight hover:text-custom-light">Registrate</a></li>
                 </>
                 )}
               </ul>

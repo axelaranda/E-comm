@@ -82,12 +82,12 @@ const Carrito = () => {
                       <div className="flex-1">
                         <div className="flex items-start justify-between gap-4">
                          <div>
-                          <h3 className="text-base font-roboto text-custom-dark">
+                          <h3 className="text-base font-roboto text-custom-ultralight">
                             {item.name}
                                   </h3>
 
                             {item.description && (
-                             <p className="text-sm text-neutral-500 font-roboto line-clamp-2">
+                             <p className="text-sm text-custom-dark font-roboto line-clamp-2">
                             {item.description}
                               </p>
                             )}
@@ -106,12 +106,12 @@ const Carrito = () => {
                             <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                              
                               <div className="inline-flex items-center rounded-xl border font-roboto px-3 py-1.5 text-sm">
-                                <span className="text-neutral-500">Cantidad:</span>
+                                <span className="text-custom-dark">Cantidad:</span>
                                 <span className="ml-2 text-custom-dark">{qty}</span>
                               </div>
 
                               <div className="text-right font-roboto sm:text-left">
-                                <p className="text-sm text-neutral-500">
+                                <p className="text-sm text-custom-dark">
                                   {formatCurrency(price)} c/u
                                 </p>
                                 <p className="text-lg text-custom-dark">
@@ -154,7 +154,7 @@ const Carrito = () => {
                 <dl className="mt-3 space-y-2 text-sm">
                   <div className="flex items-center justify-between">
                     <dt className="text-custom-dark font-roboto">Subtotal</dt>
-                    <dd className="text-neutral-400">
+                    <dd className="text-custom-dark">
                       {formatCurrency(getTotal())}
                     </dd>
                   </div>
@@ -205,7 +205,7 @@ const Carrito = () => {
                     </span>
                     <div>
                       <p className="font-medium font-roboto">Envíos a todo el país</p>
-                      <p className="text-neutral-500 font-roboto">Llega entre 2 y 5 días hábiles</p>
+                      <p className="text-custom-dark font-roboto">Llega entre 2 y 5 días hábiles</p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
@@ -214,7 +214,7 @@ const Carrito = () => {
                     </span>
                     <div>
                       <p className="font-medium font-roboto">Devoluciones fáciles</p>
-                      <p className="text-neutral-500 font-roboto">Tenés 10 días desde que lo recibís</p>
+                      <p className="text-custom-dark font-roboto">Tenés 10 días desde que lo recibís</p>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
@@ -223,7 +223,7 @@ const Carrito = () => {
                     </span>
                     <div>
                       <p className="font-medium font-roboto">Pagos 100% seguros</p>
-                      <p className="text-neutral-500 font-roboto">Aceptamos tarjetas y transferencias</p>
+                      <p className="text-custom-dark font-roboto">Aceptamos tarjetas y transferencias</p>
                     </div>
                   </li>
                 </ul>

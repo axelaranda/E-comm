@@ -40,13 +40,13 @@ export default function OrderList() {
     <h1 className="text-3xl font-poppins text-custom-ultralight bg-custom-medium py-2 px-6 mb-3 text-center">Mis compras</h1>
     <ul className="space-y-3">
       {orders.map((o, index) => (
-        <li key={o.id} className="rounded-xl border p-4 bg-custom-ultralight">
+        <li key={o.id} className="rounded-xl border p-4 bg-custom-light">
           <p className="font-roboto">Número de orden: {o.id}</p>
           <p className="font-roboto">Pedido de {dataUser?.user.name} número: {index + 1}</p>
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-custom-ultralight">
             {new Date(o.date).toLocaleString("es-AR")}
           </p>
-          <p className="text-sm mt-1">Estado: {o.status === "approved" ? "aprobado" : "cancelado"}</p>
+          <p className="text-sm mt-1 text-custom-ultralight">Estado: {o.status === "approved" ? "aprobado" : "cancelado"}</p>
        <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-2 mt-4">
          {o.products.map((p: any) => (
           <Image
