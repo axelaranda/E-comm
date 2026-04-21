@@ -90,9 +90,12 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
 
     const removeFromCart = (productId: number) => {
         try {
+        const resultado = confirm("¿Estás seguro de que querés eliminar esto?")
+        if(resultado === true) {
         setCartItems((prevItems) =>
         prevItems.filter((item) => item.id !== productId))
         success("Producto eliminado del carrito")
+       }
      } catch(err) {
         error("No pudimos eliminar el producto. Intentá de nuevo")
      }
@@ -104,6 +107,8 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
 
      const clearCart = (showToast = true) => {
         try {
+        const resultado = confirm("¿Estás seguro de que querés vaciar tu carrito?")
+        if(resultado === true) {
         setCartItems([])
          if (dataUser?.user.id) {
            const key = `cart_${dataUser.user.id}`
@@ -111,6 +116,7 @@ export const CartProvider: React.FC<CartProviderProps> = ({children}) => {
      }
          if(showToast) {
         success("Carrito vaciado con éxito")
+         }
         }
       } catch(err) {
         error("No pudimos vaciar el carrito. Intentá de nuevo")
