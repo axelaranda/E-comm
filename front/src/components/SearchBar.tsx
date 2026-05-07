@@ -39,7 +39,6 @@ export default function SearchBar() {
    }
   }
 
-
   function goToProduct(id: number) {
     setQ("");
     setResults([]);
